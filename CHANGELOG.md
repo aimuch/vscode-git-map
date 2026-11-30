@@ -1,5 +1,10 @@
 # Change Log
 
+## 2.9.8 - 2026-11-30
+* **Customizable Floating Hover Action Bar Position (`Follow Pointer` vs `Fixed`)**:
+    * Exposed `git-map.commitRow.actionsPosition` (`Pointer` / `Description` / `Row`) directly inside both **Commit Graph** and **Commit Details View** Settings categories with bilingual `enumDescriptions` and bidirectional synchronization across Settings, the row-actions modal, and VS Code Settings (`onDidChangeConfiguration`).
+    * Added live floating-bar position previews (`#settingsGraphLivePreview` & `#settingsPreview-cdvFileView`) and extended fixed `Description` (left of diff stats) and fixed `Row` (far right edge) positioning to the Commit Details View file floating bar (`#cdvFileFloatingBar`).
+
 ## 2.9.7 - 2026-11-30
 * **Single Two-State Folder Toggle & Enlarged Toolbar Icons**:
     * Replaced the separate Expand All / Collapse All folder buttons in Commit Details View (`#cdvTabs` & `#cdvControls`) with a single two-state toggle button (`#cdvToggleAllFolders`) that automatically reflects whether folders are expanded (`collapse`, amber in colourful mode) or all collapsed (`expand`, green in colourful mode).

@@ -1476,10 +1476,14 @@ class SettingsWidget {
 		const splitTag = refAlign.includes('on the right');
 		const row1Refs = splitTag ? '<span class="gitRef head">main</span>' + (showUpstream ? '<span class="settingsUpstreamBadge">↑2 ↓1</span>' : '') : refBadgesHtml;
 		const row1RightTag = splitTag ? '<span class="gitRef tag">v2.9</span>' : '';
-		return '<div class="settingsLivePreviewHeader"><span>' + t('Live Preview: Commit Graph') + '</span><span>' + escapeHtml(density + ' · ' + style + ' · ' + nodeStyle) + '</span></div>' +
+		const rowPos = String(this.getSettingValue('commitRow.actionsPosition') || (initialState.config.rowActions && initialState.config.rowActions.position) || 'Pointer');
+		const posClass = 'pos-' + (rowPos === 'Description' ? 'description' : rowPos === 'Row' ? 'row' : 'pointer');
+		const rowPillHtml = '<span class="settingsGraphRowActionsPill">' + ROW_ACTION_ICONS.createBranch + ROW_ACTION_ICONS.checkout + ROW_ACTION_ICONS.copyHash + ROW_ACTION_ICONS.more + '</span>';
+		const posLabel = rowPos === 'Description' ? t('Fixed (End of Description)') : rowPos === 'Row' ? t('Fixed (End of Row)') : t('Follow Pointer');
+		return '<div class="settingsLivePreviewHeader"><span>' + t('Live Preview: Commit Graph') + '</span><span>' + escapeHtml(density + ' · ' + style + ' · ' + nodeStyle + ' · ' + posLabel) + '</span></div>' +
 			overviewHtml + minimapHtml +
 			'<div class="settingsGraphCanvas">' + svg + '<div class="settingsGraphPreviewRows">' +
-			'<div class="' + rowCls + '">' + node(c0, 'A') + row1Refs + '<span class="settingsGraphPreviewMsg">feat: integrate terminal &amp; editor suite</span>' + row1RightTag + '</div>' +
+			'<div class="' + rowCls + ' hovered ' + posClass + '">' + node(c0, 'A') + row1Refs + '<span class="settingsGraphPreviewMsg">feat: integrate terminal &amp; editor suite</span>' + row1RightTag + rowPillHtml + '<span class="settingsGraphPreviewDate">2h ago</span></div>' +
 			'<div class="' + rowCls + (muteMerge ? ' muted' : '') + '">' + node(c1, 'M') + '<span class="settingsGraphPreviewMsg">Merge pull request #42 into main</span>' + (ghostRefs ? '<span class="ghostRefBtn">+ Branch</span>' : '') + '</div>' +
 			'<div class="' + rowCls + (muteNotHead ? ' muted' : '') + '">' + node(c0, 'B') + '<span class="settingsGraphPreviewMsg">fix: preserve topological multiselect</span>' + (ghostRefs ? '<span class="ghostRefBtn">+ Tag</span>' : '') + '</div>' +
 			'</div>' + markersHtml + '</div>';
@@ -1657,32 +1661,36 @@ class SettingsWidget {
 				const compact = this.getSettingValue('commitDetailsView.fileView.fileTree.compactFolders') !== false;
 				const defaultExpanded = String(this.getSettingValue('commitDetailsView.fileView.fileTree.defaultState') || 'expanded') !== 'collapsed';
 				const guidesOn = this.getSettingValue('commitDetailsView.fileView.statGuides') !== false;
+				const rowPos = String(this.getSettingValue('commitRow.actionsPosition') || (initialState.config.rowActions && initialState.config.rowActions.position) || 'Pointer');
+				const cdvPosClass = 'pos-' + (rowPos === 'Description' ? 'description' : rowPos === 'Row' ? 'row' : 'pointer');
+				const floatingPill = '<span class="settingsCdvFloatingPill">' + SVG_ICONS.copy + SVG_ICONS.commit + SVG_ICONS.openFile + '</span>';
 				const folderName = compact ? 'docs / scripts' : 'docs';
 				const headerMeta = (isList ? t('File List') : (defaultExpanded ? t('Expanded') : t('Collapsed'))) + ' · ' + (guidesOn ? t('Guides On') : t('Guides Off'));
-				const statRow = (badge: string, badgeCls: string, name: string, dirHtml: string, add: number | null, del: number | null) =>
-					'<div class="settingsCdvPreviewRow' + (add !== null ? ' hasStats' : '') + (guidesOn ? ' guidesOn' : '') + '">' +
+				const statRow = (badge: string, badgeCls: string, name: string, dirHtml: string, add: number | null, del: number | null, showFloating: boolean = false) =>
+					'<div class="settingsCdvPreviewRow' + (add !== null ? ' hasStats' : '') + (guidesOn ? ' guidesOn' : '') + (showFloating ? ' hasFloatingPreview ' + cdvPosClass : '') + '">' +
 					'<span class="settingsCdvPreviewMain">' +
 					'<span class="fileTreeFileBadge ' + badgeCls + '">' + badge + '</span>' +
 					MENU_ICONS.file +
 					'<span class="settingsCdvPreviewName">' + escapeHtml(name) + (dirHtml !== '' ? ' <span class="cdvMuted">' + escapeHtml(dirHtml) + '</span>' : '') + '</span>' +
 					'</span>' +
+					(showFloating ? floatingPill : '') +
 					(add !== null && del !== null
 						? '<span class="settingsCdvPreviewStats"><span class="fileTreeFileAdd">+' + add + '</span><span class="fileTreeFileDel">−' + del + '</span></span>'
 						: (guidesOn ? '<span class="fileTreeFileBinary">BIN</span>' : '')) +
 					'</div>';
 				let bodyHtml = '';
 				if (isList) {
-					bodyHtml = statRow('A', 'A', 'gen_api_examples.py', 'docs/scripts/', 428, 0) +
+					bodyHtml = statRow('A', 'A', 'gen_api_examples.py', 'docs/scripts/', 428, 0, true) +
 						statRow('A', 'A', '01_main_flow.drawio.png', 'docs/diagrams/', null, null) +
 						statRow('M', 'M', 'api_spec.md', 'docs/nissan_prd/', 173, 14);
 				} else if (!defaultExpanded) {
 					bodyHtml = '<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.closedFolder || MENU_ICONS.branch) + '<span>' + escapeHtml(folderName) + '</span><span class="cdvMuted">3</span></div>' +
 						'<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.closedFolder || MENU_ICONS.branch) + '<span>src / utils</span><span class="cdvMuted">2</span></div>' +
-						statRow('A', 'A', 'CHANGELOG.md', '', 42, 0);
+						statRow('A', 'A', 'CHANGELOG.md', '', 42, 0, true);
 				} else {
 					bodyHtml = '<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.openFolder || MENU_ICONS.branch) + '<span>' + escapeHtml(folderName) + '</span></div>' +
 						'<div class="settingsCdvPreviewChildren">' +
-						statRow('A', 'A', 'gen_api_examples.py', compact ? '' : 'scripts/', 428, 0) +
+						statRow('A', 'A', 'gen_api_examples.py', compact ? '' : 'scripts/', 428, 0, true) +
 						statRow('A', 'A', '01_main_flow.drawio.png', compact ? '' : 'diagrams/', null, null) +
 						statRow('M', 'M', 'api_spec.md', compact ? '' : 'nissan_prd/', 173, 14) +
 						'</div>';
@@ -2369,11 +2377,32 @@ class SettingsWidget {
 
 	/* Categories (declared in settingsCategories.ts, like the Settings page of GitLens) */
 
+	private syncSegmentedUi(key: string, value: string) {
+		this.contentsElem.querySelectorAll<HTMLElement>('.settingsSegmentedCtl[data-skey="' + key + '"]').forEach((ctl) => {
+			ctl.querySelectorAll<HTMLElement>('.settingsSegment').forEach((seg) => {
+				const selected = seg.dataset.value === value;
+				alterClass(seg, CLASS_SELECTED, selected);
+				seg.setAttribute('aria-checked', selected ? 'true' : 'false');
+			});
+		});
+	}
+
+	public syncRowActionsPosition(position: 'Pointer' | 'Description' | 'Row') {
+		this.settingValues['commitRow.actionsPosition'] = position;
+		if (this.currentRepo !== null) {
+			this.syncSegmentedUi('commitRow.actionsPosition', position);
+			this.updateLivePreviews();
+		}
+	}
+
 	/**
 	 * Get the current value of an Extension Setting (`#menus` => is any menu location turned on).
 	 */
 	private getSettingValue(key: string): unknown {
 		if (key === '#menus') return SETTINGS_MENU_LOCATIONS.some((location) => this.settingValues[location] !== false);
+		if (key === 'commitRow.actionsPosition' && typeof this.settingValues[key] === 'undefined') {
+			return (initialState.config.rowActions && initialState.config.rowActions.position) || 'Pointer';
+		}
 		return this.settingValues[key];
 	}
 
@@ -2631,6 +2660,7 @@ class SettingsWidget {
 			} else {
 				this.settingValues[key] = stored;
 				if (key === 'ui.iconColorStyle') applyIconColorStyle(String(stored));
+				if (key === 'commitRow.actionsPosition') this.view.setRowActionsPosition(stored === 'Description' || stored === 'Row' ? stored : 'Pointer');
 				if (key === 'commitDetailsView.fileView.type') this.view.setDefaultFileViewType(String(stored) === 'File List' ? GG.FileViewType.List : GG.FileViewType.Tree);
 				if (key === 'commitDetailsView.fileView.fileTree.compactFolders') this.view.setFileTreeCompactFolders(!!stored);
 				if (key === 'commitDetailsView.fileView.statGuides') this.view.setFileStatGuides(!!stored);
@@ -2641,13 +2671,7 @@ class SettingsWidget {
 					this.contentsElem.querySelectorAll<HTMLInputElement>('input[data-kind="check"][data-skey="' + key + '"]').forEach((other) => {
 						if (other !== elem && typeof other.dataset.path !== 'string') other.checked = typeof other.dataset.valueOn === 'string' ? other.dataset.valueOn === JSON.stringify(value) : !!value;
 					});
-					this.contentsElem.querySelectorAll<HTMLElement>('.settingsSegmentedCtl[data-skey="' + key + '"]').forEach((ctl) => {
-						ctl.querySelectorAll<HTMLElement>('.settingsSegment').forEach((seg) => {
-							const selected = seg.dataset.value === String(value);
-							alterClass(seg, CLASS_SELECTED, selected);
-							seg.setAttribute('aria-checked', selected ? 'true' : 'false');
-						});
-					});
+					this.syncSegmentedUi(key, String(value));
 				}
 			}
 			this.updateSettingsCategoryState();

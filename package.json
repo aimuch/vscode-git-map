@@ -1,7 +1,7 @@
 {
 	"name": "git-map",
 	"displayName": "Git Map",
-	"version": "2.9.7",
+	"version": "2.9.8",
 	"publisher": "aimdev",
 	"author": {
 		"name": "Andy",
@@ -1229,6 +1229,11 @@
 						"Pointer",
 						"Description",
 						"Row"
+					],
+					"enumDescriptions": [
+						"%config.commitRow.actionsPosition.pointer%",
+						"%config.commitRow.actionsPosition.description%",
+						"%config.commitRow.actionsPosition.row%"
 					],
 					"default": "Pointer",
 					"description": "%config.commitRow.actionsPosition.description%"

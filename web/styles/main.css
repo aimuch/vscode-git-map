@@ -4989,9 +4989,17 @@ body[data-icon-style="colorful"] .settingsStatusBarItemPreview svg.iconFillTone-
 .settingsGraphSvg{flex:0 0 28px;width:28px;height:66px}
 .settingsGraphPreviewRows{flex:1 1 auto;min-width:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12px}
 .settingsGraphPreviewRow{display:flex;align-items:center;gap:6px;min-height:20px;min-width:0}
+.settingsGraphPreviewRow.hovered{padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--vscode-list-hoverBackground,rgba(128,128,128,.2)) 85%,transparent)}
 .settingsGraphPreviewRow.compact{min-height:17px;font-size:11px;line-height:1.2}
 .settingsGraphPreviewRow.muted{opacity:.52}
 .settingsGraphPreviewMsg{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settingsGraphPreviewRow.hovered.pos-pointer .settingsGraphPreviewMsg{flex:0 1 auto}
+.settingsGraphPreviewDate{flex:0 0 auto;font-size:10.5px;color:var(--vscode-descriptionForeground);order:2}
+.settingsGraphRowActionsPill{display:inline-flex;align-items:center;gap:3px;padding:1px 5px;border-radius:999px;border:1px solid var(--gm-floating-bar-border,rgba(112,165,255,.38));background:var(--gm-floating-bar-bg,rgba(32,37,46,.93));box-shadow:var(--gm-shadow-sm);flex:0 0 auto;order:1}
+body.vscode-light .settingsGraphRowActionsPill{background:var(--gm-floating-bar-bg,rgba(255,255,255,.95))}
+.settingsGraphPreviewRow.hovered.pos-pointer .settingsGraphRowActionsPill{margin-left:8px;margin-right:auto}
+.settingsGraphPreviewRow.hovered.pos-row .settingsGraphRowActionsPill{order:3}
+.settingsGraphRowActionsPill svg{width:11px;height:11px;display:block}
 .settingsGraphScrollRuler{flex:0 0 8px;display:flex;flex-direction:column;justify-content:space-around;padding:2px 0 2px 3px;border-left:1px solid var(--gm-border)}
 .settingsGraphScrollRuler span{display:block;width:6px;height:3px;border-radius:1px}
 .settingsUpstreamBadge{font-family:var(--vscode-editor-font-family);font-size:10.5px;color:var(--vscode-descriptionForeground);padding:0 4px;border-radius:3px;background:var(--gm-surface-muted)}
@@ -5278,3 +5286,25 @@ body[data-file-stat-guides="on"] .fileTreeFileBinary,
 	border-radius:4px;
 	background:color-mix(in srgb,var(--vscode-foreground) 4.5%,transparent);
 }
+.settingsCdvPreviewRow.hasFloatingPreview{
+	background:color-mix(in srgb,var(--vscode-list-hoverBackground,rgba(128,128,128,.2)) 85%,transparent);
+}
+.settingsCdvPreviewRow.hasFloatingPreview .settingsCdvPreviewMain{order:1}
+.settingsCdvPreviewRow.hasFloatingPreview .settingsCdvPreviewStats{order:3}
+.settingsCdvFloatingPill{
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+	padding:1px 6px;
+	border-radius:999px;
+	border:1px solid var(--gm-floating-bar-border,rgba(112,165,255,.38));
+	background:var(--gm-floating-bar-bg,rgba(32,37,46,.93));
+	order:2;
+	flex:0 0 auto;
+}
+body.vscode-light .settingsCdvFloatingPill{
+	background:var(--gm-floating-bar-bg,rgba(255,255,255,.95));
+}
+.settingsCdvFloatingPill svg{width:11px;height:11px;display:block;fill:currentColor}
+.settingsCdvPreviewRow.hasFloatingPreview.pos-pointer .settingsCdvFloatingPill{margin-right:16%}
+.settingsCdvPreviewRow.hasFloatingPreview.pos-row .settingsCdvFloatingPill{order:4}

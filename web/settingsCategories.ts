@@ -177,6 +177,7 @@ function getSettingsCategories(): ReadonlyArray<SettingsCategoryDef> {
 			controls: [
 				{ kind: 'custom', id: 'graphAppearance', label: t('Appearance') },
 				{ kind: 'segmented', key: 'ui.iconColorStyle', label: t('Icon colour style'), hint: t('AI & Coding Agent icons stay colourful in both modes. Status Bar uses multi-colour icons with high-contrast text.'), options: [['monochrome', t('Monochrome')], ['colorful', t('Colorful')]] },
+				{ kind: 'segmented', key: 'commitRow.actionsPosition', label: t('Floating hover action bar position'), hint: t('Choose whether the hover action bar follows the pointer or stays fixed at the end of the description column / row (applies to Commit Graph & Changed Files).'), options: [['Pointer', t('Follow Pointer')], ['Description', t('Fixed (End of Description)')], ['Row', t('Fixed (End of Row)')]] },
 				{ kind: 'number', key: 'repository.commits.initialLoad', label: t('Show this many rows at first'), min: 1 },
 				{ kind: 'number', key: 'repository.commits.loadMore', label: t('Then load this many more rows'), min: 1 },
 				{ kind: 'check', key: 'repository.commits.loadMoreAutomatically', label: t('Load more rows automatically when scrolling to the bottom') },
@@ -206,7 +207,8 @@ function getSettingsCategories(): ReadonlyArray<SettingsCategoryDef> {
 				{ kind: 'segmented', key: 'commitDetailsView.fileView.type', label: t('Default file view layout'), options: [['File Tree', t('File Tree')], ['File List', t('File List')]] },
 				{ kind: 'check', key: 'commitDetailsView.fileView.fileTree.compactFolders', label: t('Render folders in a compact form when single-child') },
 				{ kind: 'segmented', key: 'commitDetailsView.fileView.fileTree.defaultState', label: t('Default file tree folder state'), hint: t('Choose whether folders start expanded or collapsed when opening a commit'), options: [['expanded', t('Expanded')], ['collapsed', t('Collapsed')]] },
-				{ kind: 'check', key: 'commitDetailsView.fileView.statGuides', label: t('Show dotted alignment guides & tabular stat pills for changed files'), hint: t('Connects file names cleanly to + / - line counts in wide panels; omitted for binary files without stats.') }
+				{ kind: 'check', key: 'commitDetailsView.fileView.statGuides', label: t('Show dotted alignment guides & tabular stat pills for changed files'), hint: t('Connects file names cleanly to + / - line counts in wide panels; omitted for binary files without stats.') },
+				{ kind: 'segmented', key: 'commitRow.actionsPosition', label: t('Floating hover action bar position'), hint: t('Choose whether the hover action bar follows the pointer or stays fixed at the end of the description column / row (applies to Commit Graph & Changed Files).'), options: [['Pointer', t('Follow Pointer')], ['Description', t('Fixed (End of Description)')], ['Row', t('Fixed (End of Row)')]] }
 			]
 		},
 		{

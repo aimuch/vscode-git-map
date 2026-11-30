@@ -476,15 +476,26 @@ class CdvFileView {
 			};
 			const placeBar = (clientX: number, updateVertical: boolean) => {
 				if (currentRecord === null || barElem!.classList.contains('hidden')) return;
+				const position = this.view.getRowActionsConfig().position;
 				const hostRect = filesElem.getBoundingClientRect();
 				const rowRect = currentRecord.getBoundingClientRect();
 				const barW = barElem!.offsetWidth || 76;
 				const barH = barElem!.offsetHeight || 24;
 				const minL = 10;
 				const maxL = Math.max(minL, hostRect.width - barW - 14);
-				const relX = clientX - hostRect.left;
-				let left = relX + 18;
-				if (left > maxL) left = relX - 18 - barW;
+				let left: number;
+				if (position === 'Pointer') {
+					const relX = clientX - hostRect.left;
+					left = relX + 18;
+					if (left > maxL) left = relX - 18 - barW;
+				} else if (position === 'Description') {
+					const rightAnchor = currentRecord.querySelector<HTMLElement>('.fileTreeFileAddDel, .fileTreeFileBinary, #cdvLastFileViewed');
+					left = rightAnchor !== null
+						? rightAnchor.getBoundingClientRect().left - hostRect.left - barW - 8
+						: maxL;
+				} else {
+					left = maxL;
+				}
 				left = Math.max(minL, Math.min(left, maxL));
 				if (updateVertical) {
 					barElem!.classList.remove('gliding');
@@ -510,6 +521,7 @@ class CdvFileView {
 					return;
 				}
 				if (rec === currentRecord && !barElem!.classList.contains('hidden')) {
+					if (this.view.getRowActionsConfig().position !== 'Pointer') return;
 					const bRect = barElem!.getBoundingClientRect();
 					if (ev.clientX < bRect.left - 22 || ev.clientX > bRect.right + 22) {
 						placeBar(ev.clientX, false);

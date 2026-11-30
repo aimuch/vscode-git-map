@@ -2532,5 +2532,10 @@
 	"Binary file": "二进制文件",
 	"Expand Folder & Subfolders": "展开当前目录及子目录",
 	"Collapse Folder & Subfolders": "折叠当前目录及子目录",
-	"Show quick \"+ Branch\" & \"+ Tag\" buttons when hovering commits without refs": "鼠标悬停在无分支/标签的提交行上时显示快捷「+ 分支 / + 标签」按钮"
+	"Show quick \"+ Branch\" & \"+ Tag\" buttons when hovering commits without refs": "鼠标悬停在无分支/标签的提交行上时显示快捷「+ 分支 / + 标签」按钮",
+	"Floating hover action bar position": "悬浮快捷操作栏显示位置",
+	"Choose whether the hover action bar follows the pointer or stays fixed at the end of the description column / row (applies to Commit Graph & Changed Files).": "设置鼠标悬停快捷操作栏是跟随指针移动，还是固定在说明列末尾 / 当前行最右侧（同时应用于提交图与更改文件列表）。",
+	"Follow Pointer": "跟随指针",
+	"Fixed (End of Description)": "固定（说明列末尾）",
+	"Fixed (End of Row)": "固定（行最右侧）"
 }

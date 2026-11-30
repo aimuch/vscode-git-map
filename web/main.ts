@@ -1234,10 +1234,20 @@ class GitGraphView {
 		applyFileStatGuides(enabled);
 	}
 
+	public setRowActionsPosition(position: 'Pointer' | 'Description' | 'Row') {
+		(<GG.Writeable<GG.GitGraphViewConfig>>this.config).rowActions = { actions: this.getRowActionsConfig().actions, position: position };
+		this.rowActions.hide();
+		const cdvFloatingBar = document.getElementById('cdvFileFloatingBar');
+		if (cdvFloatingBar !== null) cdvFloatingBar.classList.add('hidden');
+	}
+
 	public setCdvConfig(actions: ReadonlyArray<string>, hideUnchangedRegions: boolean, pullRequestStatusEnabled?: boolean, rowActions?: GG.RowActionsConfig, fileTreeDefaultExpanded?: boolean, statGuides?: boolean, fileTreeCompactFolders?: boolean, fileViewType?: GG.FileViewType) {
 		if (typeof rowActions !== 'undefined') {
 			(<GG.Writeable<GG.GitGraphViewConfig>>this.config).rowActions = rowActions;
 			this.rowActions.hide();
+			const cdvFloatingBar = document.getElementById('cdvFileFloatingBar');
+			if (cdvFloatingBar !== null) cdvFloatingBar.classList.add('hidden');
+			this.settingsWidget.syncRowActionsPosition(rowActions.position);
 		}
 		if (typeof fileTreeCompactFolders === 'boolean' && this.config.commitDetailsView.fileTreeCompactFolders !== fileTreeCompactFolders) {
 			this.setFileTreeCompactFolders(fileTreeCompactFolders);
@@ -4234,6 +4244,9 @@ class GitGraphView {
 						const previous = this.getRowActionsConfig();
 						(<GG.Writeable<GG.GitGraphViewConfig>>this.config).rowActions = { actions: selectedIds, position: position };
 						this.rowActions.hide();
+						const cdvFloatingBar = document.getElementById('cdvFileFloatingBar');
+						if (cdvFloatingBar !== null) cdvFloatingBar.classList.add('hidden');
+						this.settingsWidget.syncRowActionsPosition(position);
 						sendMessage({ command: 'updateExtensionSetting', key: 'commitRow.actions', value: selectedIds });
 						if (position !== previous.position) sendMessage({ command: 'updateExtensionSetting', key: 'commitRow.actionsPosition', value: position });
 					} else {

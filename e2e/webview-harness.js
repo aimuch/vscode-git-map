@@ -1398,7 +1398,21 @@
 			assert(commitRow(6).classList.contains('rowActionsTarget') && !row.classList.contains('rowActionsTarget') && document.getElementById('rowActions') !== null, 'The floating pill did not move to the commit the mouse is over');
 			document.getElementById('commitTable').dispatchEvent(new MouseEvent('mouseleave'));
 			assert(document.getElementById('rowActions') === null && !commitRow(6).classList.contains('rowActionsTarget'), 'The floating pill was not hidden');
-			return 'Buttons: ' + labels.join(' | ') + '; copied ' + copied.data.substring(32) + ', avoided Ghost Refs, opened the Create Branch dialog & the context menu';
+
+			// Fixed Row position mode keeps #rowActions stationary at the end of the row when moving the pointer horizontally
+			window.dispatchEvent(new MessageEvent('message', { data: { command: 'updateCdvConfig', actions: ['checkout', 'createBranch', 'cherrypick'], hideUnchangedRegions: false, rowActions: { actions: ['createBranch', 'checkout', 'cherrypick', 'copyHash'], position: 'Row' } } }));
+			await waitFor('updated rowActions position to apply', () => document.getElementById('rowActions') === null);
+			const row7 = commitRow(7), row7Rect = row7.getBoundingClientRect();
+			const desc7 = row7.querySelector('td.descriptionCol');
+			desc7.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true, clientX: Math.round(row7Rect.left + 80), clientY: Math.round(row7Rect.top + 8) }));
+			const fixedBar = await waitFor('fixed rowActions bar to appear', () => document.getElementById('rowActions'));
+			const firstFixedLeft = Math.round(fixedBar.getBoundingClientRect().left);
+			desc7.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, cancelable: true, clientX: Math.round(row7Rect.left + 220), clientY: Math.round(row7Rect.top + 8) }));
+			const secondFixedLeft = Math.round(fixedBar.getBoundingClientRect().left);
+			assert(Math.abs(firstFixedLeft - secondFixedLeft) <= 2, 'Fixed Row floating bar should stay stationary when moving pointer: ' + firstFixedLeft + ' vs ' + secondFixedLeft);
+			document.getElementById('commitTable').dispatchEvent(new MouseEvent('mouseleave'));
+			window.dispatchEvent(new MessageEvent('message', { data: { command: 'updateCdvConfig', actions: ['checkout', 'createBranch', 'cherrypick'], hideUnchangedRegions: false, rowActions: { actions: ['createBranch', 'checkout', 'cherrypick', 'copyHash'], position: 'Pointer' } } }));
+			return 'Buttons: ' + labels.join(' | ') + '; copied ' + copied.data.substring(32) + ', avoided Ghost Refs, tested fixed Row position, opened the Create Branch dialog & the context menu';
 		});
 
 		await check('ui-undo', '[GitKraken] After an action that can be undone, an Undo button & a notification are shown, which undo it (after confirming)', async () => {
@@ -2491,6 +2505,31 @@
 				guidesChkNow.checked = true;
 				guidesChkNow.dispatchEvent(new Event('change', { bubbles: true }));
 				assert(document.body.dataset.fileStatGuides === 'on', 'Re-checking statGuides did not restore data-file-stat-guides=on');
+
+				// Floating hover action bar position switcher (Pointer / Description / Row) synced across Commit Graph & Commit Details View + live previews
+				const graphPosCtl = document.querySelector('#settingsCategory-commit-graph .settingsSegmentedCtl[data-skey="commitRow.actionsPosition"]');
+				const cdvPosCtl = cdvSec.querySelector('.settingsSegmentedCtl[data-skey="commitRow.actionsPosition"]');
+				assert(graphPosCtl !== null && cdvPosCtl !== null, 'Missing commitRow.actionsPosition segmented controls in Commit Graph & Commit Details View');
+				mouse(graphPosCtl.querySelector('.settingsSegment[data-value="Description"]'), 'click');
+				await waitFor('commitRow.actionsPosition=Description saved', () => {
+					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
+					return s && s.settings['commitRow.actionsPosition'] === 'Description';
+				});
+				assert(document.querySelector('#settingsCategory-commit-details .settingsSegmentedCtl[data-skey="commitRow.actionsPosition"] .settingsSegment[data-value="Description"]').classList.contains('selected'), 'commitRow.actionsPosition=Description did not sync to Commit Details View category');
+				assert(document.querySelector('#settingsGraphLivePreview .settingsGraphPreviewRow.hovered.pos-description') !== null && document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewRow.pos-description') !== null, 'Live previews did not update to pos-description');
+				mouse(document.querySelector('#settingsCategory-commit-details .settingsSegmentedCtl[data-skey="commitRow.actionsPosition"] .settingsSegment[data-value="Row"]'), 'click');
+				await waitFor('commitRow.actionsPosition=Row saved', () => {
+					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
+					return s && s.settings['commitRow.actionsPosition'] === 'Row';
+				});
+				assert(document.querySelector('#settingsCategory-commit-graph .settingsSegmentedCtl[data-skey="commitRow.actionsPosition"] .settingsSegment[data-value="Row"]').classList.contains('selected'), 'commitRow.actionsPosition=Row did not sync to Commit Graph category');
+				assert(document.querySelector('#settingsGraphLivePreview .settingsGraphPreviewRow.hovered.pos-row') !== null && document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewRow.pos-row') !== null, 'Live previews did not update to pos-row');
+				mouse(document.querySelector('#settingsCategory-commit-graph .settingsSegmentedCtl[data-skey="commitRow.actionsPosition"] .settingsSegment[data-value="Pointer"]'), 'click');
+				await waitFor('commitRow.actionsPosition=Pointer restored', () => {
+					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
+					return s && s.settings['commitRow.actionsPosition'] === 'Pointer';
+				});
+
 				assert(document.getElementById('settingsRemotesLivePreview') !== null, 'Missing #settingsRemotesLivePreview');
 
 				// Two-mode global icon colour style switcher (monochrome vs colorful; AI icons stay colorful in both modes)

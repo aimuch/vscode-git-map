@@ -243,7 +243,7 @@ export class GitGraphView extends Disposable {
 					} else {
 						this.panelSync.markAiDirty();
 					}
-				} else if (event.affectsConfiguration('git-map.commitDetailsView.actions') || event.affectsConfiguration('git-map.commitDetailsView.fileView') || event.affectsConfiguration('git-map.diff.hideUnchangedRegions') || event.affectsConfiguration('diffEditor.hideUnchangedRegions.enabled') || event.affectsConfiguration('git-map.integrations.pullRequestStatus.enabled')) {
+				} else if (event.affectsConfiguration('git-map.commitDetailsView.actions') || event.affectsConfiguration('git-map.commitDetailsView.fileView') || event.affectsConfiguration('git-map.commitRow') || event.affectsConfiguration('git-map.diff.hideUnchangedRegions') || event.affectsConfiguration('diffEditor.hideUnchangedRegions.enabled') || event.affectsConfiguration('git-map.integrations.pullRequestStatus.enabled')) {
 					if (this.panel.visible && this.isGraphViewLoaded) {
 						this.sendCdvConfig();
 					} else {
