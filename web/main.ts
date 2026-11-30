@@ -3460,7 +3460,7 @@ class GitGraphView {
 			activeTab = (this.activeCdvTab === 'explain' && explainPossible) || (this.activeCdvTab === 'message' && messageHtml !== '') ? this.activeCdvTab : 'files';
 			html += '</div><div id="cdvFiles">' + ((isRight || explainPossible)
 				? '<div id="cdvTabs"><span class="cdvTab' + (activeTab === 'files' ? ' active' : '') + '" data-tab="files">' + MENU_ICONS.files + t('Changed Files') + ' · ' + expandedCommit.fileChanges!.length + '</span>' + (messageHtml !== '' ? '<span class="cdvTab' + (activeTab === 'message' ? ' active' : '') + '" data-tab="message">' + MENU_ICONS.subject + t('Commit Message') + '</span>' : '') + (explainPossible ? '<span class="cdvTab' + (activeTab === 'explain' ? ' active' : '') + '" data-tab="explain">' + CommitExplainer.ICON + t('Explain') + '</span>' : '') + '<span class="cdvTabsSpacer"></span>' +
-					(isRight ? '<div class="cdvTabTools' + (activeTab !== 'files' ? ' hidden' : '') + '"><div id="cdvFolderToggleGroup" class="cdvViewModeGroup cdvFolderToggleGroup"><div id="cdvExpandAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" aria-label="' + escapeHtml(t('Expand All Folders')) + '" title="' + t('Expand All Folders') + '">' + CDV_TREE_ICONS.expandAll + '</div><div id="cdvCollapseAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" aria-label="' + escapeHtml(t('Collapse All Folders')) + '" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div></div><div class="cdvViewModeGroup"><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div></div></div>' : '') + '</div>' +
+					(isRight ? '<div class="cdvTabTools' + (activeTab !== 'files' ? ' hidden' : '') + '"><div id="cdvFolderToggleGroup" class="cdvViewModeGroup cdvFolderToggleGroup"><div id="cdvToggleAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" data-folder-action="collapse" aria-label="' + escapeHtml(t('Collapse All Folders')) + '" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div></div><div class="cdvViewModeGroup"><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div></div></div>' : '') + '</div>' +
 					'<div id="cdvFileView"' + (activeTab !== 'files' ? ' class="hidden"' : '') + '>' + fileViewHtml + '</div>' + (messageHtml !== '' ? '<div id="cdvMessageView"' + (activeTab !== 'message' ? ' class="hidden"' : '') + '>' + messageHtml + '</div>' : '') + (explainPossible ? '<div id="cdvExplainView"' + (activeTab !== 'explain' ? ' class="hidden"' : '') + '></div>' : '')
 				: fileViewHtml) + '</div><div id="cdvDivider"></div>';
 		}
@@ -3480,7 +3480,7 @@ class GitGraphView {
 		} else {
 			html += '</div><div id="cdvControls"><div id="cdvClose" class="cdvControlBtn" title="' + t('Close') + '">' + SVG_ICONS.close + '</div>' +
 				(codeReviewPossible ? '<div id="cdvCodeReview" class="cdvControlBtn">' + SVG_ICONS.review + '</div>' : '') +
-				(!expandedCommit.loading ? '<div class="cdvControlSep"></div><div id="cdvHideUnchanged" class="cdvControlBtn">' + MENU_ICONS.foldDiff + '</div><div class="cdvControlSep"></div><div id="cdvFolderToggleGroup" class="cdvInlineFolderGroup"><div id="cdvExpandAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" aria-label="' + escapeHtml(t('Expand All Folders')) + '" title="' + t('Expand All Folders') + '">' + CDV_TREE_ICONS.expandAll + '</div><div id="cdvCollapseAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" aria-label="' + escapeHtml(t('Collapse All Folders')) + '" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div><div class="cdvControlSep"></div></div><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div>' : '') +
+				(!expandedCommit.loading ? '<div class="cdvControlSep"></div><div id="cdvHideUnchanged" class="cdvControlBtn">' + MENU_ICONS.foldDiff + '</div><div class="cdvControlSep"></div><div id="cdvFolderToggleGroup" class="cdvInlineFolderGroup"><div id="cdvToggleAllFolders" class="cdvControlBtn cdvFolderToggleBtn" role="button" data-folder-action="collapse" aria-label="' + escapeHtml(t('Collapse All Folders')) + '" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div><div class="cdvControlSep"></div></div><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div>' : '') +
 				(externalDiffPossible ? '<div id="cdvExternalDiff" class="cdvControlBtn">' + SVG_ICONS.linkExternal + '</div>' : '') +
 				'</div><div class="cdvHeightResize"></div>';
 		}
@@ -3577,12 +3577,8 @@ class GitGraphView {
 				}
 			}, () => this.saveState());
 
-			document.getElementById('cdvExpandAllFolders')?.addEventListener('click', () => {
-				this.cdvFileView.setAllFoldersOpen(true);
-			});
-
-			document.getElementById('cdvCollapseAllFolders')?.addEventListener('click', () => {
-				this.cdvFileView.setAllFoldersOpen(false);
+			document.getElementById('cdvToggleAllFolders')?.addEventListener('click', () => {
+				this.cdvFileView.toggleAllFolders();
 			});
 
 			document.getElementById('cdvFileViewTypeTree')!.addEventListener('click', () => {

@@ -583,37 +583,37 @@
 			mouse(document.getElementById('cdvFileViewTypeTree'), 'click');
 			assert(document.querySelectorAll('#cdvFileView .fileTreeFileRecord.lastViewed').length === 1, 'lastViewed highlight was not preserved when switching back to Tree view');
 
-			// File stat alignment guides & Expand All / Collapse All folders toolbar
+			// File stat alignment guides & two-state Expand/Collapse All folders toggle button
 			assert(document.body.dataset.fileStatGuides === 'on' && document.querySelectorAll('#cdvFileView .fileTreeFileRecord.hasDiffStats').length === 3, 'Expected fileStatGuides=on and .hasDiffStats on text files');
-			const expandAllBtn = document.getElementById('cdvExpandAllFolders'), collapseAllBtn = document.getElementById('cdvCollapseAllFolders');
+			const toggleFoldersBtn = document.getElementById('cdvToggleAllFolders');
 			const tabTools = document.querySelector('#cdvTabs .cdvTabTools');
-			assert(expandAllBtn !== null && collapseAllBtn !== null && expandAllBtn.style.display !== 'none' && collapseAllBtn.style.display !== 'none', 'Expected Expand All & Collapse All folder buttons in Tree view');
+			assert(toggleFoldersBtn !== null && toggleFoldersBtn.style.display !== 'none', 'Expected single #cdvToggleAllFolders toggle button in Tree view');
 			assert(tabTools !== null && !tabTools.classList.contains('hidden'), 'Expected .cdvTabTools visible on Changed Files tab');
-			assert(expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'true' && !collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'false', 'Expected Expand All disabled with aria-disabled synced when all folders are open');
+			assert(toggleFoldersBtn.dataset.folderAction === 'collapse' && toggleFoldersBtn.getAttribute('aria-pressed') === 'false', 'Expected #cdvToggleAllFolders to offer collapse action when folders are open');
 			const folderCountBadge = document.querySelector('#cdvFileView .fileTreeFolder .fileTreeFolderCount');
 			assert(folderCountBadge !== null && folderCountBadge.textContent === '2', 'Expected folder file count badge = 2 on src folder, got: ' + (folderCountBadge && folderCountBadge.textContent));
 			await shot('cdv-file-guides-and-folders');
-			mouse(collapseAllBtn, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'false' && collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'true', 'Collapse All Folders did not collapse folders or update button states');
-			mouse(expandAllBtn, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'true' && !collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'false', 'Expand All Folders did not expand folders or update button states');
+			mouse(toggleFoldersBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') !== null && toggleFoldersBtn.dataset.folderAction === 'expand' && toggleFoldersBtn.getAttribute('aria-pressed') === 'true', 'Clicking #cdvToggleAllFolders did not collapse folders or flip to expand state');
+			mouse(toggleFoldersBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') === null && toggleFoldersBtn.dataset.folderAction === 'collapse' && toggleFoldersBtn.getAttribute('aria-pressed') === 'false', 'Clicking #cdvToggleAllFolders again did not expand folders or flip back to collapse state');
 			const firstFolder = document.querySelector('#cdvFileView .fileTreeFolder');
 			mouse(firstFolder, 'contextmenu');
 			const folderMenu = await waitFor('folder context menu to open', () => document.querySelector('.contextMenu'));
 			const collapseMenuItem = Array.from(folderMenu.querySelectorAll('.contextMenuItem')).find((item) => item.textContent.includes('Collapse All Folders'));
 			assert(collapseMenuItem !== undefined, 'Expected Collapse All Folders in folder context menu');
 			mouse(collapseMenuItem, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled'), 'Folder context menu Collapse All Folders did not collapse folders');
-			mouse(expandAllBtn, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled'), 'Expand All Folders did not restore open state after folder context menu collapse');
+			assert(document.querySelector('#cdvFileView li.closed') !== null && toggleFoldersBtn.dataset.folderAction === 'expand', 'Folder context menu Collapse All Folders did not collapse folders');
+			mouse(toggleFoldersBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') === null && toggleFoldersBtn.dataset.folderAction === 'collapse', '#cdvToggleAllFolders did not restore open state after folder context menu collapse');
 			mouse(firstFolder, 'click');
-			assert(firstFolder.parentElement.classList.contains('closed') && !expandAllBtn.classList.contains('disabled') && collapseAllBtn.classList.contains('disabled'), 'Clicking individual folder did not update folder toggle button states');
+			assert(firstFolder.parentElement.classList.contains('closed') && toggleFoldersBtn.dataset.folderAction === 'expand', 'Clicking individual folder did not update #cdvToggleAllFolders state');
 			mouse(firstFolder, 'click');
-			assert(!firstFolder.parentElement.classList.contains('closed') && expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Re-opening individual folder did not restore folder toggle button states');
+			assert(!firstFolder.parentElement.classList.contains('closed') && toggleFoldersBtn.dataset.folderAction === 'collapse', 'Re-opening individual folder did not restore #cdvToggleAllFolders state');
 			mouse(document.getElementById('cdvFileViewTypeList'), 'click');
-			assert(expandAllBtn.style.display === 'none' && collapseAllBtn.style.display === 'none', 'Folder toggle buttons should hide in File List view');
+			assert(toggleFoldersBtn.style.display === 'none', 'Folder toggle button should hide in File List view');
 			mouse(document.getElementById('cdvFileViewTypeTree'), 'click');
-			assert(expandAllBtn.style.display !== 'none' && collapseAllBtn.style.display !== 'none', 'Folder toggle buttons should show again in File Tree view');
+			assert(toggleFoldersBtn.style.display !== 'none', 'Folder toggle button should show again in File Tree view');
 
 			mouse(document.querySelector('.cdvTab[data-tab="message"]'), 'click');
 			const messageView = document.getElementById('cdvMessageView');

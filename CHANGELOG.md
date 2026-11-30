@@ -1,5 +1,10 @@
 # Change Log
 
+## 2.9.7 - 2026-11-30
+* **Single Two-State Folder Toggle & Enlarged Toolbar Icons**:
+    * Replaced the separate Expand All / Collapse All folder buttons in Commit Details View (`#cdvTabs` & `#cdvControls`) with a single two-state toggle button (`#cdvToggleAllFolders`) that automatically reflects whether folders are expanded (`collapse`, amber in colourful mode) or all collapsed (`expand`, green in colourful mode).
+    * Redrew the chevron SVG glyphs with bolder stroke weight (`1.65`) and enlarged `#cdvTabs` / `#cdvControls` button & SVG icon sizing (`22×22` tab controls with `16px` folder chevrons and `15px` Tree/List icons) plus a state-matched preview icon in Settings.
+
 ## 2.9.6 - 2026-11-30
 * **Row Hover Pill Smart Avoidance & Clickable Ghost Refs**:
     * Updated `RowActions.place()` to keep a `10px` horizontal clearance from `.ghostRefs` (`+ Branch` / `+ Tag`), automatically flipping to the opposite side when approaching Ghost Ref pills in both `Pointer` and fixed `Description` / `Row` positions.

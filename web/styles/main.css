@@ -454,14 +454,8 @@ body.freezeFooter #footer{
 	box-shadow:inset 0 0 0 1px var(--vscode-focusBorder);
 }
 
-#cdvControls #cdvExpandAllFolders{
-	border-radius:4px 4px 0 0;
-	margin-bottom:0;
-	background-color:rgba(128,128,128,0.125);
-}
-#cdvControls #cdvCollapseAllFolders{
-	border-radius:0 0 4px 4px;
-	margin-top:0;
+#cdvControls #cdvToggleAllFolders{
+	border-radius:4px;
 	background-color:rgba(128,128,128,0.125);
 }
 #cdvFileViewTypeTree{
@@ -1207,8 +1201,8 @@ body.freezeFooter #footer{
 	background:rgba(128,128,128,0.08);
 }
 #cdvTabs .cdvControlBtn{
-	width:20px;
-	height:20px;
+	width:22px;
+	height:22px;
 	margin:0;
 	border-radius:4px;
 	background:transparent;
@@ -1218,24 +1212,28 @@ body.freezeFooter #footer{
 	box-shadow:0 1px 2px rgba(0,0,0,0.2);
 }
 #cdvTabs .cdvControlBtn svg{
-	width:13px;
-	height:13px;
+	width:15px;
+	height:15px;
 	left:3.5px;
 	top:3.5px;
 }
 #cdvTabs .cdvControlBtn.cdvFolderToggleBtn svg{
+	width:16px;
+	height:16px;
+	left:3px;
+	top:3px;
 	fill:none;
 	stroke:var(--vscode-icon-foreground, var(--vscode-editor-foreground));
-	stroke-opacity:0.78;
+	stroke-opacity:0.85;
 }
 #cdvControls .cdvControlBtn.cdvFolderToggleBtn svg{
-	width:15px;
-	height:15px;
-	left:4.5px;
-	top:4.5px;
+	width:17px;
+	height:17px;
+	left:3.5px;
+	top:3.5px;
 	fill:none;
 	stroke:var(--vscode-editor-foreground);
-	stroke-opacity:0.7;
+	stroke-opacity:0.78;
 }
 #cdvControls .cdvControlBtn.cdvFolderToggleBtn:hover svg{
 	stroke-opacity:0.95;
@@ -4968,8 +4966,8 @@ body[data-icon-style="colorful"] svg.iconFillTone-indigo{fill:var(--gm-icon-indi
 body[data-icon-style="colorful"] #cdvFileFloatingBar .rowAction[data-cdv-act="copy"] svg{fill:var(--gm-icon-cyan) !important}
 body[data-icon-style="colorful"] #cdvFileFloatingBar .rowAction[data-cdv-act="rev"] svg{fill:var(--gm-icon-amber) !important}
 body[data-icon-style="colorful"] #cdvFileFloatingBar .rowAction[data-cdv-act="open"] svg{fill:var(--gm-icon-blue) !important}
-body[data-icon-style="colorful"] #cdvExpandAllFolders svg{stroke:var(--gm-icon-green) !important}
-body[data-icon-style="colorful"] #cdvCollapseAllFolders svg{stroke:var(--gm-icon-amber) !important}
+body[data-icon-style="colorful"] #cdvToggleAllFolders[data-folder-action="expand"] svg{stroke:var(--gm-icon-green) !important}
+body[data-icon-style="colorful"] #cdvToggleAllFolders[data-folder-action="collapse"] svg{stroke:var(--gm-icon-amber) !important}
 body[data-icon-style="colorful"] #cdvFileViewTypeTree svg{fill:var(--gm-icon-blue) !important}
 body[data-icon-style="colorful"] #cdvFileViewTypeList svg{fill:var(--gm-icon-cyan) !important}
 body[data-icon-style="colorful"] .rowAction:hover svg{filter:brightness(1.16)}
@@ -5190,8 +5188,8 @@ body[data-file-stat-guides="on"] .fileTreeFileBinary,
 	gap:6px;
 }
 .settingsCdvPreviewMeta svg{
-	width:12px;
-	height:12px;
+	width:14px;
+	height:14px;
 	fill:none;
 	stroke:currentColor;
 	margin-right:0;

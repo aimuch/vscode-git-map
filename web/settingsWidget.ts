@@ -1687,7 +1687,8 @@ class SettingsWidget {
 						statRow('M', 'M', 'api_spec.md', compact ? '' : 'nissan_prd/', 173, 14) +
 						'</div>';
 				}
-				return '<div class="settingsLivePreviewHeader" id="settingsCdvFileViewPreview"><span>' + MENU_ICONS.diff + escapeHtml(t('Commit Details View')) + '</span><span class="settingsCdvPreviewMeta">' + CDV_TREE_ICONS.expandAll + CDV_TREE_ICONS.collapseAll + '<span>' + escapeHtml(headerMeta) + '</span></span></div>' +
+				const toggleIcon = defaultExpanded ? CDV_TREE_ICONS.collapseAll : CDV_TREE_ICONS.expandAll;
+				return '<div class="settingsLivePreviewHeader" id="settingsCdvFileViewPreview"><span>' + MENU_ICONS.diff + escapeHtml(t('Commit Details View')) + '</span><span class="settingsCdvPreviewMeta">' + toggleIcon + '<span>' + escapeHtml(headerMeta) + '</span></span></div>' +
 					'<div class="settingsCdvPreviewBody' + (guidesOn ? ' guidesOn' : '') + '">' + bodyHtml + '</div>';
 			}
 			case 'dates': {

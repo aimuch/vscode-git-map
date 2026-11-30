@@ -847,6 +847,12 @@ class CdvFileView {
 		});
 	}
 
+	public toggleAllFolders() {
+		if (this.view.expandedCommit === null || this.view.expandedCommit.fileTree === null) return;
+		const folderStats = getFileTreeFolderOpenStats(this.view.expandedCommit.fileTree);
+		this.setAllFoldersOpen(folderStats.openCount === 0);
+	}
+
 	public setAllFoldersOpen(open: boolean) {
 		if (this.view.expandedCommit === null || this.view.expandedCommit.fileTree === null) return;
 		setAllFileTreeFoldersOpen(this.view.expandedCommit.fileTree, open);
@@ -867,22 +873,23 @@ class CdvFileView {
 		alterClass(treeBtnElem, CLASS_ACTIVE, !listView);
 		alterClass(listBtnElem, CLASS_ACTIVE, listView);
 
-		const expandAllBtn = document.getElementById('cdvExpandAllFolders'), collapseAllBtn = document.getElementById('cdvCollapseAllFolders');
+		const toggleBtn = document.getElementById('cdvToggleAllFolders');
 		const folderStats = (!listView && this.view.expandedCommit.fileTree !== null) ? getFileTreeFolderOpenStats(this.view.expandedCommit.fileTree) : { total: 0, openCount: 0, closedCount: 0 };
 		const showFolderBtns = !listView && folderStats.total > 0;
 		const folderGroup = document.getElementById('cdvFolderToggleGroup');
 		if (folderGroup !== null) folderGroup.style.display = showFolderBtns ? '' : 'none';
-		if (expandAllBtn !== null) {
-			expandAllBtn.style.display = showFolderBtns ? '' : 'none';
-			const disabled = !showFolderBtns || folderStats.closedCount === 0;
-			alterClass(expandAllBtn, 'disabled', disabled);
-			expandAllBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
-		}
-		if (collapseAllBtn !== null) {
-			collapseAllBtn.style.display = showFolderBtns ? '' : 'none';
-			const disabled = !showFolderBtns || folderStats.openCount === 0;
-			alterClass(collapseAllBtn, 'disabled', disabled);
-			collapseAllBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+		if (toggleBtn !== null) {
+			toggleBtn.style.display = showFolderBtns ? '' : 'none';
+			if (showFolderBtns) {
+				const willExpand = folderStats.openCount === 0;
+				const action = willExpand ? 'expand' : 'collapse';
+				const label = willExpand ? t('Expand All Folders') : t('Collapse All Folders');
+				toggleBtn.dataset.folderAction = action;
+				toggleBtn.title = label;
+				toggleBtn.setAttribute('aria-label', label);
+				toggleBtn.setAttribute('aria-pressed', willExpand ? 'true' : 'false');
+				toggleBtn.innerHTML = willExpand ? CDV_TREE_ICONS.expandAll : CDV_TREE_ICONS.collapseAll;
+			}
 		}
 	}
 
