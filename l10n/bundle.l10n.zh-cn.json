@@ -2529,5 +2529,8 @@
 	"Show dotted alignment guides & tabular stat pills for changed files": "为已更改文件显示点状对齐引导线与表格对齐的统计徽章",
 	"Connects file names cleanly to + / - line counts in wide panels; omitted for binary files without stats.": "在较宽面板中用引导线清晰连接文件名与 + / - 改动行数；无行统计的二进制文件不显示引导线。",
 	"Guides On": "引导线开启",
-	"Guides Off": "引导线关闭"
+	"Guides Off": "引导线关闭",
+	"Binary file": "二进制文件",
+	"Expand Folder & Subfolders": "展开当前目录及子目录",
+	"Collapse Folder & Subfolders": "折叠当前目录及子目录"
 }

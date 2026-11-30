@@ -1668,7 +1668,7 @@ class SettingsWidget {
 					'</span>' +
 					(add !== null && del !== null
 						? '<span class="settingsCdvPreviewStats"><span class="fileTreeFileAdd">+' + add + '</span><span class="fileTreeFileDel">−' + del + '</span></span>'
-						: '') +
+						: (guidesOn ? '<span class="fileTreeFileBinary">BIN</span>' : '')) +
 					'</div>';
 				let bodyHtml = '';
 				if (isList) {

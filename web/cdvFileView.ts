@@ -92,20 +92,27 @@ class CdvFileView {
 	 */
 	public refreshCdvFileView() {
 		if (this.view.expandedCommit !== null && this.view.expandedCommit.fileTree !== null && !this.view.expandedCommit.loading) {
-			this.changeFileViewType(this.getFileViewType(), true);
+			this.changeFileViewType(this.getFileViewType(), true, false);
 		}
 	}
 
-	public changeFileViewType(type: GG.FileViewType, force: boolean = false) {
+	public changeFileViewType(type: GG.FileViewType, force: boolean = false, persistRepoOverride: boolean = true) {
 		if (!force && type === this.getFileViewType()) return;
 		const expandedCommit = this.view.expandedCommit, filesElem = getCdvFileViewElem();
 		if (expandedCommit === null || expandedCommit.fileTree === null || expandedCommit.fileChanges === null || filesElem === null) return;
+		const scrollElem = document.getElementById('cdvContent') || document.getElementById('cdvFiles');
+		const prevScrollTop = force && scrollElem !== null ? scrollElem.scrollTop : 0;
+		const floatingBar = document.getElementById('cdvFileFloatingBar');
+		if (floatingBar !== null) floatingBar.classList.add('hidden');
 		GitGraphView.closeCdvContextMenuIfOpen(expandedCommit);
-		this.setFileViewType(type);
+		if (persistRepoOverride) this.setFileViewType(type);
 		const commitOrder = this.view.getCommitOrder(expandedCommit.commitHash, expandedCommit.compareWithHash === null ? expandedCommit.commitHash : expandedCommit.compareWithHash);
 		filesElem.innerHTML = generateFileViewHtml(expandedCommit.fileTree, expandedCommit.fileChanges, expandedCommit.lastViewedFile, expandedCommit.contextMenuOpen.fileView, type, commitOrder.to === UNCOMMITTED);
 		this.makeCdvFileViewInteractive();
 		this.renderCdvFileViewTypeBtns();
+		if (force && scrollElem !== null) {
+			scrollElem.scrollTop = Math.min(prevScrollTop, Math.max(0, scrollElem.scrollHeight - scrollElem.clientHeight));
+		}
 	}
 
 	public makeCdvFileViewInteractive() {
@@ -321,6 +328,59 @@ class CdvFileView {
 			alterFileTreeFolderOpen(expandedCommit.fileTree, decodeURIComponent(sourceElem.dataset.folderpath!), isOpen);
 			this.renderCdvFileViewTypeBtns();
 			this.view.saveState();
+		});
+
+		addListenerToClass('fileTreeFolder', 'contextmenu', (e: Event) => {
+			handledEvent(e);
+			const expandedCommit = this.view.expandedCommit;
+			if (expandedCommit === null || expandedCommit.fileTree === null || e.target === null) return;
+			const sourceElem = <HTMLElement>(<Element>e.target).closest('.fileTreeFolder');
+			const folderPath = decodeURIComponent(sourceElem.dataset.folderpath!);
+			const targetFolder = getFolderByPath(expandedCommit.fileTree, folderPath);
+			const folderStats = getFileTreeFolderOpenStats(expandedCommit.fileTree);
+			const subStats = targetFolder !== null ? getFileTreeFolderOpenStats(targetFolder) : { total: 0, openCount: 0, closedCount: 0 };
+			const setSubtreeOpen = (open: boolean) => {
+				if (targetFolder === null) return;
+				targetFolder.open = open;
+				setAllFileTreeFoldersOpen(targetFolder, open);
+				this.refreshCdvFileView();
+				this.view.saveState();
+			};
+			contextMenu.show([
+				[
+					{
+						title: t('Expand Folder & Subfolders'),
+						icon: MENU_ICONS.expandAll,
+						visible: targetFolder !== null && (!targetFolder.open || subStats.closedCount > 0),
+						onClick: () => setSubtreeOpen(true)
+					},
+					{
+						title: t('Collapse Folder & Subfolders'),
+						icon: MENU_ICONS.collapseAll,
+						visible: targetFolder !== null && (targetFolder.open || subStats.openCount > 0),
+						onClick: () => setSubtreeOpen(false)
+					}
+				],
+				[
+					{
+						title: t('Expand All Folders'),
+						icon: MENU_ICONS.expandAll,
+						visible: folderStats.closedCount > 0,
+						onClick: () => this.setAllFoldersOpen(true)
+					},
+					{
+						title: t('Collapse All Folders'),
+						icon: MENU_ICONS.collapseAll,
+						visible: folderStats.openCount > 0,
+						onClick: () => this.setAllFoldersOpen(false)
+					}
+				]
+			], false, {
+				type: TargetType.CommitDetailsView,
+				hash: expandedCommit.commitHash,
+				index: this.view.commitLookup[expandedCommit.commitHash],
+				elem: sourceElem
+			}, <MouseEvent>e, this.view.viewElem, () => { });
 		});
 
 		addListenerToClass('fileTreeRepo', 'click', (e) => {
@@ -814,11 +874,15 @@ class CdvFileView {
 		if (folderGroup !== null) folderGroup.style.display = showFolderBtns ? '' : 'none';
 		if (expandAllBtn !== null) {
 			expandAllBtn.style.display = showFolderBtns ? '' : 'none';
-			alterClass(expandAllBtn, 'disabled', !showFolderBtns || folderStats.closedCount === 0);
+			const disabled = !showFolderBtns || folderStats.closedCount === 0;
+			alterClass(expandAllBtn, 'disabled', disabled);
+			expandAllBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
 		}
 		if (collapseAllBtn !== null) {
 			collapseAllBtn.style.display = showFolderBtns ? '' : 'none';
-			alterClass(collapseAllBtn, 'disabled', !showFolderBtns || folderStats.openCount === 0);
+			const disabled = !showFolderBtns || folderStats.openCount === 0;
+			alterClass(collapseAllBtn, 'disabled', disabled);
+			collapseAllBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
 		}
 	}
 

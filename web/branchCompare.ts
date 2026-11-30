@@ -348,7 +348,9 @@ class BranchCompare {
 			const hasStats = file.additions !== null && file.deletions !== null;
 			return '<button type="button" class="comparePanelFile' + (hasStats ? ' hasDiffStats' : '') + (file.newFilePath === this.lastViewedFile ? ' ' + CLASS_LAST_VIEWED_FILE : '') + '" data-index="' + index + '" title="' + escapeHtml(file.newFilePath) + '"><span class="comparePanelFileMain"><span class="comparePanelStatus status' + file.type + '">' + file.type + '</span>' +
 					'<span class="comparePanelFileName">' + escapeHtml(file.newFilePath.substring(slash + 1)) + ' <span>' + escapeHtml(file.type === GG.GitFileStatus.Renamed ? t('{0} (from {1})', file.newFilePath.substring(0, slash + 1), file.oldFilePath) : file.newFilePath.substring(0, slash + 1)) + '</span></span></span>' +
-					(hasStats ? '<span class="comparePanelStats"><span class="fileTreeFileAdd">+' + file.additions + '</span> <span class="fileTreeFileDel">−' + file.deletions + '</span></span>' : '') + '</button>';
+					(hasStats
+						? '<span class="comparePanelStats"><span class="fileTreeFileAdd">+' + file.additions + '</span> <span class="fileTreeFileDel">−' + file.deletions + '</span></span>'
+						: (file.type !== GG.GitFileStatus.Deleted ? '<span class="fileTreeFileBinary" title="' + t('Binary file') + '">BIN</span>' : '')) + '</button>';
 		}).join('') : '<div class="comparePanelEmpty">' + t('No files are changed.') + '</div>') + '</div>' +
 			'<div class="comparePanelActions">' +
 			(this.fileChanges.length > 0 ? '<button type="button" class="cdvActionBtn primary" data-panel="openAll">' + MENU_ICONS.diff + t('Open All Changes') + '</button>' : '') +

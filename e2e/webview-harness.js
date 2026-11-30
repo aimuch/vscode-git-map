@@ -586,14 +586,26 @@
 			// File stat alignment guides & Expand All / Collapse All folders toolbar
 			assert(document.body.dataset.fileStatGuides === 'on' && document.querySelectorAll('#cdvFileView .fileTreeFileRecord.hasDiffStats').length === 3, 'Expected fileStatGuides=on and .hasDiffStats on text files');
 			const expandAllBtn = document.getElementById('cdvExpandAllFolders'), collapseAllBtn = document.getElementById('cdvCollapseAllFolders');
+			const tabTools = document.querySelector('#cdvTabs .cdvTabTools');
 			assert(expandAllBtn !== null && collapseAllBtn !== null && expandAllBtn.style.display !== 'none' && collapseAllBtn.style.display !== 'none', 'Expected Expand All & Collapse All folder buttons in Tree view');
-			assert(expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Expected Expand All disabled when all folders are open');
+			assert(tabTools !== null && !tabTools.classList.contains('hidden'), 'Expected .cdvTabTools visible on Changed Files tab');
+			assert(expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'true' && !collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'false', 'Expected Expand All disabled with aria-disabled synced when all folders are open');
+			const folderCountBadge = document.querySelector('#cdvFileView .fileTreeFolder .fileTreeFolderCount');
+			assert(folderCountBadge !== null && folderCountBadge.textContent === '2', 'Expected folder file count badge = 2 on src folder, got: ' + (folderCountBadge && folderCountBadge.textContent));
 			await shot('cdv-file-guides-and-folders');
 			mouse(collapseAllBtn, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled') && collapseAllBtn.classList.contains('disabled'), 'Collapse All Folders did not collapse folders or update button states');
+			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'false' && collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'true', 'Collapse All Folders did not collapse folders or update button states');
 			mouse(expandAllBtn, 'click');
-			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Expand All Folders did not expand folders or update button states');
+			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled') && expandAllBtn.getAttribute('aria-disabled') === 'true' && !collapseAllBtn.classList.contains('disabled') && collapseAllBtn.getAttribute('aria-disabled') === 'false', 'Expand All Folders did not expand folders or update button states');
 			const firstFolder = document.querySelector('#cdvFileView .fileTreeFolder');
+			mouse(firstFolder, 'contextmenu');
+			const folderMenu = await waitFor('folder context menu to open', () => document.querySelector('.contextMenu'));
+			const collapseMenuItem = Array.from(folderMenu.querySelectorAll('.contextMenuItem')).find((item) => item.textContent.includes('Collapse All Folders'));
+			assert(collapseMenuItem !== undefined, 'Expected Collapse All Folders in folder context menu');
+			mouse(collapseMenuItem, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled'), 'Folder context menu Collapse All Folders did not collapse folders');
+			mouse(expandAllBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled'), 'Expand All Folders did not restore open state after folder context menu collapse');
 			mouse(firstFolder, 'click');
 			assert(firstFolder.parentElement.classList.contains('closed') && !expandAllBtn.classList.contains('disabled') && collapseAllBtn.classList.contains('disabled'), 'Clicking individual folder did not update folder toggle button states');
 			mouse(firstFolder, 'click');
@@ -606,8 +618,10 @@
 			mouse(document.querySelector('.cdvTab[data-tab="message"]'), 'click');
 			const messageView = document.getElementById('cdvMessageView');
 			assert(!messageView.classList.contains('hidden') && document.getElementById('cdvFileView').classList.contains('hidden') && messageView.textContent.includes('Commit:'), 'The Commit Message tab wasn\'t shown');
+			assert(document.querySelector('#cdvTabs .cdvTabTools').classList.contains('hidden'), '.cdvTabTools should be hidden when Commit Message tab is active');
 			mouse(document.querySelector('.cdvTab[data-tab="files"]'), 'click');
 			assert(messageView.classList.contains('hidden') && !document.getElementById('cdvFileView').classList.contains('hidden'), 'The Changed Files tab wasn\'t shown');
+			assert(!document.querySelector('#cdvTabs .cdvTabTools').classList.contains('hidden'), '.cdvTabTools should show again when Changed Files tab is active');
 
 			mouse(document.getElementById('cdvNext'), 'click');
 			await waitFor('the next commit to be loaded', () => commitRow(4).classList.contains('commitDetailsOpen') && document.querySelector('#cdv .fileTreeFileRecord'));
@@ -2446,7 +2460,7 @@
 					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
 					return s && s.settings['commitDetailsView.fileView.fileTree.defaultState'] === 'expanded';
 				});
-				assert(document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewChildren') !== null, 'CDV live preview did not expand folders for defaultState=expanded');
+				assert(document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewChildren') !== null && document.querySelector('#settingsPreview-cdvFileView .fileTreeFileBinary') !== null, 'CDV live preview did not expand folders and show BIN badge');
 				const guidesChkNow = document.querySelector('#settingsCategory-commit-details input[data-kind="check"][data-skey="commitDetailsView.fileView.statGuides"]');
 				guidesChkNow.checked = false;
 				guidesChkNow.dispatchEvent(new Event('change', { bubbles: true }));

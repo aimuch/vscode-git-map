@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.9.5 - 2026-11-30
+* **Folder Summary Badges, Context Menu & BIN Indicators**:
+    * Added recursive file count pills (`.fileTreeFolderCount`) and aggregate `+N −M` stats (`.fileTreeFolderStats`) on folders in the Commit Details file tree.
+    * Added subtle `BIN` badges (`.fileTreeFileBinary`) for binary files across Commit Details View, Branch Comparison, and the Settings live preview when alignment guides are enabled (keeping untracked text files clean).
+    * Added a right-click context menu on folders (`Expand/Collapse Folder & Subfolders`, `Expand/Collapse All Folders`) along with `role="button"`, `aria-label`, and synchronized `aria-disabled` attributes.
+* **Toolbar, Theme & State Synchronization Polish**:
+    * Automatically hid `.cdvTabTools` on non-file tabs (`Commit Message` / `Explain`), aligned grouped inline toolbar styling and icon sizing inside `#cdvControls`, and added semantic colorful icon tones for tree/list/folder controls.
+    * Synced `.rowActionsTarget` highlight with `.fileTreeFileAddDel`, tightened narrow-pane stat pill widths, boosted light-theme alignment guide contrast, preserved scroll position on folder/file-view refreshes, and kept repositories configured to `Default` layout synced with global settings.
+
 ## 2.9.4 - 2026-11-30
 * **Expand All / Collapse All Folders & Default Tree State**:
     * Added **Expand All Folders** (`#cdvExpandAllFolders`) and **Collapse All Folders** (`#cdvCollapseAllFolders`) toolbar controls to the Commit Details View (both docked-right tabs and inline controls), visible in File Tree view when folders exist with compact-folder-aware disabled state synchronization.
