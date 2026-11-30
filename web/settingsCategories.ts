@@ -200,6 +200,16 @@ function getSettingsCategories(): ReadonlyArray<SettingsCategoryDef> {
 			]
 		},
 		{
+			id: 'commit-details', name: t('Commit Details View'), group: 'views', icon: 'diff', search: 'git-map.commitDetailsView', preview: 'cdvFileView',
+			hint: t('Configure the file tree folder state and visual diff-stat guides in Commit Details View and Branch Comparison'),
+			controls: [
+				{ kind: 'segmented', key: 'commitDetailsView.fileView.type', label: t('Default file view layout'), options: [['File Tree', t('File Tree')], ['File List', t('File List')]] },
+				{ kind: 'check', key: 'commitDetailsView.fileView.fileTree.compactFolders', label: t('Render folders in a compact form when single-child') },
+				{ kind: 'segmented', key: 'commitDetailsView.fileView.fileTree.defaultState', label: t('Default file tree folder state'), hint: t('Choose whether folders start expanded or collapsed when opening a commit'), options: [['expanded', t('Expanded')], ['collapsed', t('Collapsed')]] },
+				{ kind: 'check', key: 'commitDetailsView.fileView.statGuides', label: t('Show dotted alignment guides & tabular stat pills for changed files'), hint: t('Connects file names cleanly to + / - line counts in wide panels; omitted for binary files without stats.') }
+			]
+		},
+		{
 			id: 'scm-views', name: t('Git Map SCM'), group: 'views', icon: 'scm', search: 'git-map.views.scm', preview: 'scmViews',
 			hint: t('Folds the views of Git Map into one Git Map SCM view, alongside the built-in Source Control view'),
 			master: { key: 'views.scm.grouped.enabled', label: t('Git Map SCM View') },

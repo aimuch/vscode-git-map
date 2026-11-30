@@ -319,6 +319,7 @@ class CdvFileView {
 			parent.children[0].children[0].innerHTML = fileIcons.getFolderIcon(folderName.substring(folderName.lastIndexOf(' / ') + 1).trim(), isOpen);
 			parent.children[1].classList.toggle('hidden');
 			alterFileTreeFolderOpen(expandedCommit.fileTree, decodeURIComponent(sourceElem.dataset.folderpath!), isOpen);
+			this.renderCdvFileViewTypeBtns();
 			this.view.saveState();
 		});
 
@@ -786,6 +787,17 @@ class CdvFileView {
 		});
 	}
 
+	public setAllFoldersOpen(open: boolean) {
+		if (this.view.expandedCommit === null || this.view.expandedCommit.fileTree === null) return;
+		setAllFileTreeFoldersOpen(this.view.expandedCommit.fileTree, open);
+		if (this.getFileViewType() !== GG.FileViewType.Tree) {
+			this.setFileViewType(GG.FileViewType.Tree);
+		}
+		this.refreshCdvFileView();
+		this.renderCdvFileViewTypeBtns();
+		this.view.saveState();
+	}
+
 	public renderCdvFileViewTypeBtns() {
 		if (this.view.expandedCommit === null) return;
 		let treeBtnElem = document.getElementById('cdvFileViewTypeTree'), listBtnElem = document.getElementById('cdvFileViewTypeList');
@@ -794,6 +806,20 @@ class CdvFileView {
 		let listView = this.getFileViewType() === GG.FileViewType.List;
 		alterClass(treeBtnElem, CLASS_ACTIVE, !listView);
 		alterClass(listBtnElem, CLASS_ACTIVE, listView);
+
+		const expandAllBtn = document.getElementById('cdvExpandAllFolders'), collapseAllBtn = document.getElementById('cdvCollapseAllFolders');
+		const folderStats = (!listView && this.view.expandedCommit.fileTree !== null) ? getFileTreeFolderOpenStats(this.view.expandedCommit.fileTree) : { total: 0, openCount: 0, closedCount: 0 };
+		const showFolderBtns = !listView && folderStats.total > 0;
+		const folderGroup = document.getElementById('cdvFolderToggleGroup');
+		if (folderGroup !== null) folderGroup.style.display = showFolderBtns ? '' : 'none';
+		if (expandAllBtn !== null) {
+			expandAllBtn.style.display = showFolderBtns ? '' : 'none';
+			alterClass(expandAllBtn, 'disabled', !showFolderBtns || folderStats.closedCount === 0);
+		}
+		if (collapseAllBtn !== null) {
+			collapseAllBtn.style.display = showFolderBtns ? '' : 'none';
+			alterClass(collapseAllBtn, 'disabled', !showFolderBtns || folderStats.openCount === 0);
+		}
 	}
 
 	public renderCdvHideUnchangedBtn() {

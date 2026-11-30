@@ -1,5 +1,13 @@
 # Change Log
 
+## 2.9.4 - 2026-11-30
+* **Expand All / Collapse All Folders & Default Tree State**:
+    * Added **Expand All Folders** (`#cdvExpandAllFolders`) and **Collapse All Folders** (`#cdvCollapseAllFolders`) toolbar controls to the Commit Details View (both docked-right tabs and inline controls), visible in File Tree view when folders exist with compact-folder-aware disabled state synchronization.
+    * Added `git-map.commitDetailsView.fileView.fileTree.defaultState` (`"expanded" | "collapsed"`, default `"expanded"`) so folders can start expanded or collapsed when inspecting commits.
+* **File ↔ Diff-Stat Alignment Guides & Commit Details View Settings**:
+    * Added `git-map.commitDetailsView.fileView.statGuides` (default `true`) rendering dotted alignment leader lines bridging text file names to right-aligned tabular `+N −M` stat pills (omitted on binary files without stats), along with subtle alternating row striping and hairline dividers across Commit Details View and Branch Comparison.
+    * Added a **Commit Details View** Settings category with a live preview (`#settingsPreview-cdvFileView`) and live synchronization for layout type, compact folders, default folder state, and alignment guides.
+
 ## 2.9.3 - 2026-11-27
 * **Multi-Colour Status Bar Icon Font & High-Contrast Palette**:
     * Built OpenType `COLR` v0 + `CPAL` v0 icon font (`resources/git-map-color-icons.woff`) contributing multi-colour icons (`git-map-logo-color`, `git-map-rocket-color`, `git-map-commit-color`, `git-map-eye-color`, `git-map-zen-color`) so the 4-tone Git Map mark, colourful Launchpad rocket, commit blame icon, and editor mode icons pop crisply against `#007acc` blue, Dark, and Light Status Bars.

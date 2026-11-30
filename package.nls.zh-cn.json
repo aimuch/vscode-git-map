@@ -675,5 +675,9 @@
 	"command.ai.switchModel.title": "切换 AI 提供程序/模型...",
 	"config.ui.iconColorStyle.description": "选择 Git Map 视图、设置页、状态栏与 SCM 树视图中的图标采用多色语义配色还是跟随主题前景色。AI 与编码代理图标在两种模式下始终保持彩色；状态栏文字保持与主题一致以保证对比度，需处理的 PR 与评审模式使用原生高亮徽章。",
 	"config.ui.iconColorStyle.enumDescriptions.0": "单色图标，跟随 Visual Studio Code 主题前景色（AI 图标始终保持彩色）。",
-	"config.ui.iconColorStyle.enumDescriptions.1": "彩色图标，为 Git Map 视图、设置页、状态栏与 SCM 树视图图标赋予多色语义配色，状态栏文字保持高清主题对比度。"
+	"config.ui.iconColorStyle.enumDescriptions.1": "彩色图标，为 Git Map 视图、设置页、状态栏与 SCM 树视图图标赋予多色语义配色，状态栏文字保持高清主题对比度。",
+	"config.commitDetailsView.fileView.fileTree.defaultState.description": "控制打开提交时提交详情视图文件树中的文件夹默认是全部展开还是全部折叠。",
+	"config.commitDetailsView.fileView.fileTree.defaultState.expanded": "默认展开文件树中的所有文件夹。",
+	"config.commitDetailsView.fileView.fileTree.defaultState.collapsed": "默认折叠文件树中的所有文件夹。",
+	"config.commitDetailsView.fileView.statGuides.description": "在提交详情视图与分支对比面板中显示连接文件名与增删行数统计的点状引导线、轻柔斑马纹以及右对齐数字徽章。"
 }

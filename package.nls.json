@@ -675,5 +675,9 @@
 	"command.ai.switchModel.title": "Switch AI Provider / Model...",
 	"config.ui.iconColorStyle.description": "Choose whether icons across the Git Map View, Settings, Status Bar, and SCM Tree View use multi-colour semantic accents or follow the theme foreground. AI & Coding Agent icons stay colourful in both modes, while Status Bar text stays theme-matched with native alert pills.",
 	"config.ui.iconColorStyle.enumDescriptions.0": "Monochrome icons following the Visual Studio Code theme foreground (AI icons stay colourful).",
-	"config.ui.iconColorStyle.enumDescriptions.1": "Multi-colour icons across the Git Map View, Settings, Status Bar, and SCM Tree View, with crisp theme-matched Status Bar text and native alert pills."
+	"config.ui.iconColorStyle.enumDescriptions.1": "Multi-colour icons across the Git Map View, Settings, Status Bar, and SCM Tree View, with crisp theme-matched Status Bar text and native alert pills.",
+	"config.commitDetailsView.fileView.fileTree.defaultState.description": "Controls whether folders in the Commit Details View file tree start expanded or collapsed when opening a commit.",
+	"config.commitDetailsView.fileView.fileTree.defaultState.expanded": "Expand all folders in the file tree by default.",
+	"config.commitDetailsView.fileView.fileTree.defaultState.collapsed": "Collapse all folders in the file tree by default.",
+	"config.commitDetailsView.fileView.statGuides.description": "Show dotted alignment leader guides, subtle row striping, and tabular right-aligned stat badges linking each file name to its line change counts in Commit Details View and Branch Comparison."
 }

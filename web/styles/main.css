@@ -1149,7 +1149,7 @@ body.freezeFooter #footer{
 .cdvTabTools{
 	display:inline-flex;
 	align-items:center;
-	gap:6px;
+	gap:4px;
 	flex:0 0 auto;
 	margin:3px 0;
 }
@@ -1194,7 +1194,7 @@ body.freezeFooter #footer{
 	background:rgba(128,128,128,0.08);
 }
 #cdvTabs .cdvControlBtn{
-	width:22px;
+	width:20px;
 	height:20px;
 	margin:0;
 	border-radius:4px;
@@ -1207,8 +1207,21 @@ body.freezeFooter #footer{
 #cdvTabs .cdvControlBtn svg{
 	width:13px;
 	height:13px;
-	left:4.5px;
+	left:3.5px;
 	top:3.5px;
+}
+#cdvTabs .cdvControlBtn.cdvFolderToggleBtn svg{
+	fill:none;
+	stroke:var(--vscode-icon-foreground, var(--vscode-editor-foreground));
+	stroke-opacity:0.78;
+}
+#cdvControls .cdvControlBtn.cdvFolderToggleBtn svg{
+	fill:none;
+	stroke:var(--vscode-editor-foreground);
+	stroke-opacity:0.7;
+}
+#cdvControls .cdvControlBtn.cdvFolderToggleBtn:hover svg{
+	stroke-opacity:0.95;
 }
 .cdvTab{
 	display:inline-flex;
@@ -3442,8 +3455,8 @@ label > input[type=radio]:checked ~ .customRadio:after{
 }
 .comparePanelFile{
 	display:grid;
-	grid-template-columns:20px minmax(0, 1fr) auto;
-	column-gap:8px;
+	grid-template-columns:minmax(0, 1fr) auto;
+	column-gap:10px;
 	align-items:center;
 	width:100%;
 	padding:6px 10px;
@@ -3454,6 +3467,15 @@ label > input[type=radio]:checked ~ .customRadio:after{
 	font:inherit;
 	text-align:left;
 	cursor:pointer;
+}
+.comparePanelFileMain{
+	display:flex;
+	align-items:center;
+	gap:8px;
+	min-width:0;
+}
+.comparePanelFileMain > .comparePanelStatus{
+	flex:0 0 20px;
 }
 .comparePanelFile:last-child{
 	border-bottom:0;
@@ -4996,3 +5018,167 @@ body[data-icon-style="colorful"] .settingsStatusBarItemPreview svg.iconFillTone-
 .cdvActionsPreviewChip.primary{border-color:var(--vscode-focusBorder);background:var(--vscode-button-background);color:var(--vscode-button-foreground)}
 .cdvActionsPreviewChip.primary svg{stroke:currentColor}
 .cdvActionsPreviewChip svg{width:12px;height:12px}
+
+/* Commit Details View & Branch Comparison File ↔ Diff-Stat Alignment Guides */
+body[data-file-stat-guides="on"] .fileTreeFileRecord{
+	border-radius:4px;
+	border-bottom:1px solid color-mix(in srgb,var(--vscode-panel-border,rgba(128,128,128,.22)) 32%,transparent);
+}
+body[data-file-stat-guides="on"] ul.fileTreeFolderContents > li:nth-child(even) > .fileTreeFileRecord:not(:hover):not(.lastViewed):not(.cdvFileMultiSelected),
+body[data-file-stat-guides="on"] .comparePanelFiles > .comparePanelFile:nth-child(even):not(:hover):not(.lastViewed){
+	background-color:color-mix(in srgb,var(--vscode-foreground) 2.5%,transparent);
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFileText,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .comparePanelFileName{
+	flex:0 1 auto;
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFile::after,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .comparePanelFileMain::after{
+	content:'';
+	flex:1 1 16px;
+	min-width:12px;
+	height:2px;
+	margin:0 4px 0 10px;
+	align-self:center;
+	background-image:radial-gradient(circle,color-mix(in srgb,var(--vscode-foreground) 34%,transparent) 1px,transparent 1.15px);
+	background-size:6px 2px;
+	background-position:left center;
+	background-repeat:repeat-x;
+	opacity:.72;
+	transition:opacity .12s ease;
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats:hover .fileTreeFile::after,
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats.rowActionsTarget .fileTreeFile::after,
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats.lastViewed .fileTreeFile::after,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats:hover .comparePanelFileMain::after,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats.lastViewed .comparePanelFileMain::after{
+	background-image:radial-gradient(circle,color-mix(in srgb,var(--vscode-focusBorder,var(--vscode-foreground)) 78%,var(--vscode-foreground)) 1.1px,transparent 1.25px);
+	opacity:1;
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFileAddDel,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .comparePanelStats{
+	font-variant-numeric:tabular-nums;
+	justify-content:flex-end;
+	padding:1px 6px;
+	border-radius:4px;
+	background:color-mix(in srgb,var(--vscode-foreground) 4.5%,transparent);
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFileAddDel{
+	min-width:96px;
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats:hover .fileTreeFileAddDel,
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats.lastViewed .fileTreeFileAddDel,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats:hover .comparePanelStats,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats.lastViewed .comparePanelStats{
+	background:color-mix(in srgb,var(--vscode-focusBorder,var(--vscode-foreground)) 12%,transparent);
+}
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .comparePanelStats{
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+}
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFileAdd,
+body[data-file-stat-guides="on"] .fileTreeFileRecord.hasDiffStats .fileTreeFileDel,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .fileTreeFileAdd,
+body[data-file-stat-guides="on"] .comparePanelFile.hasDiffStats .fileTreeFileDel{
+	min-width:34px;
+	text-align:right;
+}
+
+/* Settings Live Preview: Commit Details File View */
+.settingsCdvPreviewMeta{
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+}
+.settingsCdvPreviewMeta svg{
+	width:12px;
+	height:12px;
+	fill:none;
+	stroke:currentColor;
+	margin-right:0;
+}
+.settingsCdvPreviewBody{
+	padding:6px 10px 8px;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+	font-size:12px;
+}
+.settingsCdvPreviewFolder{
+	display:flex;
+	align-items:center;
+	gap:6px;
+	padding:3px 6px;
+	font-weight:600;
+}
+.settingsCdvPreviewFolder svg{
+	width:14px;
+	height:14px;
+	flex:0 0 auto;
+}
+.settingsCdvPreviewChildren{
+	padding-left:16px;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+}
+.settingsCdvPreviewRow{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:8px;
+	padding:3px 6px;
+	border-radius:4px;
+}
+.settingsCdvPreviewBody.guidesOn .settingsCdvPreviewRow{
+	border-bottom:1px solid color-mix(in srgb,var(--vscode-panel-border,rgba(128,128,128,.2)) 28%,transparent);
+}
+.settingsCdvPreviewBody.guidesOn .settingsCdvPreviewRow:nth-child(even){
+	background:color-mix(in srgb,var(--vscode-foreground) 2.5%,transparent);
+}
+.settingsCdvPreviewMain{
+	flex:1 1 auto;
+	min-width:0;
+	display:flex;
+	align-items:center;
+	gap:6px;
+}
+.settingsCdvPreviewMain svg{
+	width:13px;
+	height:13px;
+	flex:0 0 auto;
+}
+.settingsCdvPreviewName{
+	flex:0 1 auto;
+	min-width:0;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+}
+.settingsCdvPreviewRow.hasStats.guidesOn .settingsCdvPreviewMain::after{
+	content:'';
+	flex:1 1 16px;
+	min-width:12px;
+	height:2px;
+	margin:0 2px 0 8px;
+	align-self:center;
+	background-image:radial-gradient(circle,color-mix(in srgb,var(--vscode-foreground) 34%,transparent) 1px,transparent 1.15px);
+	background-size:6px 2px;
+	background-position:left center;
+	background-repeat:repeat-x;
+}
+.settingsCdvPreviewStats{
+	flex:0 0 auto;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	font-family:var(--vscode-editor-font-family);
+	font-size:11px;
+	font-variant-numeric:tabular-nums;
+}
+.settingsCdvPreviewBody.guidesOn .settingsCdvPreviewStats{
+	padding:1px 6px;
+	border-radius:4px;
+	background:color-mix(in srgb,var(--vscode-foreground) 4.5%,transparent);
+}

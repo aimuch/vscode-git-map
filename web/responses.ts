@@ -162,7 +162,7 @@ function observeResponseMessages(gitGraph: GitGraphView, imageResizer: ImageResi
 				}
 				break;
 			case 'updateCdvConfig':
-				gitGraph.setCdvConfig(msg.actions, msg.hideUnchangedRegions, msg.pullRequestStatusEnabled, msg.rowActions);
+				gitGraph.setCdvConfig(msg.actions, msg.hideUnchangedRegions, msg.pullRequestStatusEnabled, msg.rowActions, msg.fileTreeDefaultExpanded, msg.statGuides, msg.fileTreeCompactFolders, msg.fileViewType);
 				break;
 			case 'loadBranchCommits':
 				gitGraph.processLoadBranchCommitsResponse(msg);

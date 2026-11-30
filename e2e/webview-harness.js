@@ -583,6 +583,26 @@
 			mouse(document.getElementById('cdvFileViewTypeTree'), 'click');
 			assert(document.querySelectorAll('#cdvFileView .fileTreeFileRecord.lastViewed').length === 1, 'lastViewed highlight was not preserved when switching back to Tree view');
 
+			// File stat alignment guides & Expand All / Collapse All folders toolbar
+			assert(document.body.dataset.fileStatGuides === 'on' && document.querySelectorAll('#cdvFileView .fileTreeFileRecord.hasDiffStats').length === 3, 'Expected fileStatGuides=on and .hasDiffStats on text files');
+			const expandAllBtn = document.getElementById('cdvExpandAllFolders'), collapseAllBtn = document.getElementById('cdvCollapseAllFolders');
+			assert(expandAllBtn !== null && collapseAllBtn !== null && expandAllBtn.style.display !== 'none' && collapseAllBtn.style.display !== 'none', 'Expected Expand All & Collapse All folder buttons in Tree view');
+			assert(expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Expected Expand All disabled when all folders are open');
+			await shot('cdv-file-guides-and-folders');
+			mouse(collapseAllBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') !== null && !expandAllBtn.classList.contains('disabled') && collapseAllBtn.classList.contains('disabled'), 'Collapse All Folders did not collapse folders or update button states');
+			mouse(expandAllBtn, 'click');
+			assert(document.querySelector('#cdvFileView li.closed') === null && expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Expand All Folders did not expand folders or update button states');
+			const firstFolder = document.querySelector('#cdvFileView .fileTreeFolder');
+			mouse(firstFolder, 'click');
+			assert(firstFolder.parentElement.classList.contains('closed') && !expandAllBtn.classList.contains('disabled') && collapseAllBtn.classList.contains('disabled'), 'Clicking individual folder did not update folder toggle button states');
+			mouse(firstFolder, 'click');
+			assert(!firstFolder.parentElement.classList.contains('closed') && expandAllBtn.classList.contains('disabled') && !collapseAllBtn.classList.contains('disabled'), 'Re-opening individual folder did not restore folder toggle button states');
+			mouse(document.getElementById('cdvFileViewTypeList'), 'click');
+			assert(expandAllBtn.style.display === 'none' && collapseAllBtn.style.display === 'none', 'Folder toggle buttons should hide in File List view');
+			mouse(document.getElementById('cdvFileViewTypeTree'), 'click');
+			assert(expandAllBtn.style.display !== 'none' && collapseAllBtn.style.display !== 'none', 'Folder toggle buttons should show again in File Tree view');
+
 			mouse(document.querySelector('.cdvTab[data-tab="message"]'), 'click');
 			const messageView = document.getElementById('cdvMessageView');
 			assert(!messageView.classList.contains('hidden') && document.getElementById('cdvFileView').classList.contains('hidden') && messageView.textContent.includes('Commit:'), 'The Commit Message tab wasn\'t shown');
@@ -2406,9 +2426,34 @@
 				assert(sbLivePreview !== null && sbLivePreview.querySelector('[data-sb-item="gitMap"]') !== null, 'Status Bar category is missing its live preview strip');
 				assert(statusBarSec.querySelectorAll('.settingsStatusBarItemPreview[data-sb-badge]').length === 3, 'Expected inline Status Bar preview pills for Blame, Launchpad & Editor Mode');
 				assert(document.getElementById('settingsPreview-launchpad') !== null && document.getElementById('settingsPreview-editorModes') !== null, 'Launchpad & Editor Modes categories should have live Status Bar previews');
-				['terminalLinks', 'startWork', 'scmViews', 'commitsView', 'stashesView', 'dates', 'menus'].forEach((pid) => {
+				['cdvFileView', 'terminalLinks', 'startWork', 'scmViews', 'commitsView', 'stashesView', 'dates', 'menus'].forEach((pid) => {
 					assert(document.getElementById('settingsPreview-' + pid) !== null, 'Missing Settings live preview #' + pid);
 				});
+				const cdvSec = document.getElementById('settingsCategory-commit-details');
+				assert(cdvSec !== null, 'Missing Commit Details View settings category');
+				const cdvCollapseSeg = cdvSec.querySelector('.settingsSegmentedCtl[data-skey="commitDetailsView.fileView.fileTree.defaultState"] .settingsSegment[data-value="collapsed"]');
+				const cdvExpandSeg = cdvSec.querySelector('.settingsSegmentedCtl[data-skey="commitDetailsView.fileView.fileTree.defaultState"] .settingsSegment[data-value="expanded"]');
+				const cdvGuidesChk = cdvSec.querySelector('input[data-kind="check"][data-skey="commitDetailsView.fileView.statGuides"]');
+				assert(cdvCollapseSeg !== null && cdvExpandSeg !== null && cdvGuidesChk !== null, 'Missing Commit Details View tree defaultState or statGuides controls');
+				mouse(cdvCollapseSeg, 'click');
+				await waitFor('commitDetailsView.fileView.fileTree.defaultState=collapsed saved', () => {
+					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
+					return s && s.settings['commitDetailsView.fileView.fileTree.defaultState'] === 'collapsed';
+				});
+				assert(document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewChildren') === null, 'CDV live preview did not collapse folders for defaultState=collapsed');
+				mouse(document.querySelector('#settingsCategory-commit-details .settingsSegmentedCtl[data-skey="commitDetailsView.fileView.fileTree.defaultState"] .settingsSegment[data-value="expanded"]'), 'click');
+				await waitFor('commitDetailsView.fileView.fileTree.defaultState=expanded saved', () => {
+					const s = requestsOf('saveExtendedSettings').slice(-1)[0];
+					return s && s.settings['commitDetailsView.fileView.fileTree.defaultState'] === 'expanded';
+				});
+				assert(document.querySelector('#settingsPreview-cdvFileView .settingsCdvPreviewChildren') !== null, 'CDV live preview did not expand folders for defaultState=expanded');
+				const guidesChkNow = document.querySelector('#settingsCategory-commit-details input[data-kind="check"][data-skey="commitDetailsView.fileView.statGuides"]');
+				guidesChkNow.checked = false;
+				guidesChkNow.dispatchEvent(new Event('change', { bubbles: true }));
+				assert(document.body.dataset.fileStatGuides === 'off', 'Unchecking statGuides did not set data-file-stat-guides=off');
+				guidesChkNow.checked = true;
+				guidesChkNow.dispatchEvent(new Event('change', { bubbles: true }));
+				assert(document.body.dataset.fileStatGuides === 'on', 'Re-checking statGuides did not restore data-file-stat-guides=on');
 				assert(document.getElementById('settingsRemotesLivePreview') !== null, 'Missing #settingsRemotesLivePreview');
 
 				// Two-mode global icon colour style switcher (monochrome vs colorful; AI icons stay colorful in both modes)

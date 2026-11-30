@@ -149,6 +149,7 @@ class GitGraphView {
 		this.gitRepos = initialState.repos;
 		this.config = initialState.config;
 		applyIconColorStyle(String((this.config.settingValues && this.config.settingValues['ui.iconColorStyle']) || this.config.iconColorStyle || 'monochrome'));
+		applyFileStatGuides(this.config.commitDetailsView.statGuides);
 		this.maxCommits = this.config.initialLoadCommits;
 		this.viewElem = viewElem;
 		this.actions = new ViewActions(this);
@@ -1206,10 +1207,49 @@ class GitGraphView {
 		}
 	}
 
-	public setCdvConfig(actions: ReadonlyArray<string>, hideUnchangedRegions: boolean, pullRequestStatusEnabled?: boolean, rowActions?: GG.RowActionsConfig) {
+	public setFileTreeCompactFolders(compact: boolean) {
+		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).fileTreeCompactFolders = compact;
+		if (this.expandedCommit !== null && this.expandedCommit.fileTree !== null) {
+			this.cdvFileView.refreshCdvFileView();
+			this.cdvFileView.renderCdvFileViewTypeBtns();
+		}
+	}
+
+	public setDefaultFileViewType(type: GG.FileViewType) {
+		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).fileViewType = type;
+		if (this.expandedCommit !== null && this.expandedCommit.fileTree !== null) {
+			this.cdvFileView.changeFileViewType(type);
+		}
+	}
+
+	public setFileTreeDefaultExpanded(expanded: boolean) {
+		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).fileTreeDefaultExpanded = expanded;
+		if (this.expandedCommit !== null && this.expandedCommit.fileTree !== null) {
+			this.cdvFileView.setAllFoldersOpen(expanded);
+		}
+	}
+
+	public setFileStatGuides(enabled: boolean) {
+		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).statGuides = enabled;
+		applyFileStatGuides(enabled);
+	}
+
+	public setCdvConfig(actions: ReadonlyArray<string>, hideUnchangedRegions: boolean, pullRequestStatusEnabled?: boolean, rowActions?: GG.RowActionsConfig, fileTreeDefaultExpanded?: boolean, statGuides?: boolean, fileTreeCompactFolders?: boolean, fileViewType?: GG.FileViewType) {
 		if (typeof rowActions !== 'undefined') {
 			(<GG.Writeable<GG.GitGraphViewConfig>>this.config).rowActions = rowActions;
 			this.rowActions.hide();
+		}
+		if (typeof fileTreeCompactFolders === 'boolean' && this.config.commitDetailsView.fileTreeCompactFolders !== fileTreeCompactFolders) {
+			this.setFileTreeCompactFolders(fileTreeCompactFolders);
+		}
+		if (typeof fileViewType !== 'undefined' && this.config.commitDetailsView.fileViewType !== fileViewType) {
+			this.setDefaultFileViewType(fileViewType);
+		}
+		if (typeof fileTreeDefaultExpanded === 'boolean' && this.config.commitDetailsView.fileTreeDefaultExpanded !== fileTreeDefaultExpanded) {
+			this.setFileTreeDefaultExpanded(fileTreeDefaultExpanded);
+		}
+		if (typeof statGuides === 'boolean') {
+			this.setFileStatGuides(statGuides);
 		}
 		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).actions = actions;
 		(<GG.Writeable<GG.CommitDetailsViewConfig>>this.config.commitDetailsView).hideUnchangedRegions = hideUnchangedRegions;
@@ -3236,7 +3276,7 @@ class GitGraphView {
 				} else if (j < path.length - 1) {
 					if (typeof cur.contents[path[j]] === 'undefined') {
 						contents = {};
-						cur.contents[path[j]] = { type: 'folder', name: path[j], folderPath: absPath.substring(this.currentRepo.length + 1), contents: contents, open: true, reviewed: true };
+						cur.contents[path[j]] = { type: 'folder', name: path[j], folderPath: absPath.substring(this.currentRepo.length + 1), contents: contents, open: this.config.commitDetailsView.fileTreeDefaultExpanded, reviewed: true };
 					}
 					cur = <FileTreeFolder>cur.contents[path[j]];
 				} else if (path[j] !== '') {
@@ -3411,7 +3451,7 @@ class GitGraphView {
 			activeTab = (this.activeCdvTab === 'explain' && explainPossible) || (this.activeCdvTab === 'message' && messageHtml !== '') ? this.activeCdvTab : 'files';
 			html += '</div><div id="cdvFiles">' + ((isRight || explainPossible)
 				? '<div id="cdvTabs"><span class="cdvTab' + (activeTab === 'files' ? ' active' : '') + '" data-tab="files">' + MENU_ICONS.files + t('Changed Files') + ' · ' + expandedCommit.fileChanges!.length + '</span>' + (messageHtml !== '' ? '<span class="cdvTab' + (activeTab === 'message' ? ' active' : '') + '" data-tab="message">' + MENU_ICONS.subject + t('Commit Message') + '</span>' : '') + (explainPossible ? '<span class="cdvTab' + (activeTab === 'explain' ? ' active' : '') + '" data-tab="explain">' + CommitExplainer.ICON + t('Explain') + '</span>' : '') + '<span class="cdvTabsSpacer"></span>' +
-					(isRight ? '<div class="cdvTabTools"><div class="cdvViewModeGroup"><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div></div></div>' : '') + '</div>' +
+					(isRight ? '<div class="cdvTabTools"><div id="cdvFolderToggleGroup" class="cdvViewModeGroup cdvFolderToggleGroup"><div id="cdvExpandAllFolders" class="cdvControlBtn cdvFolderToggleBtn" title="' + t('Expand All Folders') + '">' + CDV_TREE_ICONS.expandAll + '</div><div id="cdvCollapseAllFolders" class="cdvControlBtn cdvFolderToggleBtn" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div></div><div class="cdvViewModeGroup"><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div></div></div>' : '') + '</div>' +
 					'<div id="cdvFileView"' + (activeTab !== 'files' ? ' class="hidden"' : '') + '>' + fileViewHtml + '</div>' + (messageHtml !== '' ? '<div id="cdvMessageView"' + (activeTab !== 'message' ? ' class="hidden"' : '') + '>' + messageHtml + '</div>' : '') + (explainPossible ? '<div id="cdvExplainView"' + (activeTab !== 'explain' ? ' class="hidden"' : '') + '></div>' : '')
 				: fileViewHtml) + '</div><div id="cdvDivider"></div>';
 		}
@@ -3431,7 +3471,7 @@ class GitGraphView {
 		} else {
 			html += '</div><div id="cdvControls"><div id="cdvClose" class="cdvControlBtn" title="' + t('Close') + '">' + SVG_ICONS.close + '</div>' +
 				(codeReviewPossible ? '<div id="cdvCodeReview" class="cdvControlBtn">' + SVG_ICONS.review + '</div>' : '') +
-				(!expandedCommit.loading ? '<div class="cdvControlSep"></div><div id="cdvHideUnchanged" class="cdvControlBtn">' + MENU_ICONS.foldDiff + '</div><div class="cdvControlSep"></div><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div>' : '') +
+				(!expandedCommit.loading ? '<div class="cdvControlSep"></div><div id="cdvHideUnchanged" class="cdvControlBtn">' + MENU_ICONS.foldDiff + '</div><div class="cdvControlSep"></div><div id="cdvExpandAllFolders" class="cdvControlBtn cdvFolderToggleBtn" title="' + t('Expand All Folders') + '">' + CDV_TREE_ICONS.expandAll + '</div><div id="cdvCollapseAllFolders" class="cdvControlBtn cdvFolderToggleBtn" title="' + t('Collapse All Folders') + '">' + CDV_TREE_ICONS.collapseAll + '</div><div id="cdvFileViewTypeTree" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File Tree View') + '">' + SVG_ICONS.fileTree + '</div><div id="cdvFileViewTypeList" class="cdvControlBtn cdvFileViewTypeBtn" title="' + t('File List View') + '">' + SVG_ICONS.fileList + '</div>' : '') +
 				(externalDiffPossible ? '<div id="cdvExternalDiff" class="cdvControlBtn">' + SVG_ICONS.linkExternal + '</div>' : '') +
 				'</div><div class="cdvHeightResize"></div>';
 		}
@@ -3527,6 +3567,14 @@ class GitGraphView {
 					contextMenu.close();
 				}
 			}, () => this.saveState());
+
+			document.getElementById('cdvExpandAllFolders')?.addEventListener('click', () => {
+				this.cdvFileView.setAllFoldersOpen(true);
+			});
+
+			document.getElementById('cdvCollapseAllFolders')?.addEventListener('click', () => {
+				this.cdvFileView.setAllFoldersOpen(false);
+			});
 
 			document.getElementById('cdvFileViewTypeTree')!.addEventListener('click', () => {
 				this.cdvFileView.changeFileViewType(GG.FileViewType.Tree);

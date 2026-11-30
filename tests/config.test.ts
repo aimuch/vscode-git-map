@@ -158,6 +158,38 @@ describe('Config', () => {
 			});
 		});
 
+		describe('fileTreeDefaultExpanded', () => {
+			it('Should return TRUE when the configuration value is "expanded"', () => {
+				vscode.mockExtensionSettingReturnValue('commitDetailsView.fileView.fileTree.defaultState', 'expanded');
+				expect(config.commitDetailsView.fileTreeDefaultExpanded).toBe(true);
+			});
+
+			it('Should return FALSE when the configuration value is "collapsed"', () => {
+				vscode.mockExtensionSettingReturnValue('commitDetailsView.fileView.fileTree.defaultState', 'collapsed');
+				expect(config.commitDetailsView.fileTreeDefaultExpanded).toBe(false);
+			});
+
+			it('Should return TRUE by default when the configuration value is unknown', () => {
+				expect(config.commitDetailsView.fileTreeDefaultExpanded).toBe(true);
+			});
+		});
+
+		describe('statGuides', () => {
+			it('Should return TRUE when the configuration value is TRUE', () => {
+				vscode.mockExtensionSettingReturnValue('commitDetailsView.fileView.statGuides', true);
+				expect(config.commitDetailsView.statGuides).toBe(true);
+			});
+
+			it('Should return FALSE when the configuration value is FALSE', () => {
+				vscode.mockExtensionSettingReturnValue('commitDetailsView.fileView.statGuides', false);
+				expect(config.commitDetailsView.statGuides).toBe(false);
+			});
+
+			it('Should return TRUE by default when the configuration value is unknown', () => {
+				expect(config.commitDetailsView.statGuides).toBe(true);
+			});
+		});
+
 		describe('fileViewType', () => {
 			it('Should return FileViewType.Tree when the configuration value is "File Tree"', () => {
 				// Setup

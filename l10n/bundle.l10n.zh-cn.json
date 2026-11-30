@@ -2513,5 +2513,21 @@
 	"Git Map Menu (Submenu)": "Git Map 子菜单",
 	"Inline Context Menu": "平铺在右键菜单",
 	"Menu Hidden": "已隐藏",
-	"Opens commit & ref links in": "打开提交与引用链接的方式"
+	"Opens commit & ref links in": "打开提交与引用链接的方式",
+	"Expand All Folders": "全部展开文件夹",
+	"Collapse All Folders": "全部折叠文件夹",
+	"Commit Details View": "提交详情视图",
+	"Configure the file tree folder state and visual diff-stat guides in Commit Details View and Branch Comparison": "配置提交详情视图与分支对比面板中的文件树文件夹默认状态及差异统计引导线",
+	"Default file view layout": "默认文件视图布局",
+	"File Tree": "文件树",
+	"File List": "文件列表",
+	"Render folders in a compact form when single-child": "当仅有一个子文件夹时以紧凑形式折叠显示",
+	"Default file tree folder state": "文件树文件夹默认状态",
+	"Choose whether folders start expanded or collapsed when opening a commit": "选择打开提交时文件树中的文件夹默认全部展开还是全部折叠",
+	"Expanded": "默认展开",
+	"Collapsed": "默认折叠",
+	"Show dotted alignment guides & tabular stat pills for changed files": "为已更改文件显示点状对齐引导线与表格对齐的统计徽章",
+	"Connects file names cleanly to + / - line counts in wide panels; omitted for binary files without stats.": "在较宽面板中用引导线清晰连接文件名与 + / - 改动行数；无行统计的二进制文件不显示引导线。",
+	"Guides On": "引导线开启",
+	"Guides Off": "引导线关闭"
 }

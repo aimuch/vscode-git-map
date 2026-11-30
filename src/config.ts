@@ -151,11 +151,13 @@ class Config {
 			actions: this.cdvActions,
 			autoCenter: !!this.getRenamedExtensionSetting('commitDetailsView.autoCenter', 'autoCenterCommitDetailsView', true),
 			fileTreeCompactFolders: !!this.getRenamedExtensionSetting('commitDetailsView.fileView.fileTree.compactFolders', 'commitDetailsViewFileTreeCompactFolders', true),
+			fileTreeDefaultExpanded: this.config.get<string>('commitDetailsView.fileView.fileTree.defaultState', 'expanded') !== 'collapsed',
 			fileViewType: this.getRenamedExtensionSetting<string>('commitDetailsView.fileView.type', 'defaultFileViewType', 'File Tree') === 'File List'
 				? FileViewType.List
 				: FileViewType.Tree,
 			hideUnchangedRegions: this.hideUnchangedRegions,
-			location: this.getCommitDetailsViewLocation()
+			location: this.getCommitDetailsViewLocation(),
+			statGuides: this.config.get<boolean>('commitDetailsView.fileView.statGuides', true)
 		};
 	}
 

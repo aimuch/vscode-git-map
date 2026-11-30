@@ -1,7 +1,7 @@
 {
 	"name": "git-map",
 	"displayName": "Git Map",
-	"version": "2.9.3",
+	"version": "2.9.4",
 	"publisher": "aimdev",
 	"author": {
 		"name": "Andy",
@@ -1242,6 +1242,24 @@
 					"type": "boolean",
 					"default": true,
 					"description": "%config.commitDetailsView.fileView.fileTree.compactFolders.description%"
+				},
+				"git-map.commitDetailsView.fileView.fileTree.defaultState": {
+					"type": "string",
+					"enum": [
+						"expanded",
+						"collapsed"
+					],
+					"enumDescriptions": [
+						"%config.commitDetailsView.fileView.fileTree.defaultState.expanded%",
+						"%config.commitDetailsView.fileView.fileTree.defaultState.collapsed%"
+					],
+					"default": "expanded",
+					"description": "%config.commitDetailsView.fileView.fileTree.defaultState.description%"
+				},
+				"git-map.commitDetailsView.fileView.statGuides": {
+					"type": "boolean",
+					"default": true,
+					"description": "%config.commitDetailsView.fileView.statGuides.description%"
 				},
 				"git-map.commitDetailsView.fileView.type": {
 					"type": "string",

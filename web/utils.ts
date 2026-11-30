@@ -74,6 +74,15 @@ function applyIconColorStyle(style: string) {
 	document.body.dataset.iconStyle = style === 'colorful' ? 'colorful' : 'monochrome';
 }
 
+function applyFileStatGuides(enabled: boolean) {
+	document.body.dataset.fileStatGuides = enabled ? 'on' : 'off';
+}
+
+const CDV_TREE_ICONS = {
+	expandAll: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.25L8 3.25l3 3"/><path d="M5 9.75L8 12.75l3-3"/></svg>',
+	collapseAll: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.75L8 6.75l3-3"/><path d="M5 12.25L8 9.25l3 3"/></svg>'
+};
+
 const MENU_ICONS = {
 	tag: strokeIcon('<path d="M2.5 8.2V3.5a1 1 0 0 1 1-1h4.7l5.3 5.3a1 1 0 0 1 0 1.4l-3.9 3.9a1 1 0 0 1-1.4 0z"/><circle cx="5.5" cy="5.5" r="1"/>', 'amber'),
 	createBranch: strokeIcon('<circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><path d="M4.5 5v6M4.5 9.5c0-2.5 2-3 4.5-3M12 4v5M9.5 6.5h5"/>', 'purple'),

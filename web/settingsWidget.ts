@@ -1651,6 +1651,45 @@ class SettingsWidget {
 					'<div class="settingsTreeTooltip">' + escapeHtml(sTip) + '</div>' +
 					'</div>';
 			}
+			case 'cdvFileView': {
+				const viewType = String(this.getSettingValue('commitDetailsView.fileView.type') || 'File Tree');
+				const isList = viewType === 'File List';
+				const compact = this.getSettingValue('commitDetailsView.fileView.fileTree.compactFolders') !== false;
+				const defaultExpanded = String(this.getSettingValue('commitDetailsView.fileView.fileTree.defaultState') || 'expanded') !== 'collapsed';
+				const guidesOn = this.getSettingValue('commitDetailsView.fileView.statGuides') !== false;
+				const folderName = compact ? 'docs / scripts' : 'docs';
+				const headerMeta = (isList ? t('File List') : (defaultExpanded ? t('Expanded') : t('Collapsed'))) + ' · ' + (guidesOn ? t('Guides On') : t('Guides Off'));
+				const statRow = (badge: string, badgeCls: string, name: string, dirHtml: string, add: number | null, del: number | null) =>
+					'<div class="settingsCdvPreviewRow' + (add !== null ? ' hasStats' : '') + (guidesOn ? ' guidesOn' : '') + '">' +
+					'<span class="settingsCdvPreviewMain">' +
+					'<span class="fileTreeFileBadge ' + badgeCls + '">' + badge + '</span>' +
+					MENU_ICONS.file +
+					'<span class="settingsCdvPreviewName">' + escapeHtml(name) + (dirHtml !== '' ? ' <span class="cdvMuted">' + escapeHtml(dirHtml) + '</span>' : '') + '</span>' +
+					'</span>' +
+					(add !== null && del !== null
+						? '<span class="settingsCdvPreviewStats"><span class="fileTreeFileAdd">+' + add + '</span><span class="fileTreeFileDel">−' + del + '</span></span>'
+						: '') +
+					'</div>';
+				let bodyHtml = '';
+				if (isList) {
+					bodyHtml = statRow('A', 'A', 'gen_api_examples.py', 'docs/scripts/', 428, 0) +
+						statRow('A', 'A', '01_main_flow.drawio.png', 'docs/diagrams/', null, null) +
+						statRow('M', 'M', 'api_spec.md', 'docs/nissan_prd/', 173, 14);
+				} else if (!defaultExpanded) {
+					bodyHtml = '<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.closedFolder || MENU_ICONS.branch) + '<span>' + escapeHtml(folderName) + '</span><span class="cdvMuted">3</span></div>' +
+						'<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.closedFolder || MENU_ICONS.branch) + '<span>src / utils</span><span class="cdvMuted">2</span></div>' +
+						statRow('A', 'A', 'CHANGELOG.md', '', 42, 0);
+				} else {
+					bodyHtml = '<div class="settingsCdvPreviewFolder">' + (SVG_ICONS.openFolder || MENU_ICONS.branch) + '<span>' + escapeHtml(folderName) + '</span></div>' +
+						'<div class="settingsCdvPreviewChildren">' +
+						statRow('A', 'A', 'gen_api_examples.py', compact ? '' : 'scripts/', 428, 0) +
+						statRow('A', 'A', '01_main_flow.drawio.png', compact ? '' : 'diagrams/', null, null) +
+						statRow('M', 'M', 'api_spec.md', compact ? '' : 'nissan_prd/', 173, 14) +
+						'</div>';
+				}
+				return '<div class="settingsLivePreviewHeader" id="settingsCdvFileViewPreview"><span>' + MENU_ICONS.diff + escapeHtml(t('Commit Details View')) + '</span><span class="settingsCdvPreviewMeta">' + CDV_TREE_ICONS.expandAll + CDV_TREE_ICONS.collapseAll + '<span>' + escapeHtml(headerMeta) + '</span></span></div>' +
+					'<div class="settingsCdvPreviewBody' + (guidesOn ? ' guidesOn' : '') + '">' + bodyHtml + '</div>';
+			}
 			case 'dates': {
 				const dateStyle = String(this.getSettingValue('defaultDateStyle') || 'relative');
 				const dateType = String(this.getSettingValue('date.type') || 'Author Date');
@@ -1850,7 +1889,7 @@ class SettingsWidget {
 	 * Update the live previews & examples of the Editor Annotations and Status Bar items.
 	 */
 	private updateEditorPreviews() {
-		['inlineBlame', 'statusBar', 'statusBarItems', 'launchpad', 'editorModes', 'terminalLinks', 'startWork', 'scmViews', 'commitsView', 'stashesView', 'dates', 'menus', 'hovers', 'fileBlame', 'fileChanges', 'fileHeatmap', 'codeLens'].forEach((id) => {
+		['cdvFileView', 'inlineBlame', 'statusBar', 'statusBarItems', 'launchpad', 'editorModes', 'terminalLinks', 'startWork', 'scmViews', 'commitsView', 'stashesView', 'dates', 'menus', 'hovers', 'fileBlame', 'fileChanges', 'fileHeatmap', 'codeLens'].forEach((id) => {
 			const elem = document.getElementById('settingsPreview-' + id);
 			if (elem !== null) elem.innerHTML = this.renderEditorFeaturePreview(id, this.extState.editor);
 		});
@@ -2591,6 +2630,10 @@ class SettingsWidget {
 			} else {
 				this.settingValues[key] = stored;
 				if (key === 'ui.iconColorStyle') applyIconColorStyle(String(stored));
+				if (key === 'commitDetailsView.fileView.type') this.view.setDefaultFileViewType(String(stored) === 'File List' ? GG.FileViewType.List : GG.FileViewType.Tree);
+				if (key === 'commitDetailsView.fileView.fileTree.compactFolders') this.view.setFileTreeCompactFolders(!!stored);
+				if (key === 'commitDetailsView.fileView.statGuides') this.view.setFileStatGuides(!!stored);
+				if (key === 'commitDetailsView.fileView.fileTree.defaultState') this.view.setFileTreeDefaultExpanded(String(stored) !== 'collapsed');
 				if (save) saveExt({ [key]: stored });
 				// A setting can have a switch or segmented control in more than one category (e.g. Status Bar items, Icon colour style), so keep them all in sync
 				if (typeof path !== 'string') {

@@ -243,7 +243,7 @@ export class GitGraphView extends Disposable {
 					} else {
 						this.panelSync.markAiDirty();
 					}
-				} else if (event.affectsConfiguration('git-map.commitDetailsView.actions') || event.affectsConfiguration('git-map.diff.hideUnchangedRegions') || event.affectsConfiguration('diffEditor.hideUnchangedRegions.enabled') || event.affectsConfiguration('git-map.integrations.pullRequestStatus.enabled')) {
+				} else if (event.affectsConfiguration('git-map.commitDetailsView.actions') || event.affectsConfiguration('git-map.commitDetailsView.fileView') || event.affectsConfiguration('git-map.diff.hideUnchangedRegions') || event.affectsConfiguration('diffEditor.hideUnchangedRegions.enabled') || event.affectsConfiguration('git-map.integrations.pullRequestStatus.enabled')) {
 					if (this.panel.visible && this.isGraphViewLoaded) {
 						this.sendCdvConfig();
 					} else {
@@ -1328,7 +1328,7 @@ export class GitGraphView extends Disposable {
 	private sendCdvConfig() {
 		const cfg = getConfig();
 		const cdv = cfg.commitDetailsView;
-		this.sendMessage({ command: 'updateCdvConfig', actions: cdv.actions, hideUnchangedRegions: cdv.hideUnchangedRegions, pullRequestStatusEnabled: cfg.pullRequestStatusEnabled, rowActions: cfg.rowActions });
+		this.sendMessage({ command: 'updateCdvConfig', actions: cdv.actions, fileTreeCompactFolders: cdv.fileTreeCompactFolders, fileTreeDefaultExpanded: cdv.fileTreeDefaultExpanded, fileViewType: cdv.fileViewType, hideUnchangedRegions: cdv.hideUnchangedRegions, pullRequestStatusEnabled: cfg.pullRequestStatusEnabled, rowActions: cfg.rowActions, statGuides: cdv.statGuides });
 	}
 
 	/**
