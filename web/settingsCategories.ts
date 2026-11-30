@@ -184,7 +184,7 @@ function getSettingsCategories(): ReadonlyArray<SettingsCategoryDef> {
 				{ kind: 'checkgroup', key: 'graph.scrollMarkers.types', label: t('Also mark these on the scrollbar'), options: markerTypes, indent: 1, enabledWhen: 'graph.scrollMarkers.enabled' },
 				{ kind: 'check', key: 'graph.minimap', label: t('Show a minimap of the commit activity above the graph') },
 				{ kind: 'checkgroup', key: 'graph.minimap.additionalTypes', label: t('Also mark these on the minimap'), options: markerTypes, indent: 1, enabledWhen: 'graph.minimap' },
-				{ kind: 'check', key: 'graph.showGhostRefsOnRowHover', label: t('Show the branches & tags of a commit when hovering over or selecting it') },
+				{ kind: 'check', key: 'graph.showGhostRefsOnRowHover', label: t('Show quick "+ Branch" & "+ Tag" buttons when hovering commits without refs') },
 				{ kind: 'check', key: 'graph.overviewBar.enabled', label: t('Show the overview bar of the graph') },
 				{ kind: 'check', key: 'repository.commits.mute.mergeCommits', label: t('Dim merge commit rows') },
 				{ kind: 'check', key: 'repository.commits.mute.commitsThatAreNotAncestorsOfHead', label: t('Dim the commits that aren\'t ancestors of HEAD') },

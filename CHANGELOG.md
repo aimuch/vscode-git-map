@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.9.6 - 2026-11-30
+* **Row Hover Pill Smart Avoidance & Clickable Ghost Refs**:
+    * Updated `RowActions.place()` to keep a `10px` horizontal clearance from `.ghostRefs` (`+ Branch` / `+ Tag`), automatically flipping to the opposite side when approaching Ghost Ref pills in both `Pointer` and fixed `Description` / `Row` positions.
+    * Hidden `#rowActions` automatically when hovering directly over interactive row targets (`.ghostRefs`, `.ghostRefBtn`, `.gitRef`, WIP/PR badges, and links) and wired `.ghostRefBtn` clicks to `openCreateBranchForCommit` / `openAddTagForCommit`.
+    * Clarified the Settings toggle label for `git-map.graph.showGhostRefsOnRowHover`.
+
 ## 2.9.5 - 2026-11-30
 * **Folder Summary Badges, Context Menu & BIN Indicators**:
     * Added recursive file count pills (`.fileTreeFolderCount`) and aggregate `+N −M` stats (`.fileTreeFolderStats`) on folders in the Commit Details file tree.

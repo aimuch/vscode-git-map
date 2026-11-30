@@ -12,6 +12,8 @@ const ROW_ACTIONS_POINTER_GAP = 22;
 const ROW_ACTIONS_APPROACH_PAD = 22;
 /** Minimum margin kept between the pill and the edges of the view / docked CDV. */
 const ROW_ACTIONS_EDGE_MARGIN = 18;
+/** Horizontal clearance kept between the floating pill and row ghost ref pills. */
+const ROW_ACTIONS_GHOST_GAP = 10;
 
 /**
  * Floating action pill shown on the commit row under the pointer.
@@ -127,14 +129,49 @@ class RowActions {
 		const minLeft = Math.max(viewBounds.left, rowBounds.left) + ROW_ACTIONS_EDGE_MARGIN;
 		const maxLeft = Math.max(minLeft, Math.min(viewBounds.right, rowBounds.right, cdvLeft) - ROW_ACTIONS_EDGE_MARGIN - width);
 
+		const ghostElem = commitElem.querySelector<HTMLElement>('.ghostRefs');
+		const rawGhostRect = ghostElem !== null ? ghostElem.getBoundingClientRect() : null;
+		const ghostRect = rawGhostRect !== null && rawGhostRect.width > 0 ? rawGhostRect : null;
+		const overlapsGhost = (candidateLeft: number) => ghostRect !== null &&
+			candidateLeft < ghostRect.right + ROW_ACTIONS_GHOST_GAP &&
+			candidateLeft + width > ghostRect.left - ROW_ACTIONS_GHOST_GAP;
+
 		let left: number;
 		if (position === 'Pointer') {
-			left = clientX + ROW_ACTIONS_POINTER_GAP;
-			if (left > maxLeft) left = clientX - ROW_ACTIONS_POINTER_GAP - width;
+			const rightCand = clientX + ROW_ACTIONS_POINTER_GAP;
+			const leftCand = clientX - ROW_ACTIONS_POINTER_GAP - width;
+			if (rightCand <= maxLeft && !overlapsGhost(rightCand)) {
+				left = rightCand;
+			} else if (leftCand >= minLeft && !overlapsGhost(leftCand)) {
+				left = leftCand;
+			} else if (ghostRect !== null) {
+				const afterGhost = ghostRect.right + ROW_ACTIONS_GHOST_GAP;
+				const beforeGhost = ghostRect.left - ROW_ACTIONS_GHOST_GAP - width;
+				if (afterGhost <= maxLeft && (afterGhost > clientX || clientX < ghostRect.left)) {
+					left = afterGhost;
+				} else if (beforeGhost >= minLeft) {
+					left = beforeGhost;
+				} else if (afterGhost <= maxLeft) {
+					left = afterGhost;
+				} else {
+					left = rightCand <= maxLeft ? rightCand : leftCand;
+				}
+			} else {
+				left = rightCand <= maxLeft ? rightCand : leftCand;
+			}
 		} else {
 			const cellElem = position === 'Row' ? commitElem : commitElem.querySelector('td.descriptionCol');
 			const right = cellElem !== null ? cellElem.getBoundingClientRect().right : rowBounds.right;
 			left = right - ROW_ACTIONS_EDGE_MARGIN - width;
+			if (overlapsGhost(left) && ghostRect !== null) {
+				const beforeGhost = ghostRect.left - ROW_ACTIONS_GHOST_GAP - width;
+				const afterGhost = ghostRect.right + ROW_ACTIONS_GHOST_GAP;
+				if (beforeGhost >= minLeft) {
+					left = beforeGhost;
+				} else if (afterGhost <= maxLeft) {
+					left = afterGhost;
+				}
+			}
 		}
 		left = Math.max(minLeft, Math.min(left, maxLeft));
 		if (vertical) {

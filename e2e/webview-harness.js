@@ -1370,12 +1370,35 @@
 			key(document.body, 'Escape');
 			await waitFor('the context menu to close', () => document.querySelector('.contextMenu') === null);
 
+			// The floating pill avoids overlapping Ghost Refs pills and yields on direct hover
+			const ghostRow = Array.from(document.querySelectorAll('#commitTable tr.commit')).find((tr) => tr.querySelector('.ghostRefs') !== null);
+			assert(ghostRow !== undefined, 'Expected at least one commit row with Ghost Refs');
+			const ghostWrap = ghostRow.querySelector('.ghostRefs');
+			const ghostBranchBtn = ghostRow.querySelector('.ghostRefBtn[data-ghost-act="branch"]');
+			const descElem = ghostRow.querySelector('td.descriptionCol');
+			const ghostRect = ghostWrap.getBoundingClientRect();
+			const approachX = Math.max(ghostRow.getBoundingClientRect().left + 12, Math.round(ghostRect.left - 36));
+			const approachY = Math.round(ghostRect.top + ghostRect.height / 2);
+			descElem.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true, clientX: approachX, clientY: approachY }));
+			descElem.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, cancelable: true, clientX: approachX, clientY: approachY }));
+			const pillAvoidingGhost = await waitFor('rowActions pill to show while approaching Ghost Refs', () => document.getElementById('rowActions'));
+			const avoidRect = pillAvoidingGhost.getBoundingClientRect();
+			const overlapsHorizontally = avoidRect.left < ghostRect.right + 4 && avoidRect.right > ghostRect.left - 4;
+			assert(!overlapsHorizontally, 'Floating pill overlapped Ghost Refs: ' + JSON.stringify({ avoidRect, ghostRect }));
+			ghostBranchBtn.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true, clientX: Math.round(ghostRect.left + 8), clientY: approachY }));
+			assert(document.getElementById('rowActions') === null, 'Floating pill did not hide when hovering directly over Ghost Ref button');
+			mouse(ghostBranchBtn, 'click');
+			const ghostDialog = await waitFor('the dialog from Ghost Ref + Branch to open', () => document.querySelector('.dialog'));
+			assert(ghostDialog.textContent.includes('Create branch at commit'), 'Unexpected dialog from Ghost Ref button: ' + ghostDialog.textContent);
+			key(document.body, 'Escape');
+			await waitFor('the Ghost Ref dialog to close', () => document.querySelector('.dialog') === null);
+
 			// The floating pill follows the mouse across rows, and is hidden when it leaves the commits
 			mouse(commitRow(6).querySelector('td.dateCol'), 'mouseover');
 			assert(commitRow(6).classList.contains('rowActionsTarget') && !row.classList.contains('rowActionsTarget') && document.getElementById('rowActions') !== null, 'The floating pill did not move to the commit the mouse is over');
 			document.getElementById('commitTable').dispatchEvent(new MouseEvent('mouseleave'));
 			assert(document.getElementById('rowActions') === null && !commitRow(6).classList.contains('rowActionsTarget'), 'The floating pill was not hidden');
-			return 'Buttons: ' + labels.join(' | ') + '; copied ' + copied.data.substring(32) + ', opened the Create Branch dialog & the context menu';
+			return 'Buttons: ' + labels.join(' | ') + '; copied ' + copied.data.substring(32) + ', avoided Ghost Refs, opened the Create Branch dialog & the context menu';
 		});
 
 		await check('ui-undo', '[GitKraken] After an action that can be undone, an Undo button & a notification are shown, which undo it (after confirming)', async () => {

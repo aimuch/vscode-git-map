@@ -2282,7 +2282,6 @@
 	"Also mark these on the scrollbar": "同时在滚动条上标记这些内容",
 	"Show a minimap of the commit activity above the graph": "在提交图上方显示提交活动缩略图",
 	"Also mark these on the minimap": "同时在缩略图上标记这些内容",
-	"Show the branches & tags of a commit when hovering over or selecting it": "悬停或选择提交时显示其分支和标签",
 	"Show the overview bar of the graph": "显示提交图概览栏",
 	"Dim merge commit rows": "淡化合并提交行",
 	"Dim the commits that aren't ancestors of HEAD": "淡化不是 HEAD 祖先的提交",
@@ -2532,5 +2531,6 @@
 	"Guides Off": "引导线关闭",
 	"Binary file": "二进制文件",
 	"Expand Folder & Subfolders": "展开当前目录及子目录",
-	"Collapse Folder & Subfolders": "折叠当前目录及子目录"
+	"Collapse Folder & Subfolders": "折叠当前目录及子目录",
+	"Show quick \"+ Branch\" & \"+ Tag\" buttons when hovering commits without refs": "鼠标悬停在无分支/标签的提交行上时显示快捷「+ 分支 / + 标签」按钮"
 }

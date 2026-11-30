@@ -2883,6 +2883,13 @@ class GitGraphView {
 
 			if ((eventElem = eventTarget.closest('.ghostRefBtn')) !== null) {
 				handledEvent(e);
+				const commitElem = eventElem.closest<HTMLElement>('.commit');
+				const hash = eventElem.dataset.hash || '';
+				if (commitElem !== null && hash !== '' && typeof this.commitLookup[hash] === 'number') {
+					const target: DialogTarget & CommitTarget = { type: TargetType.Commit, hash: hash, elem: commitElem };
+					if (eventElem.dataset.ghostAct === 'branch') this.actions.openCreateBranchForCommit(hash, target);
+					else if (eventElem.dataset.ghostAct === 'tag') this.actions.openAddTagForCommit(hash, target);
+				}
 				return;
 			}
 
@@ -2964,11 +2971,13 @@ class GitGraphView {
 			highlightedCommit = id;
 			this.graph.highlightBranchOfCommit(id);
 		};
+		const isInteractiveRowTarget = (target: EventTarget | null) =>
+			target instanceof Element && target.closest('.ghostRefs, .ghostRefBtn, .gitRef, .gitRefOverflow, .gitRefWipBadge, .gitRefPrBadge, .externalUrl, .internalUrl') !== null;
 		this.tableElem.addEventListener('mouseover', (e: MouseEvent) => {
 			const commitElem = e.target instanceof Element ? <HTMLElement | null>e.target.closest('.commit') : null;
 			highlightBranchOfCommit(commitElem !== null && typeof commitElem.dataset.id === 'string' ? parseInt(commitElem.dataset.id) : null);
 			// Floating pill of the most common actions on the commit (next to the pointer by default)
-			if (commitElem !== null && !e.altKey && !contextMenu.isOpen() && !dialog.isOpen()) {
+			if (commitElem !== null && !e.altKey && !contextMenu.isOpen() && !dialog.isOpen() && !isInteractiveRowTarget(e.target)) {
 				this.rowActions.show(commitElem, e.clientX);
 			} else {
 				this.rowActions.hide();
@@ -2976,7 +2985,7 @@ class GitGraphView {
 		});
 		this.tableElem.addEventListener('mousemove', (e: MouseEvent) => {
 			const commitElem = e.target instanceof Element ? <HTMLElement | null>e.target.closest('.commit') : null;
-			if (commitElem === null || e.altKey || contextMenu.isOpen() || dialog.isOpen()) {
+			if (commitElem === null || e.altKey || contextMenu.isOpen() || dialog.isOpen() || isInteractiveRowTarget(e.target)) {
 				this.rowActions.hide();
 			} else if (this.getRowActionsConfig().position === 'Pointer' || !this.rowActions.isShownFor(commitElem)) {
 				this.rowActions.show(commitElem, e.clientX);
