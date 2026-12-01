@@ -100,8 +100,8 @@ describe('CommandManager', () => {
 		});
 	});
 
-	describe('git-map:codiconsSupported', () => {
-		it('Should set git-map:codiconsSupported to TRUE when vscode.version >= 1.42.0', async () => {
+	describe('gitnext:codiconsSupported', () => {
+		it('Should set gitnext:codiconsSupported to TRUE when vscode.version >= 1.42.0', async () => {
 			// Setup
 			commandManager.dispose();
 			vscode.mockVscodeVersion('1.42.0');
@@ -113,12 +113,12 @@ describe('CommandManager', () => {
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'git-map:codiconsSupported', true);
-				expect(spyOnLog).toHaveBeenCalledWith('Successfully set Visual Studio Code Context "git-map:codiconsSupported" to "true"');
+				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'gitnext:codiconsSupported', true);
+				expect(spyOnLog).toHaveBeenCalledWith('Successfully set Visual Studio Code Context "gitnext:codiconsSupported" to "true"');
 			});
 		});
 
-		it('Should set git-map:codiconsSupported to FALSE when vscode.version < 1.42.0', async () => {
+		it('Should set gitnext:codiconsSupported to FALSE when vscode.version < 1.42.0', async () => {
 			// Setup
 			commandManager.dispose();
 			vscode.mockVscodeVersion('1.41.1');
@@ -130,8 +130,8 @@ describe('CommandManager', () => {
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'git-map:codiconsSupported', false);
-				expect(spyOnLog).toHaveBeenCalledWith('Successfully set Visual Studio Code Context "git-map:codiconsSupported" to "false"');
+				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'gitnext:codiconsSupported', false);
+				expect(spyOnLog).toHaveBeenCalledWith('Successfully set Visual Studio Code Context "gitnext:codiconsSupported" to "false"');
 			});
 		});
 
@@ -147,8 +147,8 @@ describe('CommandManager', () => {
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'git-map:codiconsSupported', true);
-				expect(spyOnLogError).toHaveBeenCalledWith('Failed to set Visual Studio Code Context "git-map:codiconsSupported" to "true"');
+				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'gitnext:codiconsSupported', true);
+				expect(spyOnLogError).toHaveBeenCalledWith('Failed to set Visual Studio Code Context "gitnext:codiconsSupported" to "true"');
 			});
 		});
 
@@ -168,76 +168,76 @@ describe('CommandManager', () => {
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'git-map:codiconsSupported', true);
-				expect(spyOnLogError).toHaveBeenCalledWith('Unable to set Visual Studio Code Context "git-map:codiconsSupported"');
+				expect(spyOnExecuteCommand).toHaveBeenCalledWith('setContext', 'gitnext:codiconsSupported', true);
+				expect(spyOnLogError).toHaveBeenCalledWith('Unable to set Visual Studio Code Context "gitnext:codiconsSupported"');
 			});
 		});
 	});
 
-	describe('git-map.view', () => {
-		it('Should open the Git Map View', async () => {
+	describe('gitnext.view', () => {
+		it('Should open the GitNext View', async () => {
 			// Setup
 			vscode.mockExtensionSettingReturnValue('openToTheRepoOfTheActiveTextEditorDocument', false);
 
 			// Run
-			vscode.commands.executeCommand('git-map.view');
+			vscode.commands.executeCommand('gitnext.view');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.view');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.view');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, null);
 			});
 		});
 
-		it('Should open the Git Map View to the known repository', async () => {
+		it('Should open the GitNext View to the known repository', async () => {
 			// Setup
 			spyOnGetKnownRepo.mockResolvedValueOnce('/path/to/workspace-folder/repo');
 			vscode.mockExtensionSettingReturnValue('openToTheRepoOfTheActiveTextEditorDocument', false);
 
 			// Run
-			vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file('/path/to/workspace-folder/repo') });
+			vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file('/path/to/workspace-folder/repo') });
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.view');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.view');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, { repo: '/path/to/workspace-folder/repo' });
 			});
 		});
 
-		it('Should open the Git Map View to a newly registered repository', async () => {
+		it('Should open the GitNext View to a newly registered repository', async () => {
 			// Setup
 			spyOnGetKnownRepo.mockResolvedValueOnce(null);
 			spyOnRegisterRepo.mockResolvedValueOnce({ root: '/path/to/workspace-folder/repo', error: null });
 			vscode.mockExtensionSettingReturnValue('openToTheRepoOfTheActiveTextEditorDocument', false);
 
 			// Run
-			vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file('/path/to/workspace-folder/repo') });
+			vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file('/path/to/workspace-folder/repo') });
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.view');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.view');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, { repo: '/path/to/workspace-folder/repo' });
 			});
 		});
 
-		it('Should open the Git Map View to the repository containing the active text editor', async () => {
+		it('Should open the GitNext View to the repository containing the active text editor', async () => {
 			// Setup
 			vscode.window.activeTextEditor = { document: { uri: vscode.Uri.file('/path/to/workspace-folder/active-file.txt') } };
 			vscode.mockExtensionSettingReturnValue('openToTheRepoOfTheActiveTextEditorDocument', true);
 			jest.spyOn(repoManager, 'getRepoContainingFile').mockReturnValueOnce('/path/to/workspace-folder');
 
 			// Run
-			vscode.commands.executeCommand('git-map.view');
+			vscode.commands.executeCommand('gitnext.view');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.view');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.view');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, { repo: '/path/to/workspace-folder' });
 			});
 		});
 	});
 
-	describe('git-map.addGitRepository', () => {
+	describe('gitnext.addGitRepository', () => {
 		let spyOnIsPathInWorkspace: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnIsPathInWorkspace = jest.spyOn(utils, 'isPathInWorkspace');
@@ -251,15 +251,15 @@ describe('CommandManager', () => {
 			vscode.window.showInformationMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showOpenDialog).toHaveBeenCalledWith({ canSelectFiles: false, canSelectFolders: true, canSelectMany: false });
 				expect(spyOnIsPathInWorkspace).toHaveBeenCalledWith('/path/to/workspace-folder/repo');
 				expect(spyOnRegisterRepo).toHaveBeenCalledWith('/path/to/workspace-folder/repo', false);
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('The repository "/path/to/workspace-folder/repo" was added to Git Map.');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('The repository "/path/to/workspace-folder/repo" was added to GitNext.');
 			});
 		});
 
@@ -271,15 +271,15 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showOpenDialog).toHaveBeenCalledWith({ canSelectFiles: false, canSelectFolders: true, canSelectMany: false });
 				expect(spyOnIsPathInWorkspace).toHaveBeenCalledWith('/path/to/workspace-folder/repo');
 				expect(spyOnRegisterRepo).toHaveBeenCalledWith('/path/to/workspace-folder/repo', false);
-				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The folder "/path/to/workspace-folder/repo" is not a Git repository. Therefore it could not be added to Git Map.');
+				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The folder "/path/to/workspace-folder/repo" is not a Git repository. Therefore it could not be added to GitNext.');
 			});
 		});
 
@@ -290,14 +290,14 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showOpenDialog).toHaveBeenCalledWith({ canSelectFiles: false, canSelectFolders: true, canSelectMany: false });
 				expect(spyOnIsPathInWorkspace).toHaveBeenCalledWith('/path/to/non-workspace-folder/repo');
-				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The folder "/path/to/non-workspace-folder/repo" is not within the opened Visual Studio Code workspace, and therefore could not be added to Git Map.');
+				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The folder "/path/to/non-workspace-folder/repo" is not within the opened Visual Studio Code workspace, and therefore could not be added to GitNext.');
 				expect(spyOnRegisterRepo).not.toHaveBeenCalled();
 			});
 		});
@@ -307,11 +307,11 @@ describe('CommandManager', () => {
 			vscode.window.showOpenDialog.mockResolvedValueOnce([]);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showOpenDialog).toHaveBeenCalledWith({ canSelectFiles: false, canSelectFolders: true, canSelectMany: false });
 				expect(spyOnIsPathInWorkspace).not.toHaveBeenCalled();
 			});
@@ -322,11 +322,11 @@ describe('CommandManager', () => {
 			vscode.window.showOpenDialog.mockRejectedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showOpenDialog).toHaveBeenCalledWith({ canSelectFiles: false, canSelectFolders: true, canSelectMany: false });
 				expect(spyOnIsPathInWorkspace).not.toHaveBeenCalled();
 			});
@@ -338,17 +338,17 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.addGitRepository');
+			vscode.commands.executeCommand('gitnext.addGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.addGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.addGitRepository');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(utils.UNABLE_TO_FIND_GIT_MSG);
 			});
 		});
 	});
 
-	describe('git-map.removeGitRepository', () => {
+	describe('gitnext.removeGitRepository', () => {
 		let spyOnIgnoreRepo: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnIgnoreRepo = jest.spyOn(repoManager, 'ignoreRepo');
@@ -370,11 +370,11 @@ describe('CommandManager', () => {
 			const spyOnGetSortedRepositoryPaths = jest.spyOn(utils, 'getSortedRepositoryPaths');
 
 			// Run
-			vscode.commands.executeCommand('git-map.removeGitRepository');
+			vscode.commands.executeCommand('gitnext.removeGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.removeGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.removeGitRepository');
 				expect(spyOnGetSortedRepositoryPaths).toHaveBeenCalledWith(repos, RepoDropdownOrder.WorkspaceFullPath);
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
@@ -388,11 +388,11 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select a repository to remove from Git Map:',
+						placeHolder: 'Select a repository to remove from GitNext:',
 						canPickMany: false
 					}
 				);
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('The repository "repo1" was removed from Git Map.');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('The repository "repo1" was removed from GitNext.');
 			});
 		});
 
@@ -410,11 +410,11 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.removeGitRepository');
+			vscode.commands.executeCommand('gitnext.removeGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.removeGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.removeGitRepository');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -427,11 +427,11 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select a repository to remove from Git Map:',
+						placeHolder: 'Select a repository to remove from GitNext:',
 						canPickMany: false
 					}
 				);
-				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The repository "repo1" is not known to Git Map.');
+				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('The repository "repo1" is not known to GitNext.');
 			});
 		});
 
@@ -444,11 +444,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.removeGitRepository');
+			vscode.commands.executeCommand('gitnext.removeGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.removeGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.removeGitRepository');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -461,7 +461,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select a repository to remove from Git Map:',
+						placeHolder: 'Select a repository to remove from GitNext:',
 						canPickMany: false
 					}
 				);
@@ -478,11 +478,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockRejectedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.removeGitRepository');
+			vscode.commands.executeCommand('gitnext.removeGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.removeGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.removeGitRepository');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -495,7 +495,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select a repository to remove from Git Map:',
+						placeHolder: 'Select a repository to remove from GitNext:',
 						canPickMany: false
 					}
 				);
@@ -508,17 +508,17 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.removeGitRepository');
+			vscode.commands.executeCommand('gitnext.removeGitRepository');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.removeGitRepository');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.removeGitRepository');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(utils.UNABLE_TO_FIND_GIT_MSG);
 			});
 		});
 	});
 
-	describe('git-map.clearAvatarCache', () => {
+	describe('gitnext.clearAvatarCache', () => {
 		let spyOnClearCache: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnClearCache = jest.spyOn(avatarManager, 'clearCache');
@@ -530,11 +530,11 @@ describe('CommandManager', () => {
 			vscode.window.showInformationMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.clearAvatarCache');
+			vscode.commands.executeCommand('gitnext.clearAvatarCache');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.clearAvatarCache');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.clearAvatarCache');
 				expect(spyOnClearCache).toHaveBeenCalledTimes(1);
 				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('The Avatar Cache was successfully cleared.');
 			});
@@ -542,16 +542,16 @@ describe('CommandManager', () => {
 
 		it('Should display the error message returned by AvatarManager.clearCache', async () => {
 			// Setup
-			const errorMessage = 'Visual Studio Code was unable to save the Git Map Global State Memento.';
+			const errorMessage = 'Visual Studio Code was unable to save the GitNext Global State Memento.';
 			spyOnClearCache.mockResolvedValueOnce(errorMessage);
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.clearAvatarCache');
+			vscode.commands.executeCommand('gitnext.clearAvatarCache');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.clearAvatarCache');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.clearAvatarCache');
 				expect(spyOnClearCache).toHaveBeenCalledTimes(1);
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(errorMessage);
 			});
@@ -563,18 +563,18 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.clearAvatarCache');
+			vscode.commands.executeCommand('gitnext.clearAvatarCache');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.clearAvatarCache');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.clearAvatarCache');
 				expect(spyOnClearCache).toHaveBeenCalledTimes(1);
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('An unexpected error occurred while running the command "Clear Avatar Cache".');
 			});
 		});
 	});
 
-	describe('git-map.cleanUpBranches', () => {
+	describe('gitnext.cleanUpBranches', () => {
 		it('Should display a quick pick to select a repository whose branches are cleaned up', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
@@ -588,11 +588,11 @@ describe('CommandManager', () => {
 			});
 
 			// Run
-			vscode.commands.executeCommand('git-map.cleanUpBranches');
+			vscode.commands.executeCommand('gitnext.cleanUpBranches');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.cleanUpBranches');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.cleanUpBranches');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -613,14 +613,14 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Should open the Git Map View immediately when there is only one repository', async () => {
+		it('Should open the GitNext View immediately when there is only one repository', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
 				'/path/to/repo1': mockRepoState({ name: null, workspaceFolderIndex: 0 })
 			});
 
 			// Run
-			vscode.commands.executeCommand('git-map.cleanUpBranches');
+			vscode.commands.executeCommand('gitnext.cleanUpBranches');
 
 			// Assert
 			await waitForExpect(() => {
@@ -629,13 +629,13 @@ describe('CommandManager', () => {
 		});
 	});
 
-	describe('git-map.fetch', () => {
+	describe('gitnext.fetch', () => {
 		let spyOnGetLastActiveRepo: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnGetLastActiveRepo = jest.spyOn(extensionState, 'getLastActiveRepo');
 		});
 
-		it('Should display a quick pick to select a repository to open in the Git Map View (with last active repository first)', async () => {
+		it('Should display a quick pick to select a repository to open in the GitNext View (with last active repository first)', async () => {
 			// Setup
 			const repos = {
 				'/path/to/repo3': mockRepoState({ name: null, workspaceFolderIndex: 2 }),
@@ -651,11 +651,11 @@ describe('CommandManager', () => {
 			const spyOnGetSortedRepositoryPaths = jest.spyOn(utils, 'getSortedRepositoryPaths');
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(spyOnGetSortedRepositoryPaths).toHaveBeenCalledWith(repos, RepoDropdownOrder.WorkspaceFullPath);
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
@@ -673,7 +673,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select the repository you want to open in Git Map, and fetch from remote(s):',
+						placeHolder: 'Select the repository you want to open in GitNext, and fetch from remote(s):',
 						canPickMany: false
 					}
 				);
@@ -681,7 +681,7 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Should display a quick pick to select a repository to open in the Git Map View (no last active repository)', async () => {
+		it('Should display a quick pick to select a repository to open in the GitNext View (no last active repository)', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
 				'/path/to/repo1': mockRepoState({ name: null, workspaceFolderIndex: 0 }),
@@ -694,11 +694,11 @@ describe('CommandManager', () => {
 			});
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -711,7 +711,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select the repository you want to open in Git Map, and fetch from remote(s):',
+						placeHolder: 'Select the repository you want to open in GitNext, and fetch from remote(s):',
 						canPickMany: false
 					}
 				);
@@ -719,7 +719,7 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Should display a quick pick to select a repository to open in the Git Map View (last active repository is unknown)', async () => {
+		it('Should display a quick pick to select a repository to open in the GitNext View (last active repository is unknown)', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
 				'/path/to/repo1': mockRepoState({ name: null, workspaceFolderIndex: 0 }),
@@ -732,11 +732,11 @@ describe('CommandManager', () => {
 			});
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -749,7 +749,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select the repository you want to open in Git Map, and fetch from remote(s):',
+						placeHolder: 'Select the repository you want to open in GitNext, and fetch from remote(s):',
 						canPickMany: false
 					}
 				);
@@ -757,7 +757,7 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Shouldn\'t open the Git Map View when no item is selected in the quick pick', async () => {
+		it('Shouldn\'t open the GitNext View when no item is selected in the quick pick', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
 				'/path/to/repo1': mockRepoState({ name: null, workspaceFolderIndex: 0 }),
@@ -767,11 +767,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -784,7 +784,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select the repository you want to open in Git Map, and fetch from remote(s):',
+						placeHolder: 'Select the repository you want to open in GitNext, and fetch from remote(s):',
 						canPickMany: false
 					}
 				);
@@ -803,11 +803,11 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledWith(
 					[
 						{
@@ -820,7 +820,7 @@ describe('CommandManager', () => {
 						}
 					],
 					{
-						placeHolder: 'Select the repository you want to open in Git Map, and fetch from remote(s):',
+						placeHolder: 'Select the repository you want to open in GitNext, and fetch from remote(s):',
 						canPickMany: false
 					}
 				);
@@ -829,54 +829,54 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Should open the Git Map View immediately when there is only one repository', async () => {
+		it('Should open the GitNext View immediately when there is only one repository', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({
 				'/path/to/repo1': mockRepoState({ name: null, workspaceFolderIndex: 0 })
 			});
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, { repo: '/path/to/repo1', runCommandOnLoad: 'fetch' });
 			});
 		});
 
-		it('Should open the Git Map View immediately when there are no repositories', async () => {
+		it('Should open the GitNext View immediately when there are no repositories', async () => {
 			// Setup
 			spyOnGetRepos.mockReturnValueOnce({});
 
 			// Run
-			vscode.commands.executeCommand('git-map.fetch');
+			vscode.commands.executeCommand('gitnext.fetch');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.fetch');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.fetch');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, null);
 			});
 		});
 	});
 
-	describe('git-map.endAllWorkspaceCodeReviews', () => {
+	describe('gitnext.endAllWorkspaceCodeReviews', () => {
 		it('Should end all workspace code reviews', () => {
 			// Setup
 			const spyOnEndAllWorkspaceCodeReviews = jest.spyOn(extensionState, 'endAllWorkspaceCodeReviews');
 			vscode.window.showInformationMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endAllWorkspaceCodeReviews');
+			vscode.commands.executeCommand('gitnext.endAllWorkspaceCodeReviews');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endAllWorkspaceCodeReviews');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endAllWorkspaceCodeReviews');
 			expect(spyOnEndAllWorkspaceCodeReviews).toHaveBeenCalledTimes(1);
 			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Ended All Code Reviews in Workspace');
 		});
 	});
 
-	describe('git-map.endSpecificWorkspaceCodeReview', () => {
+	describe('gitnext.endSpecificWorkspaceCodeReview', () => {
 		it('Should end the selected code review', async () => {
 			// Setup
 			spyOnGetCodeReviews.mockReturnValueOnce({
@@ -897,11 +897,11 @@ describe('CommandManager', () => {
 			vscode.window.showInformationMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
 				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully ended Code Review "repo: 1a2b3c4d".');
 			});
 			expect(spyOnGetCommitSubject).toHaveBeenCalledWith('/path/to/repo', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b');
@@ -927,10 +927,10 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('There are no Code Reviews in progress within the current workspace.');
 			expect(vscode.window.showQuickPick).not.toHaveBeenCalled();
 		});
@@ -953,11 +953,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledTimes(1);
 				expect(spyOnEndCodeReview).not.toHaveBeenCalled();
 			});
@@ -982,11 +982,11 @@ describe('CommandManager', () => {
 			spyOnEndCodeReview.mockRejectedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledTimes(1);
 				expect(vscode.window.showInformationMessage).not.toHaveBeenCalled();
 				expect(vscode.window.showErrorMessage).not.toHaveBeenCalled();
@@ -1009,16 +1009,16 @@ describe('CommandManager', () => {
 			});
 			spyOnGetCommitSubject.mockResolvedValueOnce('Commit Subject');
 			vscode.window.showQuickPick.mockImplementationOnce((items: Promise<any[]>, _: any) => items.then((items) => items[0]));
-			spyOnEndCodeReview.mockResolvedValueOnce('Visual Studio Code was unable to save the Git Map Workspace State Memento.');
+			spyOnEndCodeReview.mockResolvedValueOnce('Visual Studio Code was unable to save the GitNext Workspace State Memento.');
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
-				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('Visual Studio Code was unable to save the Git Map Workspace State Memento.');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
+				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('Visual Studio Code was unable to save the GitNext Workspace State Memento.');
 			});
 		});
 
@@ -1041,18 +1041,18 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.endSpecificWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.endSpecificWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.endSpecificWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.endSpecificWorkspaceCodeReview');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('An unexpected error occurred while running the command "End a specific Code Review in Workspace...".');
 			});
 		});
 	});
 
-	describe('git-map.resumeWorkspaceCodeReview', () => {
-		it('Should load the selected code review in the Git Map View (single commit)', async () => {
+	describe('gitnext.resumeWorkspaceCodeReview', () => {
+		it('Should load the selected code review in the GitNext View (single commit)', async () => {
 			// Setup
 			spyOnGetCodeReviews.mockReturnValueOnce({
 				'/path/to/repo': {
@@ -1083,11 +1083,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockImplementationOnce((items: Promise<any[]>, _: any) => items.then((items) => items[0]));
 
 			// Run
-			vscode.commands.executeCommand('git-map.resumeWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.resumeWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.resumeWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.resumeWorkspaceCodeReview');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, {
 					repo: '/path/to/repo',
 					commitDetails: {
@@ -1121,7 +1121,7 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Should load the selected code review in the Git Map View (commit comparison)', async () => {
+		it('Should load the selected code review in the GitNext View (commit comparison)', async () => {
 			// Setup
 			spyOnGetCodeReviews.mockReturnValueOnce({
 				'/path/to/repo': {
@@ -1140,11 +1140,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockImplementationOnce((items: Promise<any[]>, _: any) => items.then((items) => items[0]));
 
 			// Run
-			vscode.commands.executeCommand('git-map.resumeWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.resumeWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.resumeWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.resumeWorkspaceCodeReview');
 				expect(spyOnGitGraphViewCreateOrShow).toHaveBeenCalledWith('/path/to/extension', dataSource, extensionState, avatarManager, repoManager, logger, {
 					repo: '/path/to/repo',
 					commitDetails: {
@@ -1168,7 +1168,7 @@ describe('CommandManager', () => {
 			});
 		});
 
-		it('Shouldn\'t load the the Git Map View if no code review was selected', async () => {
+		it('Shouldn\'t load the the GitNext View if no code review was selected', async () => {
 			// Setup
 			spyOnGetCodeReviews.mockReturnValueOnce({
 				'/path/to/repo': {
@@ -1186,11 +1186,11 @@ describe('CommandManager', () => {
 			vscode.window.showQuickPick.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.resumeWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.resumeWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.resumeWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.resumeWorkspaceCodeReview');
 				expect(vscode.window.showQuickPick).toHaveBeenCalledTimes(1);
 				expect(spyOnGitGraphViewCreateOrShow).not.toHaveBeenCalled();
 			});
@@ -1202,10 +1202,10 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.resumeWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.resumeWorkspaceCodeReview');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.resumeWorkspaceCodeReview');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.resumeWorkspaceCodeReview');
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('There are no Code Reviews in progress within the current workspace.');
 			expect(vscode.window.showQuickPick).not.toHaveBeenCalled();
 		});
@@ -1229,17 +1229,17 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.resumeWorkspaceCodeReview');
+			vscode.commands.executeCommand('gitnext.resumeWorkspaceCodeReview');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.resumeWorkspaceCodeReview');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.resumeWorkspaceCodeReview');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('An unexpected error occurred while running the command "Resume a specific Code Review in Workspace...".');
 			});
 		});
 	});
 
-	describe('git-map.version', () => {
+	describe('gitnext.version', () => {
 		let spyOnCopyToClipboard: jest.SpyInstance, spyOnGetExtensionVersion: jest.SpyInstance, spyOnOsType: jest.SpyInstance, spyOnOsArch: jest.SpyInstance, spyOnOsRelease: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnCopyToClipboard = jest.spyOn(utils, 'copyToClipboard');
@@ -1259,13 +1259,13 @@ describe('CommandManager', () => {
 			spyOnOsRelease.mockReturnValueOnce('Z');
 
 			// Run
-			vscode.commands.executeCommand('git-map.version');
+			vscode.commands.executeCommand('gitnext.version');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.version');
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
-				expect(spyOnCopyToClipboard).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.version');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
+				expect(spyOnCopyToClipboard).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0');
 			});
 		});
 
@@ -1279,12 +1279,12 @@ describe('CommandManager', () => {
 			spyOnOsRelease.mockReturnValueOnce('Z');
 
 			// Run
-			vscode.commands.executeCommand('git-map.version');
+			vscode.commands.executeCommand('gitnext.version');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.version');
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: (none)', { modal: true }, 'Copy');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.version');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: (none)', { modal: true }, 'Copy');
 				expect(spyOnCopyToClipboard).not.toHaveBeenCalled();
 			});
 		});
@@ -1295,11 +1295,11 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			vscode.commands.executeCommand('git-map.version');
+			vscode.commands.executeCommand('gitnext.version');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.version');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.version');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('An unexpected error occurred while retrieving version information.');
 			});
 		});
@@ -1315,13 +1315,13 @@ describe('CommandManager', () => {
 			spyOnOsRelease.mockReturnValueOnce('Z');
 
 			// Run
-			vscode.commands.executeCommand('git-map.version');
+			vscode.commands.executeCommand('gitnext.version');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.version');
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
-				expect(spyOnCopyToClipboard).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.version');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
+				expect(spyOnCopyToClipboard).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0');
 				expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('error message');
 			});
 		});
@@ -1335,18 +1335,18 @@ describe('CommandManager', () => {
 			spyOnOsRelease.mockReturnValueOnce('Z');
 
 			// Run
-			vscode.commands.executeCommand('git-map.version');
+			vscode.commands.executeCommand('gitnext.version');
 
 			// Assert
 			await waitForExpect(() => {
-				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.version');
-				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
+				expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.version');
+				expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext: 1.27.0\nVisual Studio Code: 1.51.0\nOS: X Y Z\nGit: 2.25.0', { modal: true }, 'Copy');
 				expect(spyOnCopyToClipboard).not.toHaveBeenCalled();
 			});
 		});
 	});
 
-	describe('git-map.openFile', () => {
+	describe('gitnext.openFile', () => {
 		let spyOnOpenFile: jest.SpyInstance;
 		beforeAll(() => {
 			spyOnOpenFile = jest.spyOn(utils, 'openFile');
@@ -1356,10 +1356,10 @@ describe('CommandManager', () => {
 			spyOnOpenFile.mockResolvedValueOnce(null);
 
 			// Run
-			await vscode.commands.executeCommand('git-map.openFile', encodeDiffDocUri('/path/to/repo', 'subfolder/modified.txt', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b', GitFileStatus.Modified, DiffSide.New));
+			await vscode.commands.executeCommand('gitnext.openFile', encodeDiffDocUri('/path/to/repo', 'subfolder/modified.txt', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b', GitFileStatus.Modified, DiffSide.New));
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.openFile');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.openFile');
 			expect(spyOnOpenFile).toHaveBeenCalledWith('/path/to/repo', 'subfolder/modified.txt', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b', dataSource, vscode.ViewColumn.Active);
 		});
 
@@ -1368,10 +1368,10 @@ describe('CommandManager', () => {
 			spyOnOpenFile.mockResolvedValueOnce(null);
 
 			// Run
-			await vscode.commands.executeCommand('git-map.openFile');
+			await vscode.commands.executeCommand('gitnext.openFile');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.openFile');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.openFile');
 			expect(spyOnOpenFile).toHaveBeenCalledWith('/path/to/repo', 'subfolder/modified.txt', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b', dataSource, vscode.ViewColumn.Active);
 		});
 
@@ -1380,23 +1380,23 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			await vscode.commands.executeCommand('git-map.openFile');
+			await vscode.commands.executeCommand('gitnext.openFile');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.openFile');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.openFile');
 			expect(spyOnOpenFile).not.toHaveBeenCalled();
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('Unable to Open File: The command was not called with the required arguments.');
 		});
 
-		it('Should display an error message when no Git Map URI is provided', async () => {
+		it('Should display an error message when no GitNext URI is provided', async () => {
 			vscode.window.activeTextEditor = { document: { uri: vscode.Uri.file('/path/to/workspace-folder/active-file.txt') } };
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			await vscode.commands.executeCommand('git-map.openFile');
+			await vscode.commands.executeCommand('gitnext.openFile');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.openFile');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.openFile');
 			expect(spyOnOpenFile).not.toHaveBeenCalled();
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('Unable to Open File: The command was not called with the required arguments.');
 		});
@@ -1407,10 +1407,10 @@ describe('CommandManager', () => {
 			vscode.window.showErrorMessage.mockResolvedValueOnce(null);
 
 			// Run
-			await vscode.commands.executeCommand('git-map.openFile');
+			await vscode.commands.executeCommand('gitnext.openFile');
 
 			// Assert
-			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: git-map.openFile');
+			expect(spyOnLog).toHaveBeenCalledWith('Command Invoked: gitnext.openFile');
 			expect(spyOnOpenFile).toHaveBeenCalledWith('/path/to/repo', 'subfolder/modified.txt', '1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b', dataSource, vscode.ViewColumn.Active);
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith('Unable to Open File: Error Message');
 		});

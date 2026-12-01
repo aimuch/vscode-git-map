@@ -58,7 +58,7 @@ class GraphCommandPalette {
 		}
 		items.push(
 			{ kind: 'action', group: gQuick, title: t('Toggle Repository Navigator Sidebar'), detail: t('Show or hide the left sidebar for branches, tags, stashes, and worktrees'), badge: 'View', run: () => this.view.toggleGraphSidebar() },
-			{ kind: 'action', group: gQuick, title: t('AI Natural Language Search') + ELLIPSIS, detail: t('Translate natural language into structured Git Map search chips'), badge: 'AI', run: () => this.view.openAiSearch() },
+			{ kind: 'action', group: gQuick, title: t('AI Natural Language Search') + ELLIPSIS, detail: t('Translate natural language into structured GitNext search chips'), badge: 'AI', run: () => this.view.openAiSearch() },
 			{ kind: 'action', group: gQuick, title: t('Compare Commits Across Branches') + ELLIPSIS, detail: t('Pick any two commits from two branches and inspect their diff'), badge: 'Diff', run: () => this.view.openBranchCommitCompareModal() },
 			{ kind: 'action', group: gQuick, title: t('Copy Repository Context for Coding Agent'), detail: t('Copy branch, upstream, working tree, worktrees & commit summary as Markdown'), badge: 'Agent', run: () => this.view.exportAgentContext() },
 			{ kind: 'action', group: gReview, title: t('Review Session: Uncommitted Changes'), detail: t('Interactive checklist & notes for uncommitted working-tree changes'), badge: 'Review', shortcut: 'Alt+N', run: () => this.view.openReviewSession('uncommitted') },

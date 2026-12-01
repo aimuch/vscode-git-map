@@ -314,7 +314,7 @@ class ReviewSessionModal {
 	private exportBlueprintJson() {
 		if (this.reviewData === null) return;
 		const blueprint = {
-			schema: 'git-map.review-blueprint.v1',
+			schema: 'gitnext.review-blueprint.v1',
 			scope: this.reviewData.scope,
 			notes: this.reviewData.session.comments.map((c) => ({ filePath: c.filePath, severity: c.severity, text: c.text }))
 		};

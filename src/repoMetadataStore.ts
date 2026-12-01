@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { RepoLocalMetadata, ReviewSessionComment, ReviewSessionState, SavedFilterPreset } from './types';
 
-const STORAGE_KEY = 'git-map.repoMetadata.v1';
+const STORAGE_KEY = 'gitnext.repoMetadata.v1';
 const MAX_SESSIONS_PER_REPO = 12;
 const MAX_COMMENTS_PER_SESSION = 100;
 const MAX_PINNED_BRANCHES = 50;

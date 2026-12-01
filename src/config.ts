@@ -28,7 +28,7 @@ import {
 	EditorAnnotationsSnapshot,
 	EditorModeId,
 	FileViewType,
-	GitMapModeConfig,
+	GitNextModeConfig,
 	GitResetMode,
 	GraphConfig,
 	GraphDensity,
@@ -127,7 +127,7 @@ const VIEW_COLUMN_MAPPING: { [column: string]: vscode.ViewColumn } = {
 };
 
 /**
- * Represents the users configuration of Git Map Extension Settings.
+ * Represents the users configuration of GitNext Extension Settings.
  */
 class Config {
 	private readonly config: vscode.WorkspaceConfiguration;
@@ -140,7 +140,7 @@ class Config {
 	 * @returns A Config instance.
 	 */
 	constructor(repo?: string) {
-		this.config = vscode.workspace.getConfiguration('git-map', repo ? vscode.Uri.file(repo) : undefined);
+		this.config = vscode.workspace.getConfiguration('gitnext', repo ? vscode.Uri.file(repo) : undefined);
 	}
 
 	/**
@@ -162,15 +162,15 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.commitDetailsView.actions` Extension Setting.
+	 * Get the value of the `gitnext.commitDetailsView.actions` Extension Setting.
 	 */
 	get cdvActions(): ReadonlyArray<string> {
 		return this.getCommitActionList('commitDetailsView.actions', DEFAULT_CDV_COMMIT_ACTIONS);
 	}
 
 	/**
-	 * Get the buttons shown on the row of the commit the mouse is over (`git-map.commitRow.actions`)
-	 * and where they appear (`git-map.commitRow.actionsPosition`).
+	 * Get the buttons shown on the row of the commit the mouse is over (`gitnext.commitRow.actions`)
+	 * and where they appear (`gitnext.commitRow.actionsPosition`).
 	 */
 	get rowActions(): { readonly actions: ReadonlyArray<string>, readonly position: 'Pointer' | 'Description' | 'Row' } {
 		const fallbackPos = getSettingFallback<string>('commitRow.actionsPosition');
@@ -198,7 +198,7 @@ class Config {
 	}
 
 	/**
-	 * Get whether unchanged regions should be collapsed when viewing diffs (`git-map.diff.hideUnchangedRegions`, falling back to `diffEditor.hideUnchangedRegions.enabled`).
+	 * Get whether unchanged regions should be collapsed when viewing diffs (`gitnext.diff.hideUnchangedRegions`, falling back to `diffEditor.hideUnchangedRegions.enabled`).
 	 */
 	get hideUnchangedRegions(): boolean {
 		const fallback = getSettingFallback<boolean>('diff.hideUnchangedRegions');
@@ -212,7 +212,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.advanced.maxConcurrentGitProcesses` Extension Setting (clamped to 1..32).
+	 * Get the value of the `gitnext.advanced.maxConcurrentGitProcesses` Extension Setting (clamped to 1..32).
 	 */
 	get maxConcurrentGitProcesses(): number {
 		const raw = this.config.get('advanced.maxConcurrentGitProcesses', 8);
@@ -221,7 +221,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.commitDetailsView.location` Extension Setting.
+	 * Get the value of the `gitnext.commitDetailsView.location` Extension Setting.
 	 */
 	private getCommitDetailsViewLocation() {
 		const location = this.getRenamedExtensionSetting<string>('commitDetailsView.location', 'commitDetailsViewLocation', 'Docked to Right');
@@ -233,7 +233,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.contextMenuActionsVisibility` Extension Setting.
+	 * Get the value of the `gitnext.contextMenuActionsVisibility` Extension Setting.
 	 */
 	get contextMenuActionsVisibility(): ContextMenuActionsVisibility {
 		const userConfig = this.config.get('contextMenuActionsVisibility', {});
@@ -251,7 +251,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.customBranchGlobPatterns` Extension Setting.
+	 * Get the value of the `gitnext.customBranchGlobPatterns` Extension Setting.
 	 */
 	get customBranchGlobPatterns(): CustomBranchGlobPattern[] {
 		let inPatterns = this.config.get('customBranchGlobPatterns', <any[]>[]);
@@ -265,7 +265,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.customEmojiShortcodeMappings` Extension Setting.
+	 * Get the value of the `gitnext.customEmojiShortcodeMappings` Extension Setting.
 	 */
 	get customEmojiShortcodeMappings(): CustomEmojiShortcodeMapping[] {
 		let inMappings = this.config.get('customEmojiShortcodeMappings', <any[]>[]);
@@ -279,7 +279,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.customPullRequestProviders` Extension Setting.
+	 * Get the value of the `gitnext.customPullRequestProviders` Extension Setting.
 	 */
 	get customPullRequestProviders(): CustomPullRequestProvider[] {
 		let providers = this.config.get('customPullRequestProviders', <any[]>[]);
@@ -291,7 +291,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.date.format` Extension Setting.
+	 * Get the value of the `gitnext.date.format` Extension Setting.
 	 */
 	get dateFormat(): DateFormat {
 		let configValue = this.getRenamedExtensionSetting<string>('date.format', 'dateFormat', 'Date & Time'), type = DateFormatType.DateAndTime, iso = false;
@@ -305,7 +305,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.date.type` Extension Setting.
+	 * Get the value of the `gitnext.date.type` Extension Setting.
 	 */
 	get dateType() {
 		return this.getRenamedExtensionSetting<string>('date.type', 'dateType', 'Author Date') === 'Commit Date'
@@ -314,7 +314,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.defaultColumnVisibility` Extension Setting.
+	 * Get the value of the `gitnext.defaultColumnVisibility` Extension Setting.
 	 */
 	get defaultColumnVisibility(): DefaultColumnVisibility {
 		let obj: any = this.config.get('defaultColumnVisibility', {});
@@ -326,7 +326,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.dialog.*` Extension Settings.
+	 * Get the value of the `gitnext.dialog.*` Extension Settings.
 	 */
 	get dialogDefaults(): DialogDefaults {
 		let resetCommitMode = this.config.get<string>('dialog.resetCurrentBranchToCommit.mode', 'Mixed');
@@ -390,7 +390,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.dialog.merge.squashMessageFormat` Extension Setting.
+	 * Get the value of the `gitnext.dialog.merge.squashMessageFormat` Extension Setting.
 	 */
 	get squashMergeMessageFormat() {
 		return this.config.get<string>('dialog.merge.squashMessageFormat', 'Default') === 'Git SQUASH_MSG'
@@ -399,7 +399,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.dialog.pullBranch.squashMessageFormat` Extension Setting.
+	 * Get the value of the `gitnext.dialog.pullBranch.squashMessageFormat` Extension Setting.
 	 */
 	get squashPullMessageFormat() {
 		return this.config.get<string>('dialog.pullBranch.squashMessageFormat', 'Default') === 'Git SQUASH_MSG'
@@ -408,14 +408,14 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.enhancedAccessibility` Extension Setting.
+	 * Get the value of the `gitnext.enhancedAccessibility` Extension Setting.
 	 */
 	get enhancedAccessibility() {
 		return !!this.config.get('enhancedAccessibility', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.fileEncoding` Extension Setting.
+	 * Get the value of the `gitnext.fileEncoding` Extension Setting.
 	 */
 	get fileEncoding() {
 		return this.config.get<string>('fileEncoding', 'utf8');
@@ -454,7 +454,7 @@ class Config {
 	}
 
 	/**
-	 * Get the colours of the "Default" graph colour preset (the `git-map.graph.colours` Extension Setting).
+	 * Get the colours of the "Default" graph colour preset (the `gitnext.graph.colours` Extension Setting).
 	 */
 	private get defaultGraphColours() {
 		const colours = this.getRenamedExtensionSetting<string[]>('graph.colours', 'graphColours', []);
@@ -477,7 +477,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.graph.colourPreset` Extension Setting.
+	 * Get the value of the `gitnext.graph.colourPreset` Extension Setting.
 	 */
 	get graphColourPreset() {
 		const preset = this.config.get<string>('graph.colourPreset', 'Default');
@@ -485,14 +485,14 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.integratedTerminalShell` Extension Setting.
+	 * Get the value of the `gitnext.integratedTerminalShell` Extension Setting.
 	 */
 	get integratedTerminalShell() {
 		return this.config.get('integratedTerminalShell', '');
 	}
 
 	/**
-	 * Get the keybinding configuration from the `git-map.keyboardShortcut.*` Extension Settings.
+	 * Get the keybinding configuration from the `gitnext.keyboardShortcut.*` Extension Settings.
 	 */
 	get keybindings(): KeybindingConfig {
 		return {
@@ -504,21 +504,21 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.maxDepthOfRepoSearch` Extension Setting.
+	 * Get the value of the `gitnext.maxDepthOfRepoSearch` Extension Setting.
 	 */
 	get maxDepthOfRepoSearch() {
 		return this.config.get('maxDepthOfRepoSearch', 0);
 	}
 
 	/**
-	 * Get the value of the `git-map.markdown` Extension Setting.
+	 * Get the value of the `gitnext.markdown` Extension Setting.
 	 */
 	get markdown() {
 		return !!this.config.get('markdown', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.openNewTabEditorGroup` Extension Setting.
+	 * Get the value of the `gitnext.openNewTabEditorGroup` Extension Setting.
 	 */
 	get openNewTabEditorGroup(): vscode.ViewColumn {
 		const location = this.getRenamedExtensionSetting<string>('openNewTabEditorGroup', 'openDiffTabLocation', 'Active');
@@ -528,7 +528,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.openToTheRepoOfTheActiveTextEditorDocument` Extension Setting.
+	 * Get the value of the `gitnext.openToTheRepoOfTheActiveTextEditorDocument` Extension Setting.
 	 */
 	get openToTheRepoOfTheActiveTextEditorDocument() {
 		return !!this.config.get('openToTheRepoOfTheActiveTextEditorDocument', false);
@@ -555,28 +555,28 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.blame.currentLine` Extension Setting.
+	 * Get the value of the `gitnext.blame.currentLine` Extension Setting.
 	 */
 	get blameCurrentLine() {
 		return !!this.config.get('blame.currentLine', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.blame.statusBar` Extension Setting.
+	 * Get the value of the `gitnext.blame.statusBar` Extension Setting.
 	 */
 	get blameStatusBar() {
 		return !!this.config.get('blame.statusBar', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.blame.ignoreWhitespace` Extension Setting.
+	 * Get the value of the `gitnext.blame.ignoreWhitespace` Extension Setting.
 	 */
 	get blameIgnoreWhitespace() {
 		return !!this.config.get('blame.ignoreWhitespace', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.blame.ignoreRevsFile` Extension Setting.
+	 * Get the value of the `gitnext.blame.ignoreRevsFile` Extension Setting.
 	 */
 	get blameIgnoreRevsFile() {
 		const value = this.config.get('blame.ignoreRevsFile', '.git-blame-ignore-revs');
@@ -584,21 +584,21 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.ai.explainCommit.enabled` Extension Setting.
+	 * Get the value of the `gitnext.ai.explainCommit.enabled` Extension Setting.
 	 */
 	get explainCommit() {
 		return !!this.config.get('ai.explainCommit.enabled', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.ai.commitMessage.enabled` Extension Setting.
+	 * Get the value of the `gitnext.ai.commitMessage.enabled` Extension Setting.
 	 */
 	get aiCommitMessage() {
 		return !!this.config.get('ai.commitMessage.enabled', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.ai.provider` Extension Setting.
+	 * Get the value of the `gitnext.ai.provider` Extension Setting.
 	 */
 	get aiProvider(): AiProvider {
 		const value = this.config.get('ai.provider', 'VS Code');
@@ -606,7 +606,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.ai.baseUrl` Extension Setting.
+	 * Get the value of the `gitnext.ai.baseUrl` Extension Setting.
 	 */
 	get aiBaseUrl() {
 		const value = this.config.get('ai.baseUrl', '');
@@ -614,7 +614,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.ai.model` Extension Setting.
+	 * Get the value of the `gitnext.ai.model` Extension Setting.
 	 */
 	get aiModel() {
 		const value = this.config.get('ai.model', '');
@@ -622,7 +622,7 @@ class Config {
 	}
 
 	/**
-	 * Get the AI settings snapshot for the Git Map View.
+	 * Get the AI settings snapshot for the GitNext View.
 	 */
 	get ai(): AiSettingsConfig {
 		const base = getAiSettingsSnapshot(this.explainCommit, this.aiCommitMessage, this.aiProvider, this.aiBaseUrl, this.aiModel);
@@ -683,7 +683,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.codeLens.enabled` Extension Setting.
+	 * Get the value of the `gitnext.codeLens.enabled` Extension Setting.
 	 */
 	get codeLensEnabled() {
 		return !!this.config.get('codeLens.enabled', false);
@@ -705,22 +705,22 @@ class Config {
 			: ['containers' as const, 'blocks' as const];
 		const parseCmd = (raw: unknown, fallback: CodeLensCommand): CodeLensCommand => {
 			if (raw === false || raw === 'none') return 'none';
-			if (raw === 'toggleFileBlame' || raw === 'git-map.toggleFileBlame') return 'toggleFileBlame';
-			if (raw === 'git-map.toggleFileHeatmap') return 'toggleFileHeatmap';
-			if (raw === 'git-map.toggleFileChanges') return 'toggleFileChanges';
-			if (raw === 'viewCommit' || raw === 'git-map.viewCommitInGitMap') return 'viewCommit';
-			if (raw === 'git-map.inspect') return 'inspect';
-			if (raw === 'git-map.openLineChanges') return 'openLineChanges';
-			if (raw === 'git-map.viewFileHistory') return 'viewFileHistory';
-			if (raw === 'openLineHistory' || raw === 'git-map.viewLineHistory') return 'openLineHistory';
+			if (raw === 'toggleFileBlame' || raw === 'gitnext.toggleFileBlame') return 'toggleFileBlame';
+			if (raw === 'gitnext.toggleFileHeatmap') return 'toggleFileHeatmap';
+			if (raw === 'gitnext.toggleFileChanges') return 'toggleFileChanges';
+			if (raw === 'viewCommit' || raw === 'gitnext.viewCommitInGitNext') return 'viewCommit';
+			if (raw === 'gitnext.inspect') return 'inspect';
+			if (raw === 'gitnext.openLineChanges') return 'openLineChanges';
+			if (raw === 'gitnext.viewFileHistory') return 'viewFileHistory';
+			if (raw === 'openLineHistory' || raw === 'gitnext.viewLineHistory') return 'openLineHistory';
 			return fallback;
 		};
 		return {
 			enabled: this.codeLensEnabled,
 			recentChangeEnabled: !!this.config.get('codeLens.recentChange.enabled', true),
-			recentChangeCommand: parseCmd(this.config.get('codeLens.recentChange.command', 'git-map.viewLineHistory'), 'openLineHistory'),
+			recentChangeCommand: parseCmd(this.config.get('codeLens.recentChange.command', 'gitnext.viewLineHistory'), 'openLineHistory'),
 			authorsEnabled: !!this.config.get('codeLens.authors.enabled', true),
-			authorsCommand: parseCmd(this.config.get('codeLens.authors.command', 'git-map.viewLineHistory'), 'openLineHistory'),
+			authorsCommand: parseCmd(this.config.get('codeLens.authors.command', 'gitnext.viewLineHistory'), 'openLineHistory'),
 			scopes: validScopes.length > 0 ? validScopes : ['containers', 'blocks'],
 			includeSingleLineSymbols: !!this.config.get('codeLens.includeSingleLineSymbols', false),
 			dateFormat: String(this.config.get('codeLens.dateFormat', '') || '')
@@ -777,7 +777,7 @@ class Config {
 	}
 
 	/**
-	 * The locale of dates: empty => the language Git Map is displayed in, "system" => the locale of the system, otherwise a language tag.
+	 * The locale of dates: empty => the language GitNext is displayed in, "system" => the locale of the system, otherwise a language tag.
 	 */
 	get defaultDateLocale(): string {
 		const v = String(this.config.get('defaultDateLocale', '') || '').trim();
@@ -785,7 +785,7 @@ class Config {
 	}
 
 	/**
-	 * Is the format of uncommitted changes (`git-map.blame.currentLine.uncommittedFormat`) used? When it isn't set explicitly, it's used
+	 * Is the format of uncommitted changes (`gitnext.blame.currentLine.uncommittedFormat`) used? When it isn't set explicitly, it's used
 	 * when the format has been set.
 	 */
 	get blameUseUncommittedFormat(): boolean {
@@ -820,7 +820,7 @@ class Config {
 	 */
 	get blameStatusBarCommand(): BlameStatusBarCommand {
 		const value = this.config.get<string>('blame.statusBar.command', 'viewLineHistory');
-		return value === 'inspect' || value === 'viewCommitInGitMap' || value === 'toggleFileBlame' || value === 'toggleFileHeatmap' || value === 'toggleFileChanges' || value === 'toggleCodeLens' || value === 'openLineChanges' || value === 'viewFileHistory' ? value : 'viewLineHistory';
+		return value === 'inspect' || value === 'viewCommitInGitNext' || value === 'toggleFileBlame' || value === 'toggleFileHeatmap' || value === 'toggleFileChanges' || value === 'toggleCodeLens' || value === 'openLineChanges' || value === 'viewFileHistory' ? value : 'viewLineHistory';
 	}
 
 	get blameStatusBarReduceFlicker(): boolean {
@@ -1031,12 +1031,12 @@ class Config {
 		readonly active: EditorModeId,
 		readonly statusBarEnabled: boolean,
 		readonly statusBarAlignment: 'left' | 'right',
-		readonly customModes: ReadonlyArray<GitMapModeConfig>
+		readonly customModes: ReadonlyArray<GitNextModeConfig>
 	} {
 		const active = String(this.config.get('mode.active', 'default') || 'default');
 		const rawModes = this.config.get<unknown>('modes', []);
 		const customModes = Array.isArray(rawModes)
-			? rawModes.filter((m: any): m is GitMapModeConfig => typeof m === 'object' && m !== null && typeof m.name === 'string' && m.name.trim() !== '')
+			? rawModes.filter((m: any): m is GitNextModeConfig => typeof m === 'object' && m !== null && typeof m.name === 'string' && m.name.trim() !== '')
 			: [];
 		return {
 			active: active,
@@ -1068,16 +1068,16 @@ class Config {
 	}
 
 	/**
-	 * Get the value of every Extension Setting contributed by Git Map (for the Settings panel), keyed by its name without `git-map.`.
+	 * Get the value of every Extension Setting contributed by GitNext (for the Settings panel), keyed by its name without `gitnext.`.
 	 */
 	get allSettingValues(): { readonly [key: string]: unknown } {
 		const values: { [key: string]: unknown } = {};
 		const api: any = vscode;
-		const extension = api.extensions && typeof api.extensions.getExtension === 'function' ? api.extensions.getExtension('aimdev.git-map') : undefined;
+		const extension = api.extensions && typeof api.extensions.getExtension === 'function' ? api.extensions.getExtension('aimdev.gitnext') : undefined;
 		const configuration = extension && extension.packageJSON && extension.packageJSON.contributes ? extension.packageJSON.contributes.configuration : undefined;
 		(Array.isArray(configuration) ? configuration : configuration ? [configuration] : []).forEach((section: { properties?: { [key: string]: unknown } }) => {
 			Object.keys(section.properties || {}).forEach((key) => {
-				if (key.startsWith('git-map.')) values[key.substring(8)] = this.config.get(key.substring(8));
+				if (key.startsWith('gitnext.')) values[key.substring(8)] = this.config.get(key.substring(8));
 			});
 		});
 		return values;
@@ -1146,28 +1146,28 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.lineHistory.location` Extension Setting.
+	 * Get the value of the `gitnext.lineHistory.location` Extension Setting.
 	 */
 	get lineHistoryLocation() {
 		return this.config.get<string>('lineHistory.location', 'Drawer') === 'Inline Window' ? LineHistoryLocation.InlineWindow : LineHistoryLocation.Drawer;
 	}
 
 	/**
-	 * Get the value of the `git-map.lineHistory.followCursor` Extension Setting.
+	 * Get the value of the `gitnext.lineHistory.followCursor` Extension Setting.
 	 */
 	get lineHistoryFollowCursor() {
 		return !!this.config.get('lineHistory.followCursor', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.fetchAvatars` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.fetchAvatars` Extension Setting.
 	 */
 	get fetchAvatars() {
 		return !!this.getRenamedExtensionSetting('repository.commits.fetchAvatars', 'fetchAvatars', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.initialLoad` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.initialLoad` Extension Setting.
 	 */
 	get initialLoadCommits() {
 		return this.getRenamedExtensionSetting('repository.commits.initialLoad', 'initialLoadCommits', 300);
@@ -1175,7 +1175,7 @@ class Config {
 
 
 	/**
-	 * Get the value of the `git-map.language` Extension Setting.
+	 * Get the value of the `gitnext.language` Extension Setting.
 	 */
 	get language() {
 		const language = this.config.get<string>('language', 'Auto');
@@ -1183,14 +1183,14 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.loadMore` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.loadMore` Extension Setting.
 	 */
 	get loadMoreCommits() {
 		return this.getRenamedExtensionSetting('repository.commits.loadMore', 'loadMoreCommits', 100);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.loadMoreAutomatically` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.loadMoreAutomatically` Extension Setting.
 	 */
 	get loadMoreCommitsAutomatically() {
 		return !!this.getRenamedExtensionSetting('repository.commits.loadMoreAutomatically', 'loadMoreCommitsAutomatically', true);
@@ -1207,7 +1207,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.order` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.order` Extension Setting.
 	 */
 	get commitOrder() {
 		const ordering = this.getRenamedExtensionSetting<string>('repository.commits.order', 'commitOrdering', 'date');
@@ -1219,28 +1219,28 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.commits.showSignatureStatus` Extension Setting.
+	 * Get the value of the `gitnext.repository.commits.showSignatureStatus` Extension Setting.
 	 */
 	get showSignatureStatus() {
 		return !!this.getRenamedExtensionSetting('repository.commits.showSignatureStatus', 'showSignatureStatus', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.fetchAndPrune` Extension Setting.
+	 * Get the value of the `gitnext.repository.fetchAndPrune` Extension Setting.
 	 */
 	get fetchAndPrune() {
 		return !!this.getRenamedExtensionSetting('repository.fetchAndPrune', 'fetchAndPrune', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.fetchAndPruneTags` Extension Setting.
+	 * Get the value of the `gitnext.repository.fetchAndPruneTags` Extension Setting.
 	 */
 	get fetchAndPruneTags() {
 		return !!this.config.get('repository.fetchAndPruneTags', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.includeCommitsMentionedByReflogs` Extension Setting.
+	 * Get the value of the `gitnext.repository.includeCommitsMentionedByReflogs` Extension Setting.
 	 */
 	get includeCommitsMentionedByReflogs() {
 		return !!this.getRenamedExtensionSetting('repository.includeCommitsMentionedByReflogs', 'includeCommitsMentionedByReflogs', false);
@@ -1261,7 +1261,7 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.workflowMacros` Extension Setting.
+	 * Get the value of the `gitnext.workflowMacros` Extension Setting.
 	 */
 	get workflowMacros(): ReadonlyArray<{ readonly id: string, readonly name: string, readonly steps: ReadonlyArray<string> }> {
 		const raw = this.config.get<unknown>('workflowMacros', []);
@@ -1273,84 +1273,84 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.onlyFollowFirstParent` Extension Setting.
+	 * Get the value of the `gitnext.repository.onlyFollowFirstParent` Extension Setting.
 	 */
 	get onlyFollowFirstParent() {
 		return !!this.getRenamedExtensionSetting('repository.onlyFollowFirstParent', 'onlyFollowFirstParent', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showCommitsOnlyReferencedByTags` Extension Setting.
+	 * Get the value of the `gitnext.repository.showCommitsOnlyReferencedByTags` Extension Setting.
 	 */
 	get showCommitsOnlyReferencedByTags() {
 		return !!this.getRenamedExtensionSetting('repository.showCommitsOnlyReferencedByTags', 'showCommitsOnlyReferencedByTags', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showRemoteBranches` Extension Setting.
+	 * Get the value of the `gitnext.repository.showRemoteBranches` Extension Setting.
 	 */
 	get showRemoteBranches() {
 		return !!this.config.get('repository.showRemoteBranches', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showRemoteHeads` Extension Setting.
+	 * Get the value of the `gitnext.repository.showRemoteHeads` Extension Setting.
 	 */
 	get showRemoteHeads() {
 		return !!this.config.get('repository.showRemoteHeads', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showStashes` Extension Setting.
+	 * Get the value of the `gitnext.repository.showStashes` Extension Setting.
 	 */
 	get showStashes() {
 		return !!this.config.get('repository.showStashes', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showTags` Extension Setting.
+	 * Get the value of the `gitnext.repository.showTags` Extension Setting.
 	 */
 	get showTags() {
 		return !!this.getRenamedExtensionSetting('repository.showTags', 'showTags', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showUncommittedChanges` Extension Setting.
+	 * Get the value of the `gitnext.repository.showUncommittedChanges` Extension Setting.
 	 */
 	get showUncommittedChanges() {
 		return !!this.getRenamedExtensionSetting('repository.showUncommittedChanges', 'showUncommittedChanges', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.showUntrackedFiles` Extension Setting.
+	 * Get the value of the `gitnext.repository.showUntrackedFiles` Extension Setting.
 	 */
 	get showUntrackedFiles() {
 		return !!this.getRenamedExtensionSetting('repository.showUntrackedFiles', 'showUntrackedFiles', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.sign.commits` Extension Setting.
+	 * Get the value of the `gitnext.repository.sign.commits` Extension Setting.
 	 */
 	get signCommits() {
 		return !!this.config.get('repository.sign.commits', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.sign.tags` Extension Setting.
+	 * Get the value of the `gitnext.repository.sign.tags` Extension Setting.
 	 */
 	get signTags() {
 		return !!this.config.get('repository.sign.tags', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repository.useMailmap` Extension Setting.
+	 * Get the value of the `gitnext.repository.useMailmap` Extension Setting.
 	 */
 	get useMailmap() {
 		return !!this.getRenamedExtensionSetting('repository.useMailmap', 'useMailmap', false);
 	}
 
 	/**
-	 * Get the value of the `git-map.repositoryDropdownOrder` Extension Setting.
+	 * Get the value of the `gitnext.repositoryDropdownOrder` Extension Setting.
 	 */
 	get repoDropdownOrder(): RepoDropdownOrder {
 		const order = this.config.get<string>('repositoryDropdownOrder', 'Workspace Full Path');
@@ -1362,21 +1362,21 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.retainContextWhenHidden` Extension Setting.
+	 * Get the value of the `gitnext.retainContextWhenHidden` Extension Setting.
 	 */
 	get retainContextWhenHidden() {
 		return !!this.config.get('retainContextWhenHidden', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.showStatusBarItem` Extension Setting.
+	 * Get the value of the `gitnext.showStatusBarItem` Extension Setting.
 	 */
 	get showStatusBarItem() {
 		return !!this.config.get('showStatusBarItem', true);
 	}
 
 	/**
-	 * Get the value of the `git-map.statusBarItemDisplay` Extension Setting.
+	 * Get the value of the `gitnext.statusBarItemDisplay` Extension Setting.
 	 */
 	get statusBarItemDisplay() {
 		const display = this.config.get<string>('statusBarItemDisplay', 'Icon & Text');
@@ -1388,14 +1388,14 @@ class Config {
 	}
 
 	/**
-	 * Get the value of the `git-map.ui.iconColorStyle` Extension Setting.
+	 * Get the value of the `gitnext.ui.iconColorStyle` Extension Setting.
 	 */
 	get iconColorStyle(): 'monochrome' | 'colorful' {
 		return this.config.get<string>('ui.iconColorStyle', 'monochrome') === 'colorful' ? 'colorful' : 'monochrome';
 	}
 
 	/**
-	 * Get the value of the `git-map.tabIconColourTheme` Extension Setting.
+	 * Get the value of the `gitnext.tabIconColourTheme` Extension Setting.
 	 */
 	get tabIconColourTheme() {
 		return this.config.get<string>('tabIconColourTheme', 'colour') === 'grey'
@@ -1459,7 +1459,7 @@ class Config {
 }
 
 /**
- * Get a Config instance for retrieving the users configuration of Git Map Extension Settings.
+ * Get a Config instance for retrieving the users configuration of GitNext Extension Settings.
  * @param repo An optional path of a repository (to be used for Workspace Folder Scoped Configuration Values).
  * @returns A Config instance.
  */

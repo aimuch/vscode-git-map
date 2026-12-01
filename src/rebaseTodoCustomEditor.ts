@@ -111,7 +111,7 @@ function escapeHtmlAttr(text: string): string {
  * Interactive visual editor for Git's `git-rebase-todo` sequence file.
  */
 export class RebaseTodoCustomEditorProvider implements vscode.CustomTextEditorProvider {
-	public static readonly viewType = 'git-map.rebaseTodoEditor';
+	public static readonly viewType = 'gitnext.rebaseTodoEditor';
 
 	public async resolveCustomTextEditor(
 		document: vscode.TextDocument,

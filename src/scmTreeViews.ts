@@ -66,7 +66,7 @@ export function formatScmNodeTemplate(template: string, vars: { readonly [key: s
 }
 
 /**
- * Get the tokens of a commit for the formats of the Git Map SCM view: `${message}`, `${author}`, `${ago}`, `${date}`, `${agoOrDate}`,
+ * Get the tokens of a commit for the formats of the GitNext SCM view: `${message}`, `${author}`, `${ago}`, `${date}`, `${agoOrDate}`,
  * `${sha}` & `${id}`.
  */
 function getCommitVars(hash: string, message: string, author: string, date: number): { [key: string]: string } {
@@ -125,7 +125,7 @@ const SCM_ICON_COLORS: { readonly [iconId: string]: string } = {
 };
 
 /**
- * Native VS Code Source Control grouped Tree View provider (`git-map.scmView`).
+ * Native VS Code Source Control grouped Tree View provider (`gitnext.scmView`).
  */
 export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataProvider<ScmTreeNode> {
 	private readonly dataSource: DataSource;
@@ -150,10 +150,10 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 
 		const disposables: vscode.Disposable[] = [
 			this.onDidChangeTreeDataEmitter,
-			vscode.commands.registerCommand('git-map.scmView.refresh', () => this.refresh())
+			vscode.commands.registerCommand('gitnext.scmView.refresh', () => this.refresh())
 		];
 		if (typeof vscode.window.createTreeView === 'function') {
-			disposables.push(vscode.window.createTreeView('git-map.scmView', {
+			disposables.push(vscode.window.createTreeView('gitnext.scmView', {
 				treeDataProvider: this,
 				showCollapseAll: true
 			}));
@@ -165,7 +165,7 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 		this.registerDisposable(repoManager.onDidChangeRepos(() => this.refresh()));
 		onDidChangeGitState(() => this.refresh());
 		onDidChangeConfiguration((e) => {
-			if (e.affectsConfiguration('git-map.views') || e.affectsConfiguration('git-map.ui.iconColorStyle')) this.refresh();
+			if (e.affectsConfiguration('gitnext.views') || e.affectsConfiguration('gitnext.ui.iconColorStyle')) this.refresh();
 		});
 	}
 
@@ -252,8 +252,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'git-commit',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.viewCommitInGitMap',
-								title: t('View Commit in Git Map'),
+								command: 'gitnext.viewCommitInGitNext',
+								title: t('View Commit in GitNext'),
 								arguments: [repo, c.hash]
 							}
 						};
@@ -270,8 +270,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 						iconId: 'git-branch',
 						collapsibleState: vscode.TreeItemCollapsibleState.None,
 						command: {
-							command: 'git-map.view',
-							title: t('View in Git Map'),
+							command: 'gitnext.view',
+							title: t('View in GitNext'),
 							arguments: [{ rootUri: vscode.Uri.file(repo) }]
 						}
 					}));
@@ -292,8 +292,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 						iconId: 'cloud',
 						collapsibleState: vscode.TreeItemCollapsibleState.None,
 						command: {
-							command: 'git-map.view',
-							title: t('View in Git Map'),
+							command: 'gitnext.view',
+							title: t('View in GitNext'),
 							arguments: [{ rootUri: vscode.Uri.file(repo) }]
 						}
 					}));
@@ -316,8 +316,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'archive',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.viewCommitInGitMap',
-								title: t('View Commit in Git Map'),
+								command: 'gitnext.viewCommitInGitNext',
+								title: t('View Commit in GitNext'),
 								arguments: [repo, s.hash]
 							}
 						};
@@ -344,8 +344,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 								iconId: 'tag',
 								collapsibleState: vscode.TreeItemCollapsibleState.None,
 								command: {
-									command: 'git-map.viewCommitInGitMap',
-									title: t('View Commit in Git Map'),
+									command: 'gitnext.viewCommitInGitNext',
+									title: t('View Commit in GitNext'),
 									arguments: [repo, c.hash]
 								}
 							});
@@ -376,8 +376,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 						iconId: 'person',
 						collapsibleState: vscode.TreeItemCollapsibleState.None,
 						command: {
-							command: 'git-map.viewAuthorInGitMap',
-							title: t('View Author Commits in Git Map'),
+							command: 'gitnext.viewAuthorInGitNext',
+							title: t('View Author Commits in GitNext'),
 							arguments: [repo, c.name]
 						}
 					}));
@@ -394,8 +394,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 						iconId: 'repo',
 						collapsibleState: vscode.TreeItemCollapsibleState.None,
 						command: {
-							command: 'git-map.view',
-							title: t('View in Git Map'),
+							command: 'gitnext.view',
+							title: t('View in GitNext'),
 							arguments: [{ rootUri: vscode.Uri.file(rPath) }]
 						}
 					}));
@@ -406,13 +406,13 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							kind: 'item',
 							sectionId: 'searchAndCompare',
 							id: 'sc:open-graph',
-							label: t('Search Commits in Git Map'),
+							label: t('Search Commits in GitNext'),
 							description: getRepoName(repo),
 							iconId: 'search',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.view',
-								title: t('View in Git Map'),
+								command: 'gitnext.view',
+								title: t('View in GitNext'),
 								arguments: [{ rootUri: vscode.Uri.file(repo) }]
 							}
 						},
@@ -425,7 +425,7 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'git-compare',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.branchDashboard',
+								command: 'gitnext.branchDashboard',
 								title: t('Branch Lifecycle Dashboard'),
 								arguments: [{ repo: repo }]
 							}
@@ -438,7 +438,7 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'graph',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.repoInsights',
+								command: 'gitnext.repoInsights',
 								title: t('Repository Insights & Hotspots'),
 								arguments: [{ repo: repo }]
 							}
@@ -458,7 +458,7 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'git-pull-request',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.openLaunchpad',
+								command: 'gitnext.openLaunchpad',
 								title: t('Open Launchpad')
 							}
 						};
@@ -509,8 +509,8 @@ export class ScmTreeViewProvider extends Disposable implements vscode.TreeDataPr
 							iconId: 'history',
 							collapsibleState: vscode.TreeItemCollapsibleState.None,
 							command: {
-								command: 'git-map.viewCommitInGitMap',
-								title: t('View Commit in Git Map'),
+								command: 'gitnext.viewCommitInGitNext',
+								title: t('View Commit in GitNext'),
 								arguments: [repo, c.hash]
 							}
 						};

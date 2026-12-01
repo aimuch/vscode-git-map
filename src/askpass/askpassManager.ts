@@ -67,12 +67,12 @@ export class AskpassManager extends Disposable {
 			try {
 				data = JSON.parse(reqData) as AskpassRequest;
 			} catch (_) {
-				// The request isn't from Git Map's Askpass
+				// The request isn't from GitNext's Askpass
 				res.writeHead(400);
 				res.end();
 				return;
 			}
-			vscode.window.showInputBox({ placeHolder: data.request, prompt: 'Git Map: ' + data.host, password: /password/i.test(data.request), ignoreFocusOut: true }).then(result => {
+			vscode.window.showInputBox({ placeHolder: data.request, prompt: 'GitNext: ' + data.host, password: /password/i.test(data.request), ignoreFocusOut: true }).then(result => {
 				res.writeHead(200);
 				res.end(JSON.stringify(result || ''));
 			}, () => {
@@ -84,7 +84,7 @@ export class AskpassManager extends Disposable {
 
 	public getEnv(): AskpassEnvironment {
 		if (isExternalAskpassConfigured()) {
-			// Respect the Askpass program that the environment Git Map is running in has been configured to use (e.g. by a remote development environment), instead of replacing it with Git Map's integrated Askpass
+			// Respect the Askpass program that the environment GitNext is running in has been configured to use (e.g. by a remote development environment), instead of replacing it with GitNext's integrated Askpass
 			return {};
 		}
 
@@ -103,7 +103,7 @@ export class AskpassManager extends Disposable {
 }
 
 /**
- * Check whether the environment Git Map is running in has been configured with an external Askpass program (i.e. GIT_ASKPASS is set, and doesn't refer to the Askpass of Visual Studio Code or Git Map, which can be inherited from an Integrated Terminal).
+ * Check whether the environment GitNext is running in has been configured with an external Askpass program (i.e. GIT_ASKPASS is set, and doesn't refer to the Askpass of Visual Studio Code or GitNext, which can be inherited from an Integrated Terminal).
  * @returns TRUE => An external Askpass program is configured, FALSE => No external Askpass program is configured.
  */
 function isExternalAskpassConfigured() {

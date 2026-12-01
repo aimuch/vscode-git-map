@@ -1,5 +1,5 @@
 /**
- * Drag-and-drop controller for dragging branch pills and commit rows onto target commits in Git Map.
+ * Drag-and-drop controller for dragging branch pills and commit rows onto target commits in GitNext.
  */
 class GraphDragDropController {
 	private readonly view: GitGraphView;

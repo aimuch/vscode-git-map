@@ -53,15 +53,15 @@ describe('getStatusBarCommand', () => {
 	const uri = vscode.Uri.file('/repo/src/parser.ts');
 
 	it('Should run the command chosen for the blame in the Status Bar', () => {
-		expect(getStatusBarCommand('inspect', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.inspect', arguments: ['/repo', BLAME.hash] });
-		expect(getStatusBarCommand('viewCommitInGitMap', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.viewCommitInGitMap', arguments: ['/repo', BLAME.hash] });
-		expect(getStatusBarCommand('openLineChanges', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.openLineChanges', arguments: ['/repo', BLAME.hash, 'src/parser.ts', 3] });
-		expect(getStatusBarCommand('toggleFileHeatmap', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.toggleFileHeatmap' });
-		expect(getStatusBarCommand('toggleCodeLens', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.toggleCodeLens' });
-		expect(getStatusBarCommand('viewLineHistory', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'git-map.viewLineHistory' });
+		expect(getStatusBarCommand('inspect', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.inspect', arguments: ['/repo', BLAME.hash] });
+		expect(getStatusBarCommand('viewCommitInGitNext', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.viewCommitInGitNext', arguments: ['/repo', BLAME.hash] });
+		expect(getStatusBarCommand('openLineChanges', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.openLineChanges', arguments: ['/repo', BLAME.hash, 'src/parser.ts', 3] });
+		expect(getStatusBarCommand('toggleFileHeatmap', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.toggleFileHeatmap' });
+		expect(getStatusBarCommand('toggleCodeLens', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.toggleCodeLens' });
+		expect(getStatusBarCommand('viewLineHistory', '/repo', BLAME, <any>uri, 3)).toMatchObject({ command: 'gitnext.viewLineHistory' });
 	});
 
 	it('Should show the history of the line for uncommitted lines when the command needs a commit', () => {
-		expect(getStatusBarCommand('inspect', '/repo', Object.assign({}, BLAME, { committed: false }), <any>uri, 3)).toMatchObject({ command: 'git-map.viewLineHistory' });
+		expect(getStatusBarCommand('inspect', '/repo', Object.assign({}, BLAME, { committed: false }), <any>uri, 3)).toMatchObject({ command: 'gitnext.viewLineHistory' });
 	});
 });

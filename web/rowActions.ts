@@ -18,7 +18,7 @@ const ROW_ACTIONS_GHOST_GAP = 10;
 /**
  * Floating action pill shown on the commit row under the pointer.
  * Follows the mouse pointer horizontally (with a steady click approach zone) or pins to the end of
- * the Description column / row via `git-map.commitRow.actionsPosition`.
+ * the Description column / row via `gitnext.commitRow.actionsPosition`.
  */
 class RowActions {
 	private readonly view: GitGraphView;

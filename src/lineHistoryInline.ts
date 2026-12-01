@@ -19,7 +19,7 @@ const MAX_DIFF_LINES = 40;
 /**
  * The commands that the links in the inline window can run.
  */
-const LINK_COMMANDS = ['git-map.lineHistory.openChanges', 'git-map.lineHistory.openBefore', 'git-map.lineHistory.viewCommit', 'git-map.lineHistory.copyRemoteLink'];
+const LINK_COMMANDS = ['gitnext.lineHistory.openChanges', 'gitnext.lineHistory.openBefore', 'gitnext.lineHistory.viewCommit', 'gitnext.lineHistory.copyRemoteLink'];
 
 /**
  * A change in the inline window (a comment of its thread).
@@ -37,7 +37,7 @@ export class LineHistoryComment implements vscode.Comment {
 	 * @param timestamp When the change was made (undefined for the uncommitted changes).
 	 */
 	constructor(public readonly entry: GitLineHistoryEntry | null, public readonly body: vscode.MarkdownString, public readonly author: vscode.CommentAuthorInformation, public readonly timestamp: Date | undefined) {
-		this.contextValue = entry === null ? 'gitMapLineHistoryNote' : entry.hash === UNCOMMITTED ? 'gitMapLineHistoryUncommitted' : 'gitMapLineHistoryCommit';
+		this.contextValue = entry === null ? 'gitNextLineHistoryNote' : entry.hash === UNCOMMITTED ? 'gitNextLineHistoryUncommitted' : 'gitNextLineHistoryCommit';
 		this.label = entry === null ? undefined : entry.hash === UNCOMMITTED ? t('Uncommitted') : abbrevCommit(entry.hash);
 	}
 }
@@ -55,7 +55,7 @@ export class LineHistoryInline extends Disposable {
 	 */
 	constructor() {
 		super();
-		this.controller = vscode.comments.createCommentController('git-map.lineHistory', t('Git Map Line History'));
+		this.controller = vscode.comments.createCommentController('gitnext.lineHistory', t('GitNext Line History'));
 		this.registerDisposables(
 			this.controller,
 			// The inline window is closed when its document is closed
@@ -77,7 +77,7 @@ export class LineHistoryInline extends Disposable {
 		const range = new vscode.Range(history.range.start - 1, 0, history.range.end - 1, 0);
 		this.thread = this.controller.createCommentThread(uri, range, this.getComments(history, getAvatar));
 		this.thread.canReply = false;
-		this.thread.contextValue = 'gitMapLineHistory';
+		this.thread.contextValue = 'gitNextLineHistory';
 		this.thread.label = getLabel(history);
 		this.thread.collapsibleState = vscode.CommentThreadCollapsibleState.Expanded;
 	}
@@ -118,9 +118,9 @@ export class LineHistoryInline extends Disposable {
 			return new LineHistoryComment(entry, getBody(entry), { name: uncommitted ? t('You') : entry.author, iconPath: getAvatar(entry) }, uncommitted ? undefined : new Date(entry.authorDate * 1000));
 		});
 		if (history.entries.length > MAX_COMMENTS || history.moreAvailable) {
-			const more = new vscode.MarkdownString(t('Older changes are shown in the drawer: [Show in the Drawer]({0})', 'command:git-map.lineHistory.switchToDrawer'));
-			more.isTrusted = { enabledCommands: ['git-map.lineHistory.switchToDrawer'] };
-			comments.push(new LineHistoryComment(null, more, { name: t('Git Map') }, undefined));
+			const more = new vscode.MarkdownString(t('Older changes are shown in the drawer: [Show in the Drawer]({0})', 'command:gitnext.lineHistory.switchToDrawer'));
+			more.isTrusted = { enabledCommands: ['gitnext.lineHistory.switchToDrawer'] };
+			comments.push(new LineHistoryComment(null, more, { name: t('GitNext') }, undefined));
 		}
 		return comments;
 	}
@@ -148,9 +148,9 @@ function getBody(entry: GitLineHistoryEntry) {
 	const lines = entry.diff.slice(0, MAX_DIFF_LINES), fence = '`'.repeat(Math.max(3, ...lines.map((line) => (line.match(/`+/g) || ['']).reduce((max, run) => Math.max(max, run.length + 1), 0))));
 	body.appendMarkdown(fence + 'diff\n' + lines.join('\n') + (entry.diff.length > MAX_DIFF_LINES ? '\n…' : '') + '\n' + fence + '\n\n');
 	const links = [
-		'[' + t('Open Changes') + '](command:git-map.lineHistory.openChanges?' + args + ')',
-		...(!entry.fileAdded && (uncommitted || entry.parents.length > 0) ? ['[' + t('Show the Lines Before this Change') + '](command:git-map.lineHistory.openBefore?' + args + ')'] : []),
-		...(uncommitted ? [] : ['[' + t('View Commit in Git Map') + '](command:git-map.lineHistory.viewCommit?' + args + ')', '[' + t('Copy Remote Link') + '](command:git-map.lineHistory.copyRemoteLink?' + args + ')'])
+		'[' + t('Open Changes') + '](command:gitnext.lineHistory.openChanges?' + args + ')',
+		...(!entry.fileAdded && (uncommitted || entry.parents.length > 0) ? ['[' + t('Show the Lines Before this Change') + '](command:gitnext.lineHistory.openBefore?' + args + ')'] : []),
+		...(uncommitted ? [] : ['[' + t('View Commit in GitNext') + '](command:gitnext.lineHistory.viewCommit?' + args + ')', '[' + t('Copy Remote Link') + '](command:gitnext.lineHistory.copyRemoteLink?' + args + ')'])
 	];
 	body.appendMarkdown(links.join(' · '));
 	return body;

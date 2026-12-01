@@ -95,7 +95,7 @@ export async function selectAiModelWithConsent(
 					{ label: t('Always Allow for {0}', targetLabel), remember: true }
 				],
 				{
-					title: dialogTitle || t('Git Map: AI Assistant'),
+					title: dialogTitle || t('GitNext: AI Assistant'),
 					placeHolder: promptText || t('Send Git changes from "{0}" to {1} ({2})?', getRepoName(repo), selected.name, targetLabel),
 					ignoreFocusOut: true
 				}

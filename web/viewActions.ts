@@ -1,5 +1,5 @@
 /**
- * Builds the context menus of the branches, tags, stashes & commits in the Git Map View, and runs the actions in them (showing the
+ * Builds the context menus of the branches, tags, stashes & commits in the GitNext View, and runs the actions in them (showing the
  * dialogs that confirm them first).
  */
 class ViewActions {
@@ -9,7 +9,7 @@ class ViewActions {
 
 	/**
 	 * Construct a new ViewActions instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;
@@ -268,7 +268,7 @@ class ViewActions {
 				icon: MENU_ICONS.trash,
 				visible: visibility.drop && rebasable,
 				onClick: () => {
-					dialog.asDangerous().showConfirmation(t('Are you sure you want to permanently drop commit <b><i>{0}</i></b>?{1}', abbrevCommit(hash), (this.view.onlyFollowFirstParent ? t('<br/><i>Note: By enabling "Only follow the first parent of commits", some commits may have been hidden from the Git Map View that could affect the outcome of performing this action.</i>') : '')), t('Yes, drop'), () => {
+					dialog.asDangerous().showConfirmation(t('Are you sure you want to permanently drop commit <b><i>{0}</i></b>?{1}', abbrevCommit(hash), (this.view.onlyFollowFirstParent ? t('<br/><i>Note: By enabling "Only follow the first parent of commits", some commits may have been hidden from the GitNext View that could affect the outcome of performing this action.</i>') : '')), t('Yes, drop'), () => {
 						runAction({ command: 'dropCommit', repo: this.view.currentRepo, commitHash: hash }, t('Dropping Commit'));
 					}, target);
 				}

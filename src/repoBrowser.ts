@@ -65,14 +65,14 @@ export class RepoBrowser extends Disposable {
 		this.extensionState = extensionState;
 		this.logger = logger;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.browseRevision', (arg?: unknown) => this.browseRevision(arg)),
-			vscode.commands.registerCommand('git-map.filesTreemap', (arg?: unknown) => this.showTreemap(arg)),
+			vscode.commands.registerCommand('gitnext.browseRevision', (arg?: unknown) => this.browseRevision(arg)),
+			vscode.commands.registerCommand('gitnext.filesTreemap', (arg?: unknown) => this.showTreemap(arg)),
 			{ dispose: () => { if (this.panel !== null) this.panel.dispose(); } }
 		);
 	}
 
 	/**
-	 * The method run when the `git-map.browseRevision` command is invoked: choose a file of a revision (`{ repo, commitHash }`, otherwise
+	 * The method run when the `gitnext.browseRevision` command is invoked: choose a file of a revision (`{ repo, commitHash }`, otherwise
 	 * HEAD of the repository) in a Quick Pick, and open it as it was at the revision.
 	 */
 	public async browseRevision(arg?: unknown) {
@@ -128,7 +128,7 @@ export class RepoBrowser extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.filesTreemap` command is invoked: show the Files Treemap of a repository.
+	 * The method run when the `gitnext.filesTreemap` command is invoked: show the Files Treemap of a repository.
 	 */
 	public async showTreemap(arg?: unknown) {
 		const repo = resolveTargetRepo(this.repoManager, this.extensionState, arg);
@@ -145,7 +145,7 @@ export class RepoBrowser extends Disposable {
 		const byChurn = result.files.filter((file) => file.commits > 0).sort((a, b) => b.commits - a.commits).slice(0, MAX_TREEMAP_FILES);
 		const title = t('Files Treemap: {0}', getRepoName(repo));
 		if (this.panel === null) {
-			this.panel = vscode.window.createWebviewPanel('git-map.filesTreemap', title, getConfig().openNewTabEditorGroup, { enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true });
+			this.panel = vscode.window.createWebviewPanel('gitnext.filesTreemap', title, getConfig().openNewTabEditorGroup, { enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true });
 			const created = this.panel;
 			const messages = created.webview.onDidReceiveMessage((msg: { command?: unknown, path?: unknown }) => {
 				if (msg && msg.command === 'open' && typeof msg.path === 'string' && this.panelRepo !== null) {

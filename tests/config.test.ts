@@ -22,7 +22,7 @@ describe('Config', () => {
 		getConfig();
 
 		// Assert
-		expect(vscode.workspace.getConfiguration).toHaveBeenCalledWith('git-map', undefined);
+		expect(vscode.workspace.getConfiguration).toHaveBeenCalledWith('gitnext', undefined);
 	});
 
 	it('Should construct a Config instance (for a specific repository)', () => {
@@ -30,7 +30,7 @@ describe('Config', () => {
 		getConfig('/path/to/repo');
 
 		// Assert
-		expect(vscode.workspace.getConfiguration).toHaveBeenCalledWith('git-map', {
+		expect(vscode.workspace.getConfiguration).toHaveBeenCalledWith('gitnext', {
 			scheme: 'file',
 			authority: '',
 			path: '/path/to/repo',
@@ -320,12 +320,12 @@ describe('Config', () => {
 				expect(config.commitDetailsView.hideUnchangedRegions).toBe(false);
 			});
 
-			it('Should return TRUE when git-map.diff.hideUnchangedRegions is TRUE', () => {
+			it('Should return TRUE when gitnext.diff.hideUnchangedRegions is TRUE', () => {
 				vscode.mockExtensionSettingReturnValue('diff.hideUnchangedRegions', true);
 				expect(config.commitDetailsView.hideUnchangedRegions).toBe(true);
 			});
 
-			it('Should return FALSE when git-map.diff.hideUnchangedRegions is explicitly FALSE', () => {
+			it('Should return FALSE when gitnext.diff.hideUnchangedRegions is explicitly FALSE', () => {
 				vscode.mockExtensionSettingReturnValue('diff.hideUnchangedRegions', false);
 				expect(config.commitDetailsView.hideUnchangedRegions).toBe(false);
 			});

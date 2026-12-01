@@ -54,7 +54,7 @@ export interface DirectAiConfig {
 }
 
 /**
- * Get the direct provider configured by `git-map.ai.provider`, `git-map.ai.baseUrl` & `git-map.ai.model`.
+ * Get the direct provider configured by `gitnext.ai.provider`, `gitnext.ai.baseUrl` & `gitnext.ai.model`.
  * @returns The configuration, or NULL if the models provided in Visual Studio Code are used.
  */
 export function getDirectAiConfig(): DirectAiConfig | null {
@@ -160,7 +160,7 @@ export function matchesExcludeGlobs(filePath: string, patterns: ReadonlyArray<st
 }
 
 /**
- * Exclude files matching `git-map.ai.exclude.files` glob patterns from a unified diff payload before sending to a model.
+ * Exclude files matching `gitnext.ai.exclude.files` glob patterns from a unified diff payload before sending to a model.
  */
 export function filterDiffByExcludeGlobs(
 	diffText: string,
@@ -271,7 +271,7 @@ let secretStorage: vscode.SecretStorage | null = null;
 const cachedProvidersWithKeys = new Set<AiProvider>();
 
 /**
- * Set the Secret Storage that API keys are stored in (when Git Map is activated).
+ * Set the Secret Storage that API keys are stored in (when GitNext is activated).
  */
 export function setAiSecretStorage(secrets: vscode.SecretStorage | null) {
 	secretStorage = secrets;
@@ -293,8 +293,8 @@ export function setAiSecretStorage(secrets: vscode.SecretStorage | null) {
 export function onDidChangeAiApiKey(listener: () => void): vscode.Disposable {
 	if (secretStorage === null || typeof secretStorage.onDidChange !== 'function') return { dispose: () => { } };
 	return secretStorage.onDidChange((event) => {
-		if (event && typeof event.key === 'string' && event.key.startsWith('git-map.ai.apiKey.')) {
-			const provider = <AiProvider>event.key.substring('git-map.ai.apiKey.'.length);
+		if (event && typeof event.key === 'string' && event.key.startsWith('gitnext.ai.apiKey.')) {
+			const provider = <AiProvider>event.key.substring('gitnext.ai.apiKey.'.length);
 			if (ALL_DIRECT_PROVIDERS.includes(provider) && secretStorage !== null) {
 				Promise.resolve(secretStorage.get(event.key)).then((value) => {
 					if (typeof value === 'string' && value !== '') cachedProvidersWithKeys.add(provider);
@@ -309,7 +309,7 @@ export function onDidChangeAiApiKey(listener: () => void): vscode.Disposable {
 }
 
 function getSecretKey(provider: AiProvider) {
-	return 'git-map.ai.apiKey.' + provider;
+	return 'gitnext.ai.apiKey.' + provider;
 }
 
 /**
@@ -341,7 +341,7 @@ function getAiProviderPresets(): ReadonlyArray<AiProviderPresetInfo> {
 }
 
 /**
- * Get the current AI configuration synchronously (for the initial state of the Git Map View).
+ * Get the current AI configuration synchronously (for the initial state of the GitNext View).
  */
 export function getAiSettingsSnapshot(explainCommit: boolean, commitMessage: boolean, provider: AiProvider, baseUrl: string, model: string): AiSettingsConfig {
 	return {
@@ -378,7 +378,7 @@ export async function loadAiSettingsSnapshot(): Promise<AiSettingsConfig> {
 }
 
 /**
- * The method run when the `git-map.ai.setApiKey` command is invoked: ask for the API key of the provider configured (it's stored in the
+ * The method run when the `gitnext.ai.setApiKey` command is invoked: ask for the API key of the provider configured (it's stored in the
  * Secret Storage of Visual Studio Code).
  * @param key The key (only used by the end-to-end tests; otherwise it's asked for).
  * @returns TRUE if a key was stored.
@@ -386,12 +386,12 @@ export async function loadAiSettingsSnapshot(): Promise<AiSettingsConfig> {
 export async function setApiKey(key?: unknown): Promise<boolean> {
 	const config = getDirectAiConfig();
 	if (config === null) {
-		vscode.window.showInformationMessage(t('Choose a provider whose API Git Map calls directly in the "git-map.ai.provider" setting first (the models provided in Visual Studio Code don\'t need an API key).'));
+		vscode.window.showInformationMessage(t('Choose a provider whose API GitNext calls directly in the "gitnext.ai.provider" setting first (the models provided in Visual Studio Code don\'t need an API key).'));
 		return false;
 	}
 	if (secretStorage === null) return false;
 	const value = typeof key === 'string' ? key : await vscode.window.showInputBox({
-		title: t('Git Map: Set AI API Key'),
+		title: t('GitNext: Set AI API Key'),
 		prompt: t('The API key of {0}. It\'s stored in the Secret Storage of Visual Studio Code, and only sent to {1}.', config.name, getHost(config.baseUrl) || config.name),
 		password: true,
 		ignoreFocusOut: true,
@@ -405,7 +405,7 @@ export async function setApiKey(key?: unknown): Promise<boolean> {
 }
 
 /**
- * The method run when the `git-map.ai.clearApiKey` command is invoked: delete the API key of the provider configured (or let the
+ * The method run when the `gitnext.ai.clearApiKey` command is invoked: delete the API key of the provider configured (or let the
  * person choose which stored key to delete when the active provider has none).
  */
 export async function clearApiKey() {
@@ -422,7 +422,7 @@ export async function clearApiKey() {
 		if (await getApiKey(provider) !== null) stored.push({ provider: provider, name: PRESETS[provider].name });
 	}
 	if (stored.length === 0) {
-		vscode.window.showInformationMessage(t('No AI API keys are stored in Git Map.'));
+		vscode.window.showInformationMessage(t('No AI API keys are stored in GitNext.'));
 		return;
 	}
 	if (stored.length === 1) {
@@ -455,7 +455,7 @@ function unrefTimer(timer: NodeJS.Timeout) {
 }
 
 /**
- * Whether a provider runs as a local gateway / custom endpoint whose `/models` list can be discovered automatically when `git-map.ai.model` is left blank.
+ * Whether a provider runs as a local gateway / custom endpoint whose `/models` list can be discovered automatically when `gitnext.ai.model` is left blank.
  */
 export function isAutoModelDiscoveryProvider(provider: AiProvider) {
 	return provider === AiProvider.Magpie || provider === AiProvider.CCSwitch || provider === AiProvider.Ollama || provider === AiProvider.OpenAICompatible;
@@ -480,10 +480,10 @@ export async function getEffectiveApiKey(provider: AiProvider): Promise<string |
 export async function fetchProviderModels(configOverride?: DirectAiConfig | null): Promise<{ models: string[], reachable: boolean, error: string | null }> {
 	const config = typeof configOverride !== 'undefined' ? configOverride : getDirectAiConfig();
 	if (config === null) return { models: [], reachable: false, error: null };
-	if (config.baseUrl === '') return { models: [], reachable: false, error: t('Set the base URL of the API of {0} in the "git-map.ai.baseUrl" setting.', config.name) };
-	if (!/^https?:\/\//i.test(config.baseUrl)) return { models: [], reachable: false, error: t('The base URL of the API must start with https:// or http:// (in the "git-map.ai.baseUrl" setting).') };
+	if (config.baseUrl === '') return { models: [], reachable: false, error: t('Set the base URL of the API of {0} in the "gitnext.ai.baseUrl" setting.', config.name) };
+	if (!/^https?:\/\//i.test(config.baseUrl)) return { models: [], reachable: false, error: t('The base URL of the API must start with https:// or http:// (in the "gitnext.ai.baseUrl" setting).') };
 	if (config.requiresApiKey && await getApiKey(config.provider) === null) {
-		return { models: [], reachable: false, error: t('Set the API key of {0} with the "Git Map: Set AI API Key..." command.', config.name) };
+		return { models: [], reachable: false, error: t('Set the API key of {0} with the "GitNext: Set AI API Key..." command.', config.name) };
 	}
 	if (typeof fetch !== 'function') {
 		return { models: [], reachable: false, error: t('This version of Visual Studio Code can\'t call the API (it requires Visual Studio Code 1.82 or later).') };
@@ -540,10 +540,10 @@ export async function fetchProviderModels(configOverride?: DirectAiConfig | null
  * @returns The error, and whether it's the API key that's missing (NULL if nothing is missing).
  */
 export async function getDirectAiProblem(config: DirectAiConfig): Promise<{ error: string, needsApiKey: boolean } | null> {
-	if (config.baseUrl === '') return { error: t('Set the base URL of the API of {0} in the "git-map.ai.baseUrl" setting.', config.name), needsApiKey: false };
-	if (!/^https?:\/\//i.test(config.baseUrl)) return { error: t('The base URL of the API must start with https:// or http:// (in the "git-map.ai.baseUrl" setting).'), needsApiKey: false };
-	if (config.model === '') return { error: t('Set the model of {0} to use in the "git-map.ai.model" setting.', config.name), needsApiKey: false };
-	if (config.requiresApiKey && await getApiKey(config.provider) === null) return { error: t('Set the API key of {0} with the "Git Map: Set AI API Key..." command.', config.name), needsApiKey: true };
+	if (config.baseUrl === '') return { error: t('Set the base URL of the API of {0} in the "gitnext.ai.baseUrl" setting.', config.name), needsApiKey: false };
+	if (!/^https?:\/\//i.test(config.baseUrl)) return { error: t('The base URL of the API must start with https:// or http:// (in the "gitnext.ai.baseUrl" setting).'), needsApiKey: false };
+	if (config.model === '') return { error: t('Set the model of {0} to use in the "gitnext.ai.model" setting.', config.name), needsApiKey: false };
+	if (config.requiresApiKey && await getApiKey(config.provider) === null) return { error: t('Set the API key of {0} with the "GitNext: Set AI API Key..." command.', config.name), needsApiKey: true };
 	return null;
 }
 

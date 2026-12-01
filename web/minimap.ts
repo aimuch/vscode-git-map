@@ -52,7 +52,7 @@ interface MinimapData {
 }
 
 /**
- * Implements the Minimap of the Git Map View: the number of loaded commits each day (or week / month / year when the commits span a long
+ * Implements the Minimap of the GitNext View: the number of loaded commits each day (or week / month / year when the commits span a long
  * time), where HEAD, branches & tags are, and the commits that are currently in view. Clicking on a bar scrolls to its commits, and
  * dragging the box of the commits in view scrolls the view. The minimap can be zoomed in on a range of dates (with the zoom buttons, or
  * Ctrl / Cmd + scrolling or pinching) and panned when it's zoomed in (by dragging it, or scrolling horizontally), and its height can be
@@ -121,7 +121,7 @@ class Minimap {
 	 * @param commitHead The hash of the commit referenced by HEAD.
 	 * @param vertexColours The colour index of each commit's vertex on the graph.
 	 * @param colours The colours of the graph.
-	 * @param enabled Is the minimap enabled (the `git-map.graph.minimap` Extension Setting).
+	 * @param enabled Is the minimap enabled (the `gitnext.graph.minimap` Extension Setting).
 	 */
 	public render(commits: ReadonlyArray<GG.GitCommit>, commitHead: string | null, vertexColours: ReadonlyArray<number>, colours: ReadonlyArray<string>, enabled: boolean, prBadges?: ReadonlyArray<GG.PullRequestBadgeInfo>, worktrees?: ReadonlyArray<GG.GitWorktree>, additionalTypes?: ReadonlyArray<GG.GraphMarkerType>) {
 		this.commitDays = commits.map((commit) => Minimap.getLocalDay(commit.date));
@@ -694,7 +694,7 @@ class Minimap {
 
 
 /**
- * Implements the markers on the right edge of the Git Map View (alongside its scrollbar), that show where HEAD, branches, tags, stashes
+ * Implements the markers on the right edge of the GitNext View (alongside its scrollbar), that show where HEAD, branches, tags, stashes
  * & find matches are in the loaded commits.
  */
 interface ScrollMarkersRenderOptions {
@@ -712,7 +712,7 @@ class ScrollMarkers {
 
 	/**
 	 * Construct a new ScrollMarkers instance.
-	 * @param viewElem The scrolling element of the Git Map View.
+	 * @param viewElem The scrolling element of the GitNext View.
 	 */
 	constructor(viewElem: HTMLElement) {
 		this.viewElem = viewElem;

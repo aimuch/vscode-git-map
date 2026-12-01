@@ -89,9 +89,9 @@ export class FileChanges extends Disposable {
 		};
 
 		const disposables: vscode.Disposable[] = [
-			vscode.commands.registerCommand('git-map.toggleFileChanges', () => this.toggle()),
-			vscode.commands.registerCommand('git-map.annotations.nextChange', () => this.navigateChange(1)),
-			vscode.commands.registerCommand('git-map.annotations.previousChange', () => this.navigateChange(-1)),
+			vscode.commands.registerCommand('gitnext.toggleFileChanges', () => this.toggle()),
+			vscode.commands.registerCommand('gitnext.annotations.nextChange', () => this.navigateChange(1)),
+			vscode.commands.registerCommand('gitnext.annotations.previousChange', () => this.navigateChange(-1)),
 			vscode.window.onDidChangeVisibleTextEditors((editors) => {
 				editors.forEach((ed) => {
 					if (this.shouldAnnotateDocument(ed.document)) {
@@ -126,7 +126,7 @@ export class FileChanges extends Disposable {
 		];
 		if (typeof onDidChangeConfiguration === 'function') {
 			disposables.push(onDidChangeConfiguration((e) => {
-				if (e.affectsConfiguration('git-map.changes')) {
+				if (e.affectsConfiguration('gitnext.changes')) {
 					this.rebuildDecorationType();
 					refreshAll();
 				}
@@ -205,7 +205,7 @@ export class FileChanges extends Disposable {
 		const filePath = getPathFromUri(doc.uri);
 		const file = await this.repoManager.getRepoAndPathOfFile(filePath);
 		if (file === null) {
-			showErrorMessage(t('Unable to Toggle File Changes: {0}', t('The file {0} isn\'t in a repository known by Git Map.', filePath)));
+			showErrorMessage(t('Unable to Toggle File Changes: {0}', t('The file {0} isn\'t in a repository known by GitNext.', filePath)));
 			return;
 		}
 		this.files.set(key, { repo: file.repo, filePath: file.path, ranges: [], sourceLabel: '' });
@@ -324,6 +324,6 @@ export class FileChanges extends Disposable {
 	}
 
 	private updateContext() {
-		vscode.commands.executeCommand('setContext', 'git-map:fileChangesShown', this.isWindowOrFileActive());
+		vscode.commands.executeCommand('setContext', 'gitnext:fileChangesShown', this.isWindowOrFileActive());
 	}
 }

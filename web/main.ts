@@ -17,7 +17,7 @@ interface RowRenderContext {
 }
 
 /**
- * Implements the Git Map View. Its parts are implemented in their own files: the context menus & actions (ViewActions), the columns of
+ * Implements the GitNext View. Its parts are implemented in their own files: the context menus & actions (ViewActions), the columns of
  * the commits (TableColumns), the list of stashes (StashList), the files in the Commit Details View (CdvFileView), and the processing
  * of the messages from the extension (responses.ts). The public members of the view are the state those parts use.
  */
@@ -427,7 +427,7 @@ class GitGraphView {
 				this.loadViewTo = loadViewTo;
 			} else {
 				this.loadViewTo = null;
-				showErrorMessage(t('Unable to load the Git Map View for the repository "{0}". It is not currently included in Git Map.', loadViewTo.repo));
+				showErrorMessage(t('Unable to load the GitNext View for the repository "{0}". It is not currently included in GitNext.', loadViewTo.repo));
 			}
 		} else {
 			this.loadViewTo = null;
@@ -1842,7 +1842,7 @@ class GitGraphView {
 	}
 
 	/**
-	 * Get the height of the rows of the commits (as rendered, or the row height of the git-map.graph.density Extension Setting).
+	 * Get the height of the rows of the commits (as rendered, or the row height of the gitnext.graph.density Extension Setting).
 	 * @returns The height (in pixels).
 	 */
 	private getRowHeight() {
@@ -2596,7 +2596,7 @@ class GitGraphView {
 	}
 
 	private observeKeyboardEvents() {
-		// The time at which a Ctrl / Cmd keybinding that wasn't handled by Git Map was pressed. Visual Studio Code may treat it as the first part of a keybinding chord (e.g. Ctrl+K Ctrl+S), so Git Map doesn't handle the next keypress (which Visual Studio Code is waiting for).
+		// The time at which a Ctrl / Cmd keybinding that wasn't handled by GitNext was pressed. Visual Studio Code may treat it as the first part of a keybinding chord (e.g. Ctrl+K Ctrl+S), so GitNext doesn't handle the next keypress (which Visual Studio Code is waiting for).
 		let possibleChordStart = 0;
 		window.addEventListener('blur', () => {
 			possibleChordStart = 0;

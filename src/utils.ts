@@ -174,9 +174,9 @@ export function getRelativeTimeDiff(unixTimestamp: number) {
 }
 
 /**
- * Gets the version of Git Map.
- * @param extensionContext The extension context of Git Map.
- * @returns The Git Map version.
+ * Gets the version of GitNext.
+ * @param extensionContext The extension context of GitNext.
+ * @returns The GitNext version.
  */
 export function getExtensionVersion(extensionContext: vscode.ExtensionContext) {
 	return new Promise<string>((resolve, reject) => {
@@ -226,7 +226,7 @@ function getOrdinal(n: number) {
  * `mm` `ss` `A` `a`. Text in square brackets is kept as it is (e.g. `[at] HH:mm`).
  * @param unixTimestamp The date (in seconds).
  * @param pattern The pattern (empty => the short date of the locale).
- * @param localeSetting The locale (`git-map.defaultDateLocale`: empty => the language Git Map is displayed in, "system" => the system's).
+ * @param localeSetting The locale (`gitnext.defaultDateLocale`: empty => the language GitNext is displayed in, "system" => the system's).
  * @returns The formatted date.
  */
 export function formatDatePattern(unixTimestamp: number, pattern: string, localeSetting: string = '') {
@@ -388,13 +388,13 @@ export function createPullRequest(config: PullRequestConfig, sourceOwner: string
 }
 
 /**
- * Open the Visual Studio Code Settings Editor to the Git Map Extension Settings.
+ * Open the Visual Studio Code Settings Editor to the GitNext Extension Settings.
  * @returns A promise resolving to the ErrorInfo of the executed command.
  */
 export function openExtensionSettings(): Thenable<ErrorInfo> {
-	return vscode.commands.executeCommand('workbench.action.openSettings', '@ext:aimdev.git-map').then(
+	return vscode.commands.executeCommand('workbench.action.openSettings', '@ext:aimdev.gitnext').then(
 		() => null,
-		() => t('Visual Studio Code was unable to open the Git Map Extension Settings.')
+		() => t('Visual Studio Code was unable to open the GitNext Extension Settings.')
 	);
 }
 
@@ -453,8 +453,8 @@ export function isInternalHideUnchangedWrite() {
 export async function setDiffHideUnchangedRegions(enabled: boolean): Promise<void> {
 	syncingHideUnchangedDepth++;
 	try {
-		const gitMapConfig = vscode.workspace.getConfiguration('git-map');
-		const wrote = await updateConfigResilient(gitMapConfig, 'diff.hideUnchangedRegions', enabled, true);
+		const gitNextConfig = vscode.workspace.getConfiguration('gitnext');
+		const wrote = await updateConfigResilient(gitNextConfig, 'diff.hideUnchangedRegions', enabled, true);
 		await saveSettingFallback('diff.hideUnchangedRegions', wrote ? undefined : enabled);
 		await syncEditorHideUnchangedRegions(enabled);
 	} finally {
@@ -477,10 +477,10 @@ export async function syncDiffHideUnchanged(onlyChanges?: boolean): Promise<void
 		await syncEditorHideUnchangedRegions(fallback);
 		return;
 	}
-	const gitMapConfig = vscode.workspace.getConfiguration('git-map');
-	const inspected = gitMapConfig && typeof gitMapConfig.inspect === 'function' ? gitMapConfig.inspect<boolean>('diff.hideUnchangedRegions') : undefined;
+	const gitNextConfig = vscode.workspace.getConfiguration('gitnext');
+	const inspected = gitNextConfig && typeof gitNextConfig.inspect === 'function' ? gitNextConfig.inspect<boolean>('diff.hideUnchangedRegions') : undefined;
 	if (typeof inspected !== 'undefined' && (typeof inspected.workspaceFolderValue === 'boolean' || typeof inspected.workspaceValue === 'boolean' || typeof inspected.globalValue === 'boolean')) {
-		await syncEditorHideUnchangedRegions(!!gitMapConfig.get('diff.hideUnchangedRegions', false));
+		await syncEditorHideUnchangedRegions(!!gitNextConfig.get('diff.hideUnchangedRegions', false));
 	}
 }
 
@@ -495,7 +495,7 @@ export function getSettingTarget(config: vscode.WorkspaceConfiguration, key: str
 
 /**
  * Update one of the Extension Settings that can be changed from the Repository Settings Widget (globally, or in the workspace if overridden there).
- * @param key The key of the Extension Setting (without the `git-map.` prefix).
+ * @param key The key of the Extension Setting (without the `gitnext.` prefix).
  * @param value The new value of the Extension Setting.
  * @returns A promise resolving to the ErrorInfo of the executed command.
  */
@@ -503,12 +503,12 @@ export function updateExtensionSetting(key: string, value: string | boolean | Re
 	let normalisedValue: string | boolean | ReadonlyArray<string> = value;
 	if (key === 'commitDetailsView.actions' || key === 'commitRow.actions') {
 		if (!Array.isArray(value) || value.length > COMMIT_ACTION_IDS.length || !value.every((item) => typeof item === 'string' && COMMIT_ACTION_IDS.includes(item))) {
-			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'git-map.' + key, JSON.stringify(value)));
+			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'gitnext.' + key, JSON.stringify(value)));
 		}
 		normalisedValue = Array.from(new Set(value));
 	} else if (key === 'ai.model' || key === 'ai.baseUrl') {
 		if (typeof value !== 'string' || value.length > 512) {
-			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'git-map.' + key, String(value)));
+			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'gitnext.' + key, String(value)));
 		}
 		const trimmed = value.trim();
 		if (key === 'ai.baseUrl' && trimmed !== '') {
@@ -522,20 +522,20 @@ export function updateExtensionSetting(key: string, value: string | boolean | Re
 				}
 			}
 			if (!validUrl) {
-				return Promise.resolve(t('The base URL of the API must start with https:// or http:// (in the "git-map.ai.baseUrl" setting).'));
+				return Promise.resolve(t('The base URL of the API must start with https:// or http:// (in the "gitnext.ai.baseUrl" setting).'));
 			}
 		}
 		normalisedValue = trimmed;
 	} else {
 		const values = UPDATABLE_EXTENSION_SETTINGS[key];
 		if (typeof values === 'undefined' || Array.isArray(value) || !values.includes(<string | boolean>value)) {
-			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'git-map.' + key, String(value)));
+			return Promise.resolve(t('The Extension Setting "{0}" can\'t be set to "{1}".', 'gitnext.' + key, String(value)));
 		}
 	}
 	if (key === 'diff.hideUnchangedRegions') {
 		return setDiffHideUnchangedRegions(<boolean>normalisedValue).then(() => null);
 	}
-	const config = vscode.workspace.getConfiguration('git-map');
+	const config = vscode.workspace.getConfiguration('gitnext');
 	if (key === 'commitDetailsView.actions' || key === 'commitRow.actions' || key === 'commitRow.actionsPosition') {
 		return updateConfigResilient(config, key, normalisedValue, true).then(async (wrote) => {
 			await saveSettingFallback(key, wrote ? undefined : normalisedValue);
@@ -543,7 +543,7 @@ export function updateExtensionSetting(key: string, value: string | boolean | Re
 		});
 	}
 	return updateConfigResilient(config, key, normalisedValue, !key.startsWith('ai.')).then(
-		(wrote) => wrote ? null : t('Visual Studio Code was unable to update the Extension Setting "{0}".', 'git-map.' + key)
+		(wrote) => wrote ? null : t('Visual Studio Code was unable to update the Extension Setting "{0}".', 'gitnext.' + key)
 	);
 }
 
@@ -633,8 +633,8 @@ export function viewDiff(repo: string, fromHash: string, toHash: string, oldFile
 			() => null,
 			() => t('Visual Studio Code was unable to load the diff editor for {0}.', newFilePath)
 		);
-		const gitMapConfig = vscode.workspace.getConfiguration('git-map');
-		const inspected = gitMapConfig && typeof gitMapConfig.inspect === 'function' ? gitMapConfig.inspect<boolean>('diff.hideUnchangedRegions') : undefined;
+		const gitNextConfig = vscode.workspace.getConfiguration('gitnext');
+		const inspected = gitNextConfig && typeof gitNextConfig.inspect === 'function' ? gitNextConfig.inspect<boolean>('diff.hideUnchangedRegions') : undefined;
 		const hasExplicitSetting = typeof getSettingFallback<boolean>('diff.hideUnchangedRegions') === 'boolean' || (typeof inspected !== 'undefined' && (typeof inspected.workspaceFolderValue === 'boolean' || typeof inspected.workspaceValue === 'boolean' || typeof inspected.globalValue === 'boolean'));
 		if (typeof onlyChanges === 'boolean' || hasExplicitSetting) {
 			return syncDiffHideUnchanged(onlyChanges).then(openDiff);
@@ -801,7 +801,7 @@ export function openGitTerminal(cwd: string, gitPath: string, command: string | 
 
 	const options: vscode.TerminalOptions = {
 		cwd: cwd,
-		name: 'Git Map: ' + name,
+		name: 'GitNext: ' + name,
 		env: { 'PATH': p }
 	};
 	const shell = getConfig().integratedTerminalShell;
@@ -815,7 +815,7 @@ export function openGitTerminal(cwd: string, gitPath: string, command: string | 
 }
 
 /**
- * Check whether Git Map is running on a Windows-based platform.
+ * Check whether GitNext is running on a Windows-based platform.
  * @returns TRUE => Windows-based platform, FALSE => Not a Windows-based platform.
  */
 function isWindows() {
@@ -963,8 +963,8 @@ export interface GitExecutable {
 }
 
 /**
- * Find a Git executable that Git Map can use.
- * @param extensionState The Git Map ExtensionState instance.
+ * Find a Git executable that GitNext can use.
+ * @param extensionState The GitNext ExtensionState instance.
  * @returns A Git executable.
  */
 export async function findGit(extensionState: ExtensionState) {
@@ -995,7 +995,7 @@ export async function findGit(extensionState: ExtensionState) {
 }
 
 /**
- * Find a Git executable on a Darwin-based platform that Git Map can use.
+ * Find a Git executable on a Darwin-based platform that GitNext can use.
  * @returns A Git executable.
  */
 function findGitOnDarwin() {
@@ -1022,7 +1022,7 @@ function findGitOnDarwin() {
 }
 
 /**
- * Find a Git executable on a Windows-based platform that Git Map can use.
+ * Find a Git executable on a Windows-based platform that GitNext can use.
  * @returns A Git executable.
  */
 function findGitOnWin32() {

@@ -123,7 +123,7 @@ export function getRemoteWebRepo(remoteUrl: string, customRemotes?: ReadonlyArra
 }
 
 /**
- * Resolve a commit author's custom avatar URL from matching `git-map.remotes` templates, if configured.
+ * Resolve a commit author's custom avatar URL from matching `gitnext.remotes` templates, if configured.
  */
 export function resolveCustomRemoteAvatarUrl(
 	remoteUrl: string,

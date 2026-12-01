@@ -8,7 +8,7 @@ import { Event } from './utils/event';
 import { t } from './l10n';
 
 /**
- * Manages the Git Map Status Bar Item, which allows users to open the Git Map View from the Visual Studio Code Status Bar.
+ * Manages the GitNext Status Bar Item, which allows users to open the GitNext View from the Visual Studio Code Status Bar.
  */
 export class StatusBarItem extends Disposable {
 	private readonly logger: Logger;
@@ -17,19 +17,19 @@ export class StatusBarItem extends Disposable {
 	private numRepos: number = 0;
 
 	/**
-	 * Creates the Git Map Status Bar Item.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param logger The Git Map Logger instance.
+	 * Creates the GitNext Status Bar Item.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(initialNumRepos: number, onDidChangeRepos: Event<RepoChangeEvent>, onDidChangeConfiguration: Event<vscode.ConfigurationChangeEvent>, logger: Logger) {
 		super();
 		this.logger = logger;
 
 		const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 1);
-		statusBarItem.name = 'Git Map';
+		statusBarItem.name = 'GitNext';
 		statusBarItem.text = getStatusBarItemText();
-		statusBarItem.tooltip = t('View Git Map');
-		statusBarItem.command = 'git-map.view';
+		statusBarItem.tooltip = t('View GitNext');
+		statusBarItem.command = 'gitnext.view';
 		this.statusBarItem = statusBarItem;
 
 		this.registerDisposables(
@@ -37,14 +37,14 @@ export class StatusBarItem extends Disposable {
 				this.setNumRepos(event.numRepos);
 			}),
 			onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration('git-map.showStatusBarItem')) {
+				if (event.affectsConfiguration('gitnext.showStatusBarItem')) {
 					this.refresh();
 				}
-				if (event.affectsConfiguration('git-map.statusBarItemDisplay') || event.affectsConfiguration('git-map.ui.iconColorStyle')) {
+				if (event.affectsConfiguration('gitnext.statusBarItemDisplay') || event.affectsConfiguration('gitnext.ui.iconColorStyle')) {
 					this.statusBarItem.text = getStatusBarItemText();
 				}
-				if (event.affectsConfiguration('git-map.language')) {
-					this.statusBarItem.tooltip = t('View Git Map');
+				if (event.affectsConfiguration('gitnext.language')) {
+					this.statusBarItem.tooltip = t('View GitNext');
 				}
 			}),
 			statusBarItem
@@ -54,8 +54,8 @@ export class StatusBarItem extends Disposable {
 	}
 
 	/**
-	 * Sets the number of repositories known to Git Map, before refreshing the Status Bar Item.
-	 * @param numRepos The number of repositories known to Git Map.
+	 * Sets the number of repositories known to GitNext, before refreshing the Status Bar Item.
+	 * @param numRepos The number of repositories known to GitNext.
 	 */
 	private setNumRepos(numRepos: number) {
 		this.numRepos = numRepos;
@@ -63,17 +63,17 @@ export class StatusBarItem extends Disposable {
 	}
 
 	/**
-	 * Show or hide the Status Bar Item according to the configured value of `git-map.showStatusBarItem`, and the number of repositories known to Git Map.
+	 * Show or hide the Status Bar Item according to the configured value of `gitnext.showStatusBarItem`, and the number of repositories known to GitNext.
 	 */
 	private refresh() {
 		const shouldBeVisible = getConfig().showStatusBarItem && this.numRepos > 0;
 		if (this.isVisible !== shouldBeVisible) {
 			if (shouldBeVisible) {
 				this.statusBarItem.show();
-				this.logger.log('Showing "Git Map" Status Bar Item');
+				this.logger.log('Showing "GitNext" Status Bar Item');
 			} else {
 				this.statusBarItem.hide();
-				this.logger.log('Hiding "Git Map" Status Bar Item');
+				this.logger.log('Hiding "GitNext" Status Bar Item');
 			}
 			this.isVisible = shouldBeVisible;
 		}
@@ -81,17 +81,17 @@ export class StatusBarItem extends Disposable {
 }
 
 /**
- * Get the text of the Status Bar Item, according to the configured value of `git-map.statusBarItemDisplay`.
- * @returns The text, using the `git-map-logo` icon contributed by Git Map.
+ * Get the text of the Status Bar Item, according to the configured value of `gitnext.statusBarItemDisplay`.
+ * @returns The text, using the `gitnext-logo` icon contributed by GitNext.
  */
 function getStatusBarItemText() {
-	const logo = getConfig().iconColorStyle === 'colorful' ? '$(git-map-logo-color)' : '$(git-map-logo)';
+	const logo = getConfig().iconColorStyle === 'colorful' ? '$(gitnext-logo-color)' : '$(gitnext-logo)';
 	switch (getConfig().statusBarItemDisplay) {
 		case StatusBarItemDisplay.Icon:
 			return logo;
 		case StatusBarItemDisplay.Text:
-			return 'Git Map';
+			return 'GitNext';
 		default:
-			return logo + ' Git Map';
+			return logo + ' GitNext';
 	}
 }

@@ -182,7 +182,7 @@ export class ConflictAssistant extends Disposable {
 		this.gitFeatures = new GitFeatures(dataSource);
 		ConflictAssistant.instance = this;
 		const disposables: vscode.Disposable[] = [
-			vscode.commands.registerCommand('git-map.conflictAssistant', (arg?: unknown) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.conflictAssistant', (arg?: unknown) => this.show(arg)),
 			{
 				dispose: () => {
 					if (this.contextDebounceTimer !== null) {
@@ -238,7 +238,7 @@ export class ConflictAssistant extends Disposable {
 		}
 		if (hasMarkers !== this.lastContextValue) {
 			this.lastContextValue = hasMarkers;
-			vscode.commands.executeCommand('setContext', 'git-map:hasMergeConflictMarkers', hasMarkers).then(() => { }, () => { });
+			vscode.commands.executeCommand('setContext', 'gitnext:hasMergeConflictMarkers', hasMarkers).then(() => { }, () => { });
 		}
 	}
 
@@ -265,7 +265,7 @@ export class ConflictAssistant extends Disposable {
 		const title = t('Conflict Assistant: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.conflictAssistant',
+				'gitnext.conflictAssistant',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -336,7 +336,7 @@ export class ConflictAssistant extends Disposable {
 	}
 
 	private selectModelWithConsent(repo: string) {
-		return selectAiModelWithConsent(this.extensionState, repo, t('Git Map: AI Conflict Resolution'), undefined, 'resolveConflicts');
+		return selectAiModelWithConsent(this.extensionState, repo, t('GitNext: AI Conflict Resolution'), undefined, 'resolveConflicts');
 	}
 
 	private async onMessage(raw: unknown) {
@@ -579,7 +579,7 @@ function getConflictAssistantHtml(initialState: any, cspSource: string) {
 		applySuggestion: t('Apply Suggestion'),
 		openEditor: t('Open in Editor'),
 		stageFile: t('All Markers Resolved — Stage File'),
-		noConflicts: t('All conflicts in this repository are resolved! You can now continue the operation in Git Map.'),
+		noConflicts: t('All conflicts in this repository are resolved! You can now continue the operation in GitNext.'),
 		ours: t('Current (Ours)'),
 		theirs: t('Incoming (Theirs)'),
 		aiLoading: t('Generating merge suggestion…'),

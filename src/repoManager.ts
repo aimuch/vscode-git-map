@@ -19,7 +19,7 @@ export interface RepoChangeEvent {
 }
 
 /**
- * Detects and manages repositories in Git Map.
+ * Detects and manages repositories in GitNext.
  */
 export class RepoManager extends Disposable {
 	private readonly dataSource: DataSource;
@@ -40,10 +40,10 @@ export class RepoManager extends Disposable {
 	private readonly checkRepoConfigQueue: BufferedQueue<string>;
 
 	/**
-	 * Creates the Git Map Repository Manager, and runs startup tasks.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param extensionState The Git Map ExtensionState instance.
-	 * @param logger The Git Map Logger instance.
+	 * Creates the GitNext Repository Manager, and runs startup tasks.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param extensionState The GitNext ExtensionState instance.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(dataSource: DataSource, extensionState: ExtensionState, onDidChangeConfiguration: Event<vscode.ConfigurationChangeEvent>, logger: Logger) {
 		super();
@@ -99,7 +99,7 @@ export class RepoManager extends Disposable {
 
 			// Monitor changes to the maxDepthOfRepoSearch Extension Setting, and trigger a new search if needed
 			onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration('git-map.maxDepthOfRepoSearch')) {
+				if (event.affectsConfiguration('gitnext.maxDepthOfRepoSearch')) {
 					this.maxDepthOfRepoSearchChanged();
 				}
 			}),
@@ -130,14 +130,14 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Get the Event that can be used to subscribe to updates when the repositories available in Git Map change.
+	 * Get the Event that can be used to subscribe to updates when the repositories available in GitNext change.
 	 */
 	get onDidChangeRepos() {
 		return this.repoEventEmitter.subscribe;
 	}
 
 	/**
-	 * Apply the new value of `git-map.maxDepthOfRepoSearch` to the RepoManager.
+	 * Apply the new value of `gitnext.maxDepthOfRepoSearch` to the RepoManager.
 	 */
 	private maxDepthOfRepoSearchChanged() {
 		const newDepth = getConfig().maxDepthOfRepoSearch;
@@ -150,7 +150,7 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Run various startup tasks when Git Map is activated.
+	 * Run various startup tasks when GitNext is activated.
 	 */
 	private async startupTasks() {
 		this.removeReposNotInWorkspace();
@@ -182,9 +182,9 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Register a new repository with Git Map.
+	 * Register a new repository with GitNext.
 	 * @param path The path of the repository.
-	 * @param loadRepo If TRUE and the Git Map View is visible, load the Git Map View with the repository being registered.
+	 * @param loadRepo If TRUE and the GitNext View is visible, load the GitNext View with the repository being registered.
 	 */
 	public registerRepo(path: string, loadRepo: boolean) {
 		return new Promise<{ root: string | null, error: string | null }>(async resolve => {
@@ -206,9 +206,9 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Ignore a repository known to Git Map. Unlike `removeRepo`, ignoring the repository will prevent it from being automatically detected and re-added the next time Visual Studio Code is started.
+	 * Ignore a repository known to GitNext. Unlike `removeRepo`, ignoring the repository will prevent it from being automatically detected and re-added the next time Visual Studio Code is started.
 	 * @param repo The path of the repository.
-	 * @returns TRUE => Repository was ignored, FALSE => Repository is not know to Git Map.
+	 * @returns TRUE => Repository was ignored, FALSE => Repository is not know to GitNext.
 	 */
 	public ignoreRepo(repo: string) {
 		if (this.isKnownRepo(repo)) {
@@ -315,7 +315,7 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Add a new repository to Git Map.
+	 * Add a new repository to GitNext.
 	 * @param repo The path of the repository.
 	 * @returns TRUE => The repository was added, FALSE => The repository is ignored and couldn't be added.
 	 */
@@ -334,7 +334,7 @@ export class RepoManager extends Disposable {
 	}
 
 	/**
-	 * Remove a known repository from Git Map.
+	 * Remove a known repository from GitNext.
 	 * @param repo The path of the repository.
 	 */
 	private removeRepo(repo: string) {
@@ -371,7 +371,7 @@ export class RepoManager extends Disposable {
 
 	/**
 	 * Send the latest set of known repositories to subscribers as they have changed.
-	 * @param loadRepo The optional path of a repository to load in the Git Map View.
+	 * @param loadRepo The optional path of a repository to load in the GitNext View.
 	 */
 	private sendRepos(loadRepo: string | null = null) {
 		this.repoEventEmitter.emit({
@@ -563,7 +563,7 @@ export class RepoManager extends Disposable {
 	 * @param path The path of the directory.
 	 */
 	private startWatchingFolder(path: string) {
-		if (typeof this.folderWatchers[path] !== 'undefined') return; // The folder is already watched (e.g. it was added to the workspace while Git Map was starting)
+		if (typeof this.folderWatchers[path] !== 'undefined') return; // The folder is already watched (e.g. it was added to the workspace while GitNext was starting)
 		const watcher = vscode.workspace.createFileSystemWatcher(path + '/**');
 		watcher.onDidCreate(this.onWatcherCreate.bind(this));
 		watcher.onDidChange(this.onWatcherChange.bind(this));
@@ -576,7 +576,7 @@ export class RepoManager extends Disposable {
 	 * @param path The path of the directory.
 	 */
 	private stopWatchingFolder(path: string) {
-		if (typeof this.folderWatchers[path] === 'undefined') return; // The folder isn't watched (e.g. it was removed from the workspace while Git Map was starting)
+		if (typeof this.folderWatchers[path] === 'undefined') return; // The folder isn't watched (e.g. it was removed from the workspace while GitNext was starting)
 		this.folderWatchers[path].dispose();
 		delete this.folderWatchers[path];
 	}
@@ -667,7 +667,7 @@ export class RepoManager extends Disposable {
 			if (state && file !== null && typeof file.exportedAt === 'number' && file.exportedAt > state.lastImportAt) {
 				const validationError = validateExternalConfigFile(file);
 				if (validationError === null) {
-					const yes = t('Yes'), action = isRepoNew ? yes : await vscode.window.showInformationMessage(t('A newer Git Map Repository Configuration File has been detected for the repository "{0}". Would you like to override your current repository configuration with the new changes?', state.name || getRepoName(repo)), yes, t('No'));
+					const yes = t('Yes'), action = isRepoNew ? yes : await vscode.window.showInformationMessage(t('A newer GitNext Repository Configuration File has been detected for the repository "{0}". Would you like to override your current repository configuration with the new changes?', state.name || getRepoName(repo)), yes, t('No'));
 					if (this.isKnownRepo(repo) && action) {
 						const state = this.repos[repo];
 						if (action === yes) {
@@ -676,7 +676,7 @@ export class RepoManager extends Disposable {
 						state.lastImportAt = file.exportedAt;
 						this.extensionState.saveRepos(this.repos);
 						if (!isRepoNew && action === yes) {
-							showInformationMessage(t('Git Map Repository Configuration was successfully imported for the repository "{0}".', state.name || getRepoName(repo)));
+							showInformationMessage(t('GitNext Repository Configuration was successfully imported for the repository "{0}".', state.name || getRepoName(repo)));
 						}
 						return true;
 					}
@@ -852,13 +852,13 @@ function writeExternalConfigFile(repo: string, file: ExternalRepoConfig.File) {
 				const configPath = path.join(vscodePath, 'vscode-git-graph.json');
 				fs.writeFile(configPath, JSON.stringify(file, null, 4), (err) => {
 					if (err) {
-						reject(t('Failed to write the Git Map Repository Configuration File to "{0}".', getPathFromStr(configPath)));
+						reject(t('Failed to write the GitNext Repository Configuration File to "{0}".', getPathFromStr(configPath)));
 					} else {
-						resolve(t('Successfully exported the Git Map Repository Configuration to "{0}".', getPathFromStr(configPath)));
+						resolve(t('Successfully exported the GitNext Repository Configuration to "{0}".', getPathFromStr(configPath)));
 					}
 				});
 			} else {
-				reject(t('An unexpected error occurred while checking if the "{0}" directory exists. This directory is used to store the Git Map Repository Configuration file.', getPathFromStr(vscodePath)));
+				reject(t('An unexpected error occurred while checking if the "{0}" directory exists. This directory is used to store the GitNext Repository Configuration file.', getPathFromStr(vscodePath)));
 			}
 		});
 	});

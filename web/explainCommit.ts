@@ -1,6 +1,6 @@
 /**
- * The Explain tab of the Commit Details View (when `git-map.ai.explainCommit.enabled` is on): a language model (provided in Visual Studio
- * Code, e.g. by GitHub Copilot, or called directly via `git-map.ai.provider`) explains the commit. Nothing is sent until the person asks
+ * The Explain tab of the Commit Details View (when `gitnext.ai.explainCommit.enabled` is on): a language model (provided in Visual Studio
+ * Code, e.g. by GitHub Copilot, or called directly via `gitnext.ai.provider`) explains the commit. Nothing is sent until the person asks
  * for it, and the first time they confirm which model & destination the commit is sent to (unless they choose not to be asked again for
  * that destination).
  */
@@ -22,7 +22,7 @@ class CommitExplainer {
 
 	/**
 	 * Construct a new CommitExplainer instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;
@@ -289,9 +289,9 @@ class CommitExplainer {
 			return t('The message of the commit and its changes (up to 3,000 lines) are only sent when you ask for an explanation.');
 		}
 		if (model.endpoint !== null) {
-			return t('The message of the commit and its changes (up to 3,000 lines) are sent to {0} ({1}) at {2}. Git Map doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', escapeHtml(CommitExplainer.getProviderName(model)), '<b>' + escapeHtml(model.endpoint) + '</b>');
+			return t('The message of the commit and its changes (up to 3,000 lines) are sent to {0} ({1}) at {2}. GitNext doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', escapeHtml(CommitExplainer.getProviderName(model)), '<b>' + escapeHtml(model.endpoint) + '</b>');
 		}
-		return t('The message of the commit and its changes (up to 3,000 lines) are sent to {0}, provided by {1} in Visual Studio Code. Git Map doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', '<b>' + escapeHtml(CommitExplainer.getProviderName(model)) + '</b>');
+		return t('The message of the commit and its changes (up to 3,000 lines) are sent to {0}, provided by {1} in Visual Studio Code. GitNext doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', '<b>' + escapeHtml(CommitExplainer.getProviderName(model)) + '</b>');
 	}
 
 	private getConsentHtml() {
@@ -446,9 +446,9 @@ class CommitExplainer {
 			return t('Your uncommitted changes (up to 3,000 lines) are only sent when you ask to generate a commit message.');
 		}
 		if (model.endpoint !== null) {
-			return t('Your uncommitted changes (up to 3,000 lines) are sent to {0} ({1}) at {2} to draft a commit message. Git Map doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', escapeHtml(CommitExplainer.getProviderName(model)), '<b>' + escapeHtml(model.endpoint) + '</b>');
+			return t('Your uncommitted changes (up to 3,000 lines) are sent to {0} ({1}) at {2} to draft a commit message. GitNext doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', escapeHtml(CommitExplainer.getProviderName(model)), '<b>' + escapeHtml(model.endpoint) + '</b>');
 		}
-		return t('Your uncommitted changes (up to 3,000 lines) are sent to {0}, provided by {1} in Visual Studio Code, to draft a commit message. Git Map doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', '<b>' + escapeHtml(CommitExplainer.getProviderName(model)) + '</b>');
+		return t('Your uncommitted changes (up to 3,000 lines) are sent to {0}, provided by {1} in Visual Studio Code, to draft a commit message. GitNext doesn\'t send them anywhere else.', '<b>' + escapeHtml(model.name) + '</b>', '<b>' + escapeHtml(CommitExplainer.getProviderName(model)) + '</b>');
 	}
 
 	private renderCommitMessageModal(streamingChunk: boolean = false) {

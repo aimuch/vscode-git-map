@@ -27,11 +27,11 @@ function normalisePath(repoPath: string) {
 }
 
 /**
- * Generate a commit message from uncommitted changes for the Source Control input box (`git-map.ai.generateCommitMessage`).
+ * Generate a commit message from uncommitted changes for the Source Control input box (`gitnext.ai.generateCommitMessage`).
  */
 export async function generateScmCommitMessage(dataSource: DataSource, repoManager: RepoManager, extensionState: ExtensionState, arg?: any): Promise<string | null> {
 	if (!getConfig().aiCommitMessage) {
-		showErrorMessage(t('Generating commit messages with AI is turned off (the "git-map.ai.commitMessage.enabled" setting).'));
+		showErrorMessage(t('Generating commit messages with AI is turned off (the "gitnext.ai.commitMessage.enabled" setting).'));
 		return null;
 	}
 	if (dataSource.isGitExecutableUnknown()) {
@@ -133,7 +133,7 @@ export async function generateScmCommitMessage(dataSource: DataSource, repoManag
 					{ label: t('Always Allow for {0}', targetLabel), remember: true }
 				],
 				{
-					title: t('Git Map: Generate Commit Message with AI'),
+					title: t('GitNext: Generate Commit Message with AI'),
 					placeHolder: t('Send the uncommitted changes of "{0}" to {1} ({2})?', getRepoName(repo), selected.name, targetLabel),
 					ignoreFocusOut: true
 				}

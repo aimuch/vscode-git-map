@@ -39,7 +39,7 @@ interface BlamedFile {
 }
 
 /**
- * Annotates each line of a file with the commit that last changed it (the File Blame, toggled with "Git Map: Toggle File Blame"): a
+ * Annotates each line of a file with the commit that last changed it (the File Blame, toggled with "GitNext: Toggle File Blame"): a
  * column on the left of the lines shows the date & author of the commit on the first line of each block of lines it changed, coloured by
  * how recently it was made (a heatmap: the newest commits are orange, the oldest are blue). Hovering over it shows the commit, and
  * selecting a line highlights all other lines modified in the same commit.
@@ -60,9 +60,9 @@ export class FileBlame extends Disposable {
 
 	/**
 	 * Creates the File Blame.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param logger The Git Map Logger instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param logger The GitNext Logger instance.
 	 * @param onDidChangeConfiguration Optional Event emitting when configuration changes.
 	 * @param onDidChangeGitState Optional Event emitting when HEAD, the index, or refs change in a repository.
 	 */
@@ -90,7 +90,7 @@ export class FileBlame extends Disposable {
 
 		this.registerDisposables(
 			this.decorationType,
-			vscode.commands.registerCommand('git-map.toggleFileBlame', () => this.toggle()),
+			vscode.commands.registerCommand('gitnext.toggleFileBlame', () => this.toggle()),
 			vscode.window.onDidChangeVisibleTextEditors((editors) => editors.forEach((editor) => {
 				if (this.files.has(editor.document.uri.toString())) {
 					this.decorate(editor);
@@ -115,7 +115,7 @@ export class FileBlame extends Disposable {
 			}),
 			vscode.workspace.onDidCloseTextDocument((document) => this.close(document.uri)),
 			...(typeof onDidChangeConfiguration === 'function' ? [onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration('git-map.blame') || event.affectsConfiguration('git-map.language')) {
+				if (event.affectsConfiguration('gitnext.blame') || event.affectsConfiguration('gitnext.language')) {
 					this.rebuildSameCommitDecoration();
 					reblameAll();
 				}
@@ -213,7 +213,7 @@ export class FileBlame extends Disposable {
 		}
 		const filePath = getPathFromUri(document.uri), file = await this.repoManager.getRepoAndPathOfFile(filePath);
 		if (file === null) {
-			showErrorMessage(t('Unable to Toggle File Blame: {0}', t('The file {0} isn\'t in a repository known by Git Map.', filePath)));
+			showErrorMessage(t('Unable to Toggle File Blame: {0}', t('The file {0} isn\'t in a repository known by GitNext.', filePath)));
 			return;
 		}
 		this.files.set(key, { repo: file.repo, filePath: file.path, annotations: [], decorations: [], version: -1 });
@@ -306,7 +306,7 @@ export class FileBlame extends Disposable {
 					before.backgroundColor = annotation.colour;
 					before.border = '2px solid ' + annotation.colour;
 				}
-				// The hover is shown over the annotation (only on the first line of a block), or over every line (`git-map.hovers.annotations.over`)
+				// The hover is shown over the annotation (only on the first line of a block), or over every line (`gitnext.hovers.annotations.over`)
 				const hovered = hoversEnabled && (annotation.label !== '' || hoverCfg.annotationsOver === 'line');
 				return {
 					range: hoverCfg.annotationsOver === 'line' ? new vscode.Range(annotation.line, 0, annotation.line, Number.MAX_SAFE_INTEGER) : new vscode.Range(annotation.line, 0, annotation.line, 0),
@@ -363,7 +363,7 @@ export class FileBlame extends Disposable {
 	 * Update the context key used by the menus (whether any file is blamed).
 	 */
 	private updateContext() {
-		vscode.commands.executeCommand('setContext', 'git-map:fileBlameShown', this.files.size > 0);
+		vscode.commands.executeCommand('setContext', 'gitnext:fileBlameShown', this.files.size > 0);
 	}
 }
 
@@ -414,7 +414,7 @@ export function getAnnotations(blame: GitFileBlame, compact: boolean = true, tem
 }
 
 /**
- * The format of the labels of File Blame (`git-map.fileBlame.format` & `git-map.fileBlame.dateFormat`).
+ * The format of the labels of File Blame (`gitnext.fileBlame.format` & `gitnext.fileBlame.dateFormat`).
  */
 export interface FileBlameTemplate {
 	readonly format: string; // The template of the label (empty => the date & author)
@@ -441,7 +441,7 @@ function getLabel(date: string, author: string) {
 }
 
 /**
- * Format a date as YYYY-MM-DD (or the short date of the language Git Map is displayed in).
+ * Format a date as YYYY-MM-DD (or the short date of the language GitNext is displayed in).
  */
 function formatShortDate(date: number) {
 	const d = new Date(date * 1000), pad = (n: number) => (n < 10 ? '0' : '') + n;

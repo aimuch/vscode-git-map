@@ -85,7 +85,7 @@ export class SubmoduleManager extends Disposable {
 		this.logger = logger;
 		SubmoduleManager.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.submoduleManager', (arg?: unknown) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.submoduleManager', (arg?: unknown) => this.show(arg)),
 			{
 				dispose: () => {
 					this.loadSeq.cancel();
@@ -110,7 +110,7 @@ export class SubmoduleManager extends Disposable {
 		const title = t('Submodule Manager: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.submoduleManager',
+				'gitnext.submoduleManager',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -198,8 +198,8 @@ export class SubmoduleManager extends Disposable {
 					if (res.code !== 0) showErrorMessage(res.stderr || t('Stage submodule pointer failed.'));
 					else showInformationMessage(t('Staged submodule pointer "{0}".', subPath));
 					await this.refreshEntries(repo);
-				} else if (msg.command === 'openInGitMap') {
-					await vscode.commands.executeCommand('git-map.view', vscode.Uri.file(safeAbs));
+				} else if (msg.command === 'openInGitNext') {
+					await vscode.commands.executeCommand('gitnext.view', vscode.Uri.file(safeAbs));
 				}
 			}
 		} finally {
@@ -221,7 +221,7 @@ function getSubmoduleHtml(repoName: string, cspSource: string) {
 		updateOne: t('Update'),
 		pullLatest: t('Pull Latest'),
 		stagePointer: t('Stage Pointer'),
-		openGitMap: t('Open in Git Map'),
+		openGitNext: t('Open in GitNext'),
 		loading: t('Loading ...'),
 		empty: t('No Git submodules are configured in this repository.'),
 		statusLabels: {
@@ -252,6 +252,6 @@ function getSubmoduleHtml(repoName: string, cspSource: string) {
 		'document.addEventListener("click",function(e){if(busy)return;var b=e.target instanceof Element?e.target.closest("[data-cmd]"):null;if(b){setBusy(true);vscode.postMessage({command:b.dataset.cmd,subPath:b.dataset.path||""});}});' +
 		'window.addEventListener("message",function(ev){var m=ev.data;if(!m)return;if(m.command==="actionDone"){setBusy(false);return;}if(m.command!=="submodules")return;setBusy(false);document.body.dataset.smStatus="ready";var el=document.getElementById("smList");var items=m.entries||[];' +
 		'if(items.length===0){el.innerHTML="<div class=\\"smCard\\">"+esc(STRINGS.empty)+"</div>";return;}' +
-		'el.innerHTML=items.map(function(s){var lbl=(STRINGS.statusLabels&&STRINGS.statusLabels[s.status])||s.status;return "<div class=\\"smCard\\"><div class=\\"smTop\\"><span class=\\"smPath\\">"+esc(s.path)+"</span><span class=\\"smBadge "+esc(s.status)+"\\">"+esc(lbl)+"</span><span class=\\"smMeta\\">"+esc(s.hash.substring(0,8))+(s.describe?" ("+esc(s.describe)+")":"")+"</span></div>"+(s.url?"<div class=\\"smMeta\\">"+esc(s.url)+"</div>":"")+"<div class=\\"smBtns\\"><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"updateOne\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.updateOne)+"</button><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"pullLatest\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.pullLatest)+"</button><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"stagePointer\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.stagePointer)+"</button><button type=\\"button\\" class=\\"smBtn primary\\" data-cmd=\\"openInGitMap\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.openGitMap)+"</button></div></div>";}).join("");});})();' +
+		'el.innerHTML=items.map(function(s){var lbl=(STRINGS.statusLabels&&STRINGS.statusLabels[s.status])||s.status;return "<div class=\\"smCard\\"><div class=\\"smTop\\"><span class=\\"smPath\\">"+esc(s.path)+"</span><span class=\\"smBadge "+esc(s.status)+"\\">"+esc(lbl)+"</span><span class=\\"smMeta\\">"+esc(s.hash.substring(0,8))+(s.describe?" ("+esc(s.describe)+")":"")+"</span></div>"+(s.url?"<div class=\\"smMeta\\">"+esc(s.url)+"</div>":"")+"<div class=\\"smBtns\\"><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"updateOne\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.updateOne)+"</button><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"pullLatest\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.pullLatest)+"</button><button type=\\"button\\" class=\\"smBtn\\" data-cmd=\\"stagePointer\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.stagePointer)+"</button><button type=\\"button\\" class=\\"smBtn primary\\" data-cmd=\\"openInGitNext\\" data-path=\\""+esc(s.path)+"\\">"+esc(STRINGS.openGitNext)+"</button></div></div>";}).join("");});})();' +
 		'</script></body></html>';
 }

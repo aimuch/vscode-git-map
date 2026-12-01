@@ -353,7 +353,7 @@ describe('RepoManager', () => {
 			// Run
 			vscode.mockExtensionSettingReturnValue('maxDepthOfRepoSearch', 0);
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.maxDepthOfRepoSearch'
+				affectsConfiguration: (section) => section === 'gitnext.maxDepthOfRepoSearch'
 			});
 
 			// Assert
@@ -372,7 +372,7 @@ describe('RepoManager', () => {
 
 			// Run
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.date.type'
+				affectsConfiguration: (section) => section === 'gitnext.date.type'
 			});
 
 			// Assert
@@ -1311,7 +1311,7 @@ describe('RepoManager', () => {
 			// Run
 			vscode.mockExtensionSettingReturnValue('maxDepthOfRepoSearch', 1);
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.maxDepthOfRepoSearch'
+				affectsConfiguration: (section) => section === 'gitnext.maxDepthOfRepoSearch'
 			});
 			await waitForExpect(() => expect(spyOnLog).toHaveBeenCalledWith('Added new repo: /path/to/workspace-folder1/repo'));
 
@@ -1352,7 +1352,7 @@ describe('RepoManager', () => {
 			// Run
 			vscode.mockExtensionSettingReturnValue('maxDepthOfRepoSearch', 1);
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.maxDepthOfRepoSearch'
+				affectsConfiguration: (section) => section === 'gitnext.maxDepthOfRepoSearch'
 			});
 			await waitForExpect(() => expect(spyOnLog).toHaveBeenCalledWith('Completed searching workspace for new repos'));
 
@@ -1383,7 +1383,7 @@ describe('RepoManager', () => {
 			// Run
 			vscode.mockExtensionSettingReturnValue('maxDepthOfRepoSearch', 1);
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.maxDepthOfRepoSearch'
+				affectsConfiguration: (section) => section === 'gitnext.maxDepthOfRepoSearch'
 			});
 			await waitForExpect(() => expect(spyOnLog).toHaveBeenCalledWith('Completed searching workspace for new repos'));
 
@@ -1413,7 +1413,7 @@ describe('RepoManager', () => {
 			// Run
 			vscode.mockExtensionSettingReturnValue('maxDepthOfRepoSearch', 1);
 			onDidChangeConfiguration.emit({
-				affectsConfiguration: (section) => section === 'git-map.maxDepthOfRepoSearch'
+				affectsConfiguration: (section) => section === 'gitnext.maxDepthOfRepoSearch'
 			});
 			await waitForExpect(() => expect(spyOnLog).toHaveBeenCalledWith('Completed searching workspace for new repos'));
 
@@ -2123,8 +2123,8 @@ describe('RepoManager', () => {
 
 			// Assert
 			await waitForExpect(() => expect(vscode.window.showInformationMessage).toHaveBeenCalledTimes(2));
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('A newer Git Map Repository Configuration File has been detected for the repository "repo1". Would you like to override your current repository configuration with the new changes?', 'Yes', 'No');
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map Repository Configuration was successfully imported for the repository "repo1".');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('A newer GitNext Repository Configuration File has been detected for the repository "repo1". Would you like to override your current repository configuration with the new changes?', 'Yes', 'No');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext Repository Configuration was successfully imported for the repository "repo1".');
 			expect(spyOnBufferedQueueEnqueue).toHaveBeenCalledWith('/path/to/workspace-folder1/repo1');
 		});
 
@@ -2148,8 +2148,8 @@ describe('RepoManager', () => {
 
 			// Assert
 			await waitForExpect(() => expect(vscode.window.showInformationMessage).toHaveBeenCalledTimes(2));
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('A newer Git Map Repository Configuration File has been detected for the repository "Old Name". Would you like to override your current repository configuration with the new changes?', 'Yes', 'No');
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Git Map Repository Configuration was successfully imported for the repository "Name".');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('A newer GitNext Repository Configuration File has been detected for the repository "Old Name". Would you like to override your current repository configuration with the new changes?', 'Yes', 'No');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('GitNext Repository Configuration was successfully imported for the repository "Name".');
 			expect(spyOnBufferedQueueEnqueue).toHaveBeenCalledWith('/path/to/workspace-folder1/repo1');
 		});
 
@@ -2237,7 +2237,7 @@ describe('RepoManager', () => {
 			expect(JSON.parse(spyOnWriteFile.mock.calls[0][1])).toStrictEqual({
 				'exportedAt': 1587559258000
 			});
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the Git Map Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the GitNext Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
 			expect(spyOnSaveRepos).toHaveBeenCalledWith({
 				'/path/to/workspace-folder1/repo1': {
 					cdvDivider: 0.5,
@@ -2289,7 +2289,7 @@ describe('RepoManager', () => {
 			expect(JSON.parse(spyOnWriteFile.mock.calls[0][1])).toStrictEqual({
 				'exportedAt': 1587559258000
 			});
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the Git Map Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the GitNext Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
 			expect(spyOnSaveRepos).not.toHaveBeenCalled();
 
 			// Teardown
@@ -2316,7 +2316,7 @@ describe('RepoManager', () => {
 			expect(JSON.parse(spyOnWriteFile.mock.calls[0][1])).toStrictEqual({
 				'exportedAt': 1587559258000
 			});
-			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the Git Map Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
+			expect(vscode.window.showInformationMessage).toHaveBeenCalledWith('Successfully exported the GitNext Repository Configuration to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
 			expect(spyOnSaveRepos).toHaveBeenCalledWith({
 				'/path/to/workspace-folder1/repo1': {
 					cdvDivider: 0.5,
@@ -2358,7 +2358,7 @@ describe('RepoManager', () => {
 			const result = await repoManager.exportRepoConfig('/path/to/workspace-folder1/repo1');
 
 			// Assert
-			expect(result).toBe('An unexpected error occurred while checking if the "/path/to/workspace-folder1/repo1/.vscode" directory exists. This directory is used to store the Git Map Repository Configuration file.');
+			expect(result).toBe('An unexpected error occurred while checking if the "/path/to/workspace-folder1/repo1/.vscode" directory exists. This directory is used to store the GitNext Repository Configuration file.');
 			expect(spyOnSaveRepos).not.toHaveBeenCalled();
 
 			// Teardown
@@ -2378,7 +2378,7 @@ describe('RepoManager', () => {
 			const result = await repoManager.exportRepoConfig('/path/to/workspace-folder1/repo1');
 
 			// Assert
-			expect(result).toBe('Failed to write the Git Map Repository Configuration File to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
+			expect(result).toBe('Failed to write the GitNext Repository Configuration File to "/path/to/workspace-folder1/repo1/.vscode/vscode-git-graph.json".');
 			expect(spyOnSaveRepos).not.toHaveBeenCalled();
 
 			// Teardown

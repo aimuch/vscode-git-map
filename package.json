@@ -1,7 +1,7 @@
 {
-	"name": "git-map",
-	"displayName": "Git Map",
-	"version": "2.9.8",
+	"name": "gitnext",
+	"displayName": "GitNext",
+	"version": "3.0.0",
 	"publisher": "aimdev",
 	"author": {
 		"name": "Andy",
@@ -24,13 +24,13 @@
 	"categories": [
 		"Other"
 	],
-	"homepage": "https://github.com/aimuch/vscode-git-map",
+	"homepage": "https://github.com/aimuch/vscode-gitnext",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/aimuch/vscode-git-map.git"
+		"url": "https://github.com/aimuch/vscode-gitnext.git"
 	},
 	"bugs": {
-		"url": "https://github.com/aimuch/vscode-git-map/issues"
+		"url": "https://github.com/aimuch/vscode-gitnext/issues"
 	},
 	"license": "SEE LICENSE IN LICENSE",
 	"icon": "resources/icon.png",
@@ -46,53 +46,53 @@
 	"main": "./out/extension.js",
 	"contributes": {
 		"icons": {
-			"git-map-logo": {
-				"description": "%icon.git-map-logo.description%",
+			"gitnext-logo": {
+				"description": "%icon.gitnext-logo.description%",
 				"default": {
-					"fontPath": "resources/git-graph-icons.woff",
+					"fontPath": "resources/gitnext-icons.woff",
 					"fontCharacter": "\\E000"
 				}
 			},
-			"git-map-logo-color": {
-				"description": "%icon.git-map-logo-color.description%",
+			"gitnext-logo-color": {
+				"description": "%icon.gitnext-logo-color.description%",
 				"default": {
-					"fontPath": "resources/git-map-color-icons.woff",
+					"fontPath": "resources/gitnext-color-icons.woff",
 					"fontCharacter": "\\E001"
 				}
 			},
-			"git-map-rocket-color": {
-				"description": "%icon.git-map-rocket-color.description%",
+			"gitnext-rocket-color": {
+				"description": "%icon.gitnext-rocket-color.description%",
 				"default": {
-					"fontPath": "resources/git-map-color-icons.woff",
+					"fontPath": "resources/gitnext-color-icons.woff",
 					"fontCharacter": "\\E002"
 				}
 			},
-			"git-map-commit-color": {
-				"description": "%icon.git-map-commit-color.description%",
+			"gitnext-commit-color": {
+				"description": "%icon.gitnext-commit-color.description%",
 				"default": {
-					"fontPath": "resources/git-map-color-icons.woff",
+					"fontPath": "resources/gitnext-color-icons.woff",
 					"fontCharacter": "\\E003"
 				}
 			},
-			"git-map-eye-color": {
-				"description": "%icon.git-map-eye-color.description%",
+			"gitnext-eye-color": {
+				"description": "%icon.gitnext-eye-color.description%",
 				"default": {
-					"fontPath": "resources/git-map-color-icons.woff",
+					"fontPath": "resources/gitnext-color-icons.woff",
 					"fontCharacter": "\\E004"
 				}
 			},
-			"git-map-zen-color": {
-				"description": "%icon.git-map-zen-color.description%",
+			"gitnext-zen-color": {
+				"description": "%icon.gitnext-zen-color.description%",
 				"default": {
-					"fontPath": "resources/git-map-color-icons.woff",
+					"fontPath": "resources/gitnext-color-icons.woff",
 					"fontCharacter": "\\E005"
 				}
 			}
 		},
 		"commands": [
 			{
-				"category": "Git Map",
-				"command": "git-map.view",
+				"category": "GitNext",
+				"command": "gitnext.view",
 				"title": "%command.view.title%",
 				"icon": {
 					"light": "resources/cmd-icon-light.svg",
@@ -100,511 +100,511 @@
 				}
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.addGitRepository",
+				"category": "GitNext",
+				"command": "gitnext.addGitRepository",
 				"title": "%command.addGitRepository.title%",
 				"icon": "$(repo-create)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.clearAvatarCache",
+				"category": "GitNext",
+				"command": "gitnext.clearAvatarCache",
 				"title": "%command.clearAvatarCache.title%",
 				"icon": "$(clear-all)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.endAllWorkspaceCodeReviews",
+				"category": "GitNext",
+				"command": "gitnext.endAllWorkspaceCodeReviews",
 				"title": "%command.endAllWorkspaceCodeReviews.title%",
 				"icon": "$(checklist)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.endSpecificWorkspaceCodeReview",
+				"category": "GitNext",
+				"command": "gitnext.endSpecificWorkspaceCodeReview",
 				"title": "%command.endSpecificWorkspaceCodeReview.title%",
 				"icon": "$(checklist)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.fetch",
+				"category": "GitNext",
+				"command": "gitnext.fetch",
 				"title": "%command.fetch.title%",
 				"icon": "$(repo-fetch)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.cleanUpBranches",
+				"category": "GitNext",
+				"command": "gitnext.cleanUpBranches",
 				"title": "%command.cleanUpBranches.title%",
 				"icon": "$(git-branch)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.removeGitRepository",
+				"category": "GitNext",
+				"command": "gitnext.removeGitRepository",
 				"title": "%command.removeGitRepository.title%",
 				"icon": "$(trash)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.resumeWorkspaceCodeReview",
+				"category": "GitNext",
+				"command": "gitnext.resumeWorkspaceCodeReview",
 				"title": "%command.resumeWorkspaceCodeReview.title%",
 				"icon": "$(eye)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.version",
+				"category": "GitNext",
+				"command": "gitnext.version",
 				"title": "%command.version.title%",
 				"icon": "$(info)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.selectGraphColourPreset",
+				"category": "GitNext",
+				"command": "gitnext.selectGraphColourPreset",
 				"title": "%command.selectGraphColourPreset.title%",
 				"icon": "$(symbol-color)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openFile",
+				"category": "GitNext",
+				"command": "gitnext.openFile",
 				"title": "%command.openFile.title%",
 				"icon": "$(go-to-file)",
-				"enablement": "isInDiffEditor && resourceScheme == git-map && git-map:codiconsSupported"
+				"enablement": "isInDiffEditor && resourceScheme == gitnext && gitnext:codiconsSupported"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.viewFileHistory",
+				"category": "GitNext",
+				"command": "gitnext.viewFileHistory",
 				"title": "%command.viewFileHistory.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.viewLineHistory",
+				"category": "GitNext",
+				"command": "gitnext.viewLineHistory",
 				"title": "%command.viewLineHistory.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.visualFileHistory",
+				"category": "GitNext",
+				"command": "gitnext.visualFileHistory",
 				"title": "%command.visualFileHistory.title%",
 				"icon": "$(graph)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.viewFolderHistory",
+				"category": "GitNext",
+				"command": "gitnext.viewFolderHistory",
 				"title": "%command.viewFolderHistory.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.visualFolderHistory",
+				"category": "GitNext",
+				"command": "gitnext.visualFolderHistory",
 				"title": "%command.visualFolderHistory.title%",
 				"icon": "$(graph)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.viewCommitInGitMap",
-				"title": "%command.viewCommitInGitMap.title%",
+				"category": "GitNext",
+				"command": "gitnext.viewCommitInGitNext",
+				"title": "%command.viewCommitInGitNext.title%",
 				"icon": "$(git-commit)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.toggleLineBlame",
+				"category": "GitNext",
+				"command": "gitnext.toggleLineBlame",
 				"title": "%command.toggleLineBlame.title%",
 				"icon": "$(git-commit)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.removeFilesFromHistory",
+				"category": "GitNext",
+				"command": "gitnext.removeFilesFromHistory",
 				"title": "%command.removeFilesFromHistory.title%",
 				"icon": "$(trash)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.cleanUpRemovedFiles",
+				"category": "GitNext",
+				"command": "gitnext.cleanUpRemovedFiles",
 				"title": "%command.cleanUpRemovedFiles.title%",
 				"icon": "$(clear-all)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.restoreHistoryBackup",
+				"category": "GitNext",
+				"command": "gitnext.restoreHistoryBackup",
 				"title": "%command.restoreHistoryBackup.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.viewLineHistoryInGitMap",
-				"title": "%command.viewLineHistoryInGitMap.title%",
+				"category": "GitNext",
+				"command": "gitnext.viewLineHistoryInGitNext",
+				"title": "%command.viewLineHistoryInGitNext.title%",
 				"icon": "$(git-merge)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.switchToDrawer",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.switchToDrawer",
 				"title": "%command.lineHistory.switchToDrawer.title%",
 				"icon": "$(layout-sidebar-right)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.switchToInline",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.switchToInline",
 				"title": "%command.lineHistory.switchToInline.title%",
 				"icon": "$(comment)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.followCursor",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.followCursor",
 				"title": "%command.lineHistory.followCursor.title%",
 				"icon": "$(eye)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.stopFollowingCursor",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.stopFollowingCursor",
 				"title": "%command.lineHistory.stopFollowingCursor.title%",
 				"icon": "$(pinned)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.openInGitMap",
-				"title": "%command.lineHistory.openInGitMap.title%",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.openInGitNext",
+				"title": "%command.lineHistory.openInGitNext.title%",
 				"icon": "$(git-merge)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.refresh",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.refresh",
 				"title": "%command.lineHistory.refresh.title%",
 				"icon": "$(refresh)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.close",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.close",
 				"title": "%command.lineHistory.close.title%",
 				"icon": "$(close)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.openChanges",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.openChanges",
 				"title": "%command.lineHistory.openChanges.title%",
 				"icon": "$(diff)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.openBefore",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.openBefore",
 				"title": "%command.lineHistory.openBefore.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.viewCommit",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.viewCommit",
 				"title": "%command.lineHistory.viewCommit.title%",
 				"icon": "$(git-commit)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.lineHistory.copyRemoteLink",
+				"category": "GitNext",
+				"command": "gitnext.lineHistory.copyRemoteLink",
 				"title": "%command.lineHistory.copyRemoteLink.title%",
 				"icon": "$(link)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.copyRemoteLinkToLines",
+				"category": "GitNext",
+				"command": "gitnext.copyRemoteLinkToLines",
 				"title": "%command.copyRemoteLinkToLines.title%",
 				"icon": "$(link)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openLinesOnRemote",
+				"category": "GitNext",
+				"command": "gitnext.openLinesOnRemote",
 				"title": "%command.openLinesOnRemote.title%",
 				"icon": "$(link-external)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openLineChanges",
+				"category": "GitNext",
+				"command": "gitnext.openLineChanges",
 				"title": "%command.openLineChanges.title%",
 				"icon": "$(diff)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.copyRemoteLink",
+				"category": "GitNext",
+				"command": "gitnext.copyRemoteLink",
 				"title": "%command.copyRemoteLink.title%",
 				"icon": "$(link)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.toggleFileBlame",
+				"category": "GitNext",
+				"command": "gitnext.toggleFileBlame",
 				"title": "%command.toggleFileBlame.title%",
 				"icon": "$(person)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openPreviousRevision",
+				"category": "GitNext",
+				"command": "gitnext.openPreviousRevision",
 				"title": "%command.openPreviousRevision.title%",
 				"icon": "$(arrow-left)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openNextRevision",
+				"category": "GitNext",
+				"command": "gitnext.openNextRevision",
 				"title": "%command.openNextRevision.title%",
 				"icon": "$(arrow-right)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.escape",
+				"category": "GitNext",
+				"command": "gitnext.escape",
 				"title": "%command.escape.title%"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.generateCommitMessage",
+				"category": "GitNext",
+				"command": "gitnext.ai.generateCommitMessage",
 				"title": "%command.ai.generateCommitMessage.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.setApiKey",
+				"category": "GitNext",
+				"command": "gitnext.ai.setApiKey",
 				"title": "%command.ai.setApiKey.title%",
 				"icon": "$(key)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.clearApiKey",
+				"category": "GitNext",
+				"command": "gitnext.ai.clearApiKey",
 				"title": "%command.ai.clearApiKey.title%",
 				"icon": "$(trash)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.diff.showChangesOnly",
+				"category": "GitNext",
+				"command": "gitnext.diff.showChangesOnly",
 				"title": "%command.diff.showChangesOnly.title%",
 				"icon": "$(fold)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.diff.showFullFile",
+				"category": "GitNext",
+				"command": "gitnext.diff.showFullFile",
 				"title": "%command.diff.showFullFile.title%",
 				"icon": "$(unfold)",
 				"toggled": "config.diffEditor.hideUnchangedRegions.enabled"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.fileTimeMachine",
+				"category": "GitNext",
+				"command": "gitnext.fileTimeMachine",
 				"title": "%command.fileTimeMachine.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.reviewChanges",
+				"category": "GitNext",
+				"command": "gitnext.ai.reviewChanges",
 				"title": "%command.ai.reviewChanges.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.generateReleaseNotes",
+				"category": "GitNext",
+				"command": "gitnext.ai.generateReleaseNotes",
 				"title": "%command.ai.generateReleaseNotes.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.conflictAssistant",
+				"category": "GitNext",
+				"command": "gitnext.conflictAssistant",
 				"title": "%command.conflictAssistant.title%",
 				"icon": "$(git-merge)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.reflogExplorer",
+				"category": "GitNext",
+				"command": "gitnext.reflogExplorer",
 				"title": "%command.reflogExplorer.title%",
 				"icon": "$(history)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.repoInsights",
+				"category": "GitNext",
+				"command": "gitnext.repoInsights",
 				"title": "%command.repoInsights.title%",
 				"icon": "$(pulse)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.multiRepoOverview",
+				"category": "GitNext",
+				"command": "gitnext.multiRepoOverview",
 				"title": "%command.multiRepoOverview.title%",
 				"icon": "$(repo)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.checkoutPullRequest",
+				"category": "GitNext",
+				"command": "gitnext.checkoutPullRequest",
 				"title": "%command.checkoutPullRequest.title%",
 				"icon": "$(git-pull-request)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.setHostingToken",
+				"category": "GitNext",
+				"command": "gitnext.setHostingToken",
 				"title": "%command.setHostingToken.title%",
 				"icon": "$(key)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.clearHostingToken",
+				"category": "GitNext",
+				"command": "gitnext.clearHostingToken",
 				"title": "%command.clearHostingToken.title%",
 				"icon": "$(trash)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.preCommitCheck",
+				"category": "GitNext",
+				"command": "gitnext.preCommitCheck",
 				"title": "%command.preCommitCheck.title%",
 				"icon": "$(shield)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.aiSmartCommitSplit",
+				"category": "GitNext",
+				"command": "gitnext.aiSmartCommitSplit",
 				"title": "%command.aiSmartCommitSplit.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.explainRegression",
+				"category": "GitNext",
+				"command": "gitnext.ai.explainRegression",
 				"title": "%command.ai.explainRegression.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.browseRevision",
+				"category": "GitNext",
+				"command": "gitnext.browseRevision",
 				"title": "%command.browseRevision.title%",
 				"icon": "$(file-directory)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.filesTreemap",
+				"category": "GitNext",
+				"command": "gitnext.filesTreemap",
 				"title": "%command.filesTreemap.title%",
 				"icon": "$(layout)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.inspect",
+				"category": "GitNext",
+				"command": "gitnext.inspect",
 				"title": "%command.inspect.title%",
 				"icon": "$(inspect)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.explainChanges",
+				"category": "GitNext",
+				"command": "gitnext.ai.explainChanges",
 				"title": "%command.ai.explainChanges.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.switchModel",
+				"category": "GitNext",
+				"command": "gitnext.ai.switchModel",
 				"title": "%command.ai.switchModel.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.submoduleManager",
+				"category": "GitNext",
+				"command": "gitnext.submoduleManager",
 				"title": "%command.submoduleManager.title%",
 				"icon": "$(repo-forked)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.branchDashboard",
+				"category": "GitNext",
+				"command": "gitnext.branchDashboard",
 				"title": "%command.branchDashboard.title%",
 				"icon": "$(git-branch)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.exportChangelog",
+				"category": "GitNext",
+				"command": "gitnext.exportChangelog",
 				"title": "%command.exportChangelog.title%",
 				"icon": "$(markdown)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.exportContextForAgent",
+				"category": "GitNext",
+				"command": "gitnext.exportContextForAgent",
 				"title": "%command.exportContextForAgent.title%",
 				"icon": "$(copy)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.checkRepoHealth",
+				"category": "GitNext",
+				"command": "gitnext.checkRepoHealth",
 				"title": "%command.checkRepoHealth.title%",
 				"icon": "$(tools)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.editSshAllowedSigners",
+				"category": "GitNext",
+				"command": "gitnext.editSshAllowedSigners",
 				"title": "%command.editSshAllowedSigners.title%",
 				"icon": "$(key)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.toggleFileHeatmap",
+				"category": "GitNext",
+				"command": "gitnext.toggleFileHeatmap",
 				"title": "%command.toggleFileHeatmap.title%",
 				"icon": "$(flame)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.toggleFileChanges",
+				"category": "GitNext",
+				"command": "gitnext.toggleFileChanges",
 				"title": "%command.toggleFileChanges.title%",
 				"icon": "$(diff-modified)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.annotations.nextChange",
+				"category": "GitNext",
+				"command": "gitnext.annotations.nextChange",
 				"title": "%command.annotations.nextChange.title%",
 				"icon": "$(arrow-down)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.annotations.previousChange",
+				"category": "GitNext",
+				"command": "gitnext.annotations.previousChange",
 				"title": "%command.annotations.previousChange.title%",
 				"icon": "$(arrow-up)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.toggleCodeLens",
+				"category": "GitNext",
+				"command": "gitnext.toggleCodeLens",
 				"title": "%command.toggleCodeLens.title%",
 				"icon": "$(lens)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.startWork",
+				"category": "GitNext",
+				"command": "gitnext.startWork",
 				"title": "%command.startWork.title%",
 				"icon": "$(git-branch-create)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.openLaunchpad",
+				"category": "GitNext",
+				"command": "gitnext.openLaunchpad",
 				"title": "%command.openLaunchpad.title%",
 				"icon": "$(rocket)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.switchMode",
+				"category": "GitNext",
+				"command": "gitnext.switchMode",
 				"title": "%command.switchMode.title%",
 				"icon": "$(layers)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.autoRebase",
+				"category": "GitNext",
+				"command": "gitnext.ai.autoRebase",
 				"title": "%command.ai.autoRebase.title%",
 				"icon": "resources/ai-sparkle.svg"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.autoRebase.continue",
+				"category": "GitNext",
+				"command": "gitnext.ai.autoRebase.continue",
 				"title": "%command.ai.autoRebase.continue.title%",
 				"icon": "$(debug-continue)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.ai.autoRebase.undo",
+				"category": "GitNext",
+				"command": "gitnext.ai.autoRebase.undo",
 				"title": "%command.ai.autoRebase.undo.title%",
 				"icon": "$(discard)"
 			},
 			{
-				"category": "Git Map",
-				"command": "git-map.scmView.refresh",
+				"category": "GitNext",
+				"command": "gitnext.scmView.refresh",
 				"title": "%command.scmView.refresh.title%",
 				"icon": "$(refresh)"
 			}
 		],
 		"configuration": {
 			"type": "object",
-			"title": "Git Map",
+			"title": "GitNext",
 			"properties": {
-				"git-map.advanced.maxConcurrentGitProcesses": {
+				"gitnext.advanced.maxConcurrentGitProcesses": {
 					"type": "number",
 					"default": 8,
 					"minimum": 1,
 					"maximum": 32,
 					"description": "%config.advanced.maxConcurrentGitProcesses.description%"
 				},
-				"git-map.workflowMacros": {
+				"gitnext.workflowMacros": {
 					"type": "array",
 					"default": [],
 					"description": "%config.workflowMacros.description%",
@@ -631,31 +631,31 @@
 						]
 					}
 				},
-				"git-map.ai.baseUrl": {
+				"gitnext.ai.baseUrl": {
 					"type": "string",
 					"default": "",
 					"description": "%config.ai.baseUrl.description%",
 					"scope": "machine"
 				},
-				"git-map.ai.commitMessage.enabled": {
+				"gitnext.ai.commitMessage.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.ai.commitMessage.enabled.description%",
 					"scope": "machine"
 				},
-				"git-map.ai.explainCommit.enabled": {
+				"gitnext.ai.explainCommit.enabled": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.ai.explainCommit.enabled.description%",
 					"scope": "machine"
 				},
-				"git-map.ai.model": {
+				"gitnext.ai.model": {
 					"type": "string",
 					"default": "",
 					"description": "%config.ai.model.description%",
 					"scope": "machine"
 				},
-				"git-map.ai.provider": {
+				"gitnext.ai.provider": {
 					"type": "string",
 					"enum": [
 						"VS Code",
@@ -685,17 +685,17 @@
 					"description": "%config.ai.provider.description%",
 					"scope": "machine"
 				},
-				"git-map.ai.taskModels": {
+				"gitnext.ai.taskModels": {
 					"type": "object",
 					"default": {},
 					"description": "%config.ai.taskModels.description%"
 				},
-				"git-map.ai.customInstructions": {
+				"gitnext.ai.customInstructions": {
 					"type": "object",
 					"default": {},
 					"description": "%config.ai.customInstructions.description%"
 				},
-				"git-map.ai.exclude.files": {
+				"gitnext.ai.exclude.files": {
 					"type": "array",
 					"items": {
 						"type": "string"
@@ -703,19 +703,19 @@
 					"default": [],
 					"description": "%config.ai.exclude.files.description%"
 				},
-				"git-map.ai.largePromptWarningThreshold": {
+				"gitnext.ai.largePromptWarningThreshold": {
 					"type": "number",
 					"default": 6000,
 					"description": "%config.ai.largePromptWarningThreshold.description%"
 				},
-				"git-map.ai.autoRebase.confidenceThreshold": {
+				"gitnext.ai.autoRebase.confidenceThreshold": {
 					"type": "number",
 					"default": 0.85,
 					"minimum": 0,
 					"maximum": 1,
 					"description": "%config.ai.autoRebase.confidenceThreshold.description%"
 				},
-				"git-map.autolinks": {
+				"gitnext.autolinks": {
 					"type": "array",
 					"default": [],
 					"items": {
@@ -731,7 +731,7 @@
 					},
 					"description": "%config.autolinks.description%"
 				},
-				"git-map.remotes": {
+				"gitnext.remotes": {
 					"type": "array",
 					"default": [],
 					"items": {
@@ -749,37 +749,37 @@
 					},
 					"description": "%config.remotes.description%"
 				},
-				"git-map.startWork.branchNameFormat": {
+				"gitnext.startWork.branchNameFormat": {
 					"type": "string",
 					"default": "${id}-${title}",
 					"description": "%config.startWork.branchNameFormat.description%"
 				},
-				"git-map.terminalLinks.enabled": {
+				"gitnext.terminalLinks.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.terminalLinks.enabled.description%"
 				},
-				"git-map.terminalLinks.showDetailsView": {
+				"gitnext.terminalLinks.showDetailsView": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.terminalLinks.showDetailsView.description%"
 				},
-				"git-map.graph.followTerminal.enabled": {
+				"gitnext.graph.followTerminal.enabled": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.graph.followTerminal.enabled.description%"
 				},
-				"git-map.graph.followTerminal.allowRepositorySwitching": {
+				"gitnext.graph.followTerminal.allowRepositorySwitching": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.graph.followTerminal.allowRepositorySwitching.description%"
 				},
-				"git-map.graph.scrollMarkers.enabled": {
+				"gitnext.graph.scrollMarkers.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.scrollMarkers.enabled.description%"
 				},
-				"git-map.graph.scrollMarkers.types": {
+				"gitnext.graph.scrollMarkers.types": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -788,7 +788,7 @@
 					"default": ["localBranches", "remoteBranches", "pullRequests", "stashes", "tags", "worktrees"],
 					"description": "%config.graph.scrollMarkers.types.description%"
 				},
-				"git-map.graph.minimap.additionalTypes": {
+				"gitnext.graph.minimap.additionalTypes": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -797,360 +797,360 @@
 					"default": ["pullRequests", "stashes", "worktrees"],
 					"description": "%config.graph.minimap.additionalTypes.description%"
 				},
-				"git-map.graph.showGhostRefsOnRowHover": {
+				"gitnext.graph.showGhostRefsOnRowHover": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.showGhostRefsOnRowHover.description%"
 				},
-				"git-map.graph.multiselect": {
+				"gitnext.graph.multiselect": {
 					"type": "string",
 					"enum": ["off", "on", "topological"],
 					"default": "on",
 					"description": "%config.graph.multiselect.description%"
 				},
-				"git-map.blame.currentLine": {
+				"gitnext.blame.currentLine": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.blame.currentLine.description%"
 				},
-				"git-map.blame.currentLine.format": {
+				"gitnext.blame.currentLine.format": {
 					"type": "string",
 					"default": "${author, }${agoOrDate}${' via 'pullRequest}${' • 'message}",
 					"description": "%config.blame.currentLine.format.description%"
 				},
-				"git-map.blame.currentLine.uncommittedFormat": {
+				"gitnext.blame.currentLine.uncommittedFormat": {
 					"type": "string",
 					"default": "You, Uncommitted changes (${ago})",
 					"description": "%config.blame.currentLine.uncommittedFormat.description%"
 				},
-				"git-map.blame.currentLine.pullRequests.enabled": {
+				"gitnext.blame.currentLine.pullRequests.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.blame.currentLine.pullRequests.enabled.description%"
 				},
-				"git-map.blame.currentLine.scrollable": {
+				"gitnext.blame.currentLine.scrollable": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.blame.currentLine.scrollable.description%"
 				},
-				"git-map.defaultDateStyle": {
+				"gitnext.defaultDateStyle": {
 					"type": "string",
 					"enum": ["relative", "absolute"],
 					"enumDescriptions": ["%config.defaultDateStyle.enumDescriptions.0%", "%config.defaultDateStyle.enumDescriptions.1%"],
 					"default": "relative",
 					"description": "%config.defaultDateStyle.description%"
 				},
-				"git-map.blame.currentLine.dateFormat": {
+				"gitnext.blame.currentLine.dateFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.blame.currentLine.dateFormat.description%"
 				},
-				"git-map.blame.statusBar.dateFormat": {
+				"gitnext.blame.statusBar.dateFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.blame.statusBar.dateFormat.description%"
 				},
-				"git-map.blame.statusBar.command": {
+				"gitnext.blame.statusBar.command": {
 					"type": "string",
-					"enum": ["viewLineHistory", "inspect", "viewCommitInGitMap", "openLineChanges", "viewFileHistory", "toggleFileBlame", "toggleFileHeatmap", "toggleFileChanges", "toggleCodeLens"],
+					"enum": ["viewLineHistory", "inspect", "viewCommitInGitNext", "openLineChanges", "viewFileHistory", "toggleFileBlame", "toggleFileHeatmap", "toggleFileChanges", "toggleCodeLens"],
 					"enumDescriptions": ["%config.blame.statusBar.command.enumDescriptions.0%", "%config.blame.statusBar.command.enumDescriptions.1%", "%config.blame.statusBar.command.enumDescriptions.2%", "%config.blame.statusBar.command.enumDescriptions.3%", "%config.blame.statusBar.command.enumDescriptions.4%", "%config.blame.statusBar.command.enumDescriptions.5%", "%config.blame.statusBar.command.enumDescriptions.6%", "%config.blame.statusBar.command.enumDescriptions.7%", "%config.blame.statusBar.command.enumDescriptions.8%"],
 					"default": "viewLineHistory",
 					"description": "%config.blame.statusBar.command.description%"
 				},
-				"git-map.blame.statusBar.pullRequests.enabled": {
+				"gitnext.blame.statusBar.pullRequests.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.blame.statusBar.pullRequests.enabled.description%"
 				},
-				"git-map.hovers.currentLine.enabled": {
+				"gitnext.hovers.currentLine.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.currentLine.enabled.description%"
 				},
-				"git-map.hovers.pullRequests.enabled": {
+				"gitnext.hovers.pullRequests.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.pullRequests.enabled.description%"
 				},
-				"git-map.hovers.annotations.enabled": {
+				"gitnext.hovers.annotations.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.annotations.enabled.description%"
 				},
-				"git-map.fileBlame.format": {
+				"gitnext.fileBlame.format": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.fileBlame.format.description%"
 				},
-				"git-map.fileBlame.dateFormat": {
+				"gitnext.fileBlame.dateFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.fileBlame.dateFormat.description%"
 				},
-				"git-map.blame.ignoreRevsFile": {
+				"gitnext.blame.ignoreRevsFile": {
 					"type": "string",
 					"default": ".git-blame-ignore-revs",
 					"description": "%config.blame.ignoreRevsFile.description%"
 				},
-				"git-map.blame.ignoreWhitespace": {
+				"gitnext.blame.ignoreWhitespace": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.blame.ignoreWhitespace.description%"
 				},
-				"git-map.blame.statusBar": {
+				"gitnext.blame.statusBar": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.blame.statusBar.description%"
 				},
-				"git-map.blame.statusBar.format": {
+				"gitnext.blame.statusBar.format": {
 					"type": "string",
 					"default": "${author, }${agoOrDate}",
 					"description": "%config.blame.statusBar.format.description%"
 				},
-				"git-map.blame.statusBar.alignment": {
+				"gitnext.blame.statusBar.alignment": {
 					"type": "string",
 					"enum": ["left", "right"],
 					"default": "right",
 					"description": "%config.blame.statusBar.alignment.description%"
 				},
-				"git-map.blame.statusBar.reduceFlicker": {
+				"gitnext.blame.statusBar.reduceFlicker": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.blame.statusBar.reduceFlicker.description%"
 				},
-				"git-map.codeLens.enabled": {
+				"gitnext.codeLens.enabled": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.codeLens.enabled.description%"
 				},
-				"git-map.codeLens.recentChange.enabled": {
+				"gitnext.codeLens.recentChange.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.codeLens.recentChange.enabled.description%"
 				},
-				"git-map.codeLens.authors.enabled": {
+				"gitnext.codeLens.authors.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.codeLens.authors.enabled.description%"
 				},
-				"git-map.codeLens.recentChange.command": {
+				"gitnext.codeLens.recentChange.command": {
 					"type": "string",
-					"enum": ["git-map.viewLineHistory", "git-map.inspect", "git-map.viewCommitInGitMap", "git-map.openLineChanges", "git-map.viewFileHistory", "git-map.toggleFileBlame", "git-map.toggleFileHeatmap", "git-map.toggleFileChanges", "none"],
-					"default": "git-map.viewLineHistory",
+					"enum": ["gitnext.viewLineHistory", "gitnext.inspect", "gitnext.viewCommitInGitNext", "gitnext.openLineChanges", "gitnext.viewFileHistory", "gitnext.toggleFileBlame", "gitnext.toggleFileHeatmap", "gitnext.toggleFileChanges", "none"],
+					"default": "gitnext.viewLineHistory",
 					"description": "%config.codeLens.recentChange.command.description%",
 					"enumDescriptions": ["%config.codeLens.command.enumDescriptions.0%", "%config.codeLens.command.enumDescriptions.1%", "%config.codeLens.command.enumDescriptions.2%", "%config.codeLens.command.enumDescriptions.3%", "%config.codeLens.command.enumDescriptions.4%", "%config.codeLens.command.enumDescriptions.5%", "%config.codeLens.command.enumDescriptions.6%", "%config.codeLens.command.enumDescriptions.7%", "%config.codeLens.command.enumDescriptions.8%"]
 				},
-				"git-map.codeLens.authors.command": {
+				"gitnext.codeLens.authors.command": {
 					"type": "string",
-					"enum": ["git-map.viewLineHistory", "git-map.inspect", "git-map.viewCommitInGitMap", "git-map.openLineChanges", "git-map.viewFileHistory", "git-map.toggleFileBlame", "git-map.toggleFileHeatmap", "git-map.toggleFileChanges", "none"],
-					"default": "git-map.viewLineHistory",
+					"enum": ["gitnext.viewLineHistory", "gitnext.inspect", "gitnext.viewCommitInGitNext", "gitnext.openLineChanges", "gitnext.viewFileHistory", "gitnext.toggleFileBlame", "gitnext.toggleFileHeatmap", "gitnext.toggleFileChanges", "none"],
+					"default": "gitnext.viewLineHistory",
 					"description": "%config.codeLens.authors.command.description%",
 					"enumDescriptions": ["%config.codeLens.command.enumDescriptions.0%", "%config.codeLens.command.enumDescriptions.1%", "%config.codeLens.command.enumDescriptions.2%", "%config.codeLens.command.enumDescriptions.3%", "%config.codeLens.command.enumDescriptions.4%", "%config.codeLens.command.enumDescriptions.5%", "%config.codeLens.command.enumDescriptions.6%", "%config.codeLens.command.enumDescriptions.7%", "%config.codeLens.command.enumDescriptions.8%"]
 				},
-				"git-map.codeLens.scopes": {
+				"gitnext.codeLens.scopes": {
 					"type": "array",
 					"items": { "type": "string", "enum": ["document", "containers", "blocks"] },
 					"default": ["containers", "blocks"],
 					"description": "%config.codeLens.scopes.description%"
 				},
-				"git-map.hovers.enabled": {
+				"gitnext.hovers.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.enabled.description%"
 				},
-				"git-map.hovers.currentLine.over": {
+				"gitnext.hovers.currentLine.over": {
 					"type": "string",
 					"enum": ["line", "annotation"],
 					"default": "line",
 					"description": "%config.hovers.currentLine.over.description%"
 				},
-				"git-map.hovers.currentLine.details": {
+				"gitnext.hovers.currentLine.details": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.currentLine.details.description%"
 				},
-				"git-map.hovers.currentLine.changes": {
+				"gitnext.hovers.currentLine.changes": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.currentLine.changes.description%"
 				},
-				"git-map.hovers.autolinks.enabled": {
+				"gitnext.hovers.autolinks.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.autolinks.enabled.description%"
 				},
-				"git-map.fileBlame.compact": {
+				"gitnext.fileBlame.compact": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.fileBlame.compact.description%"
 				},
-				"git-map.fileBlame.heatmap.enabled": {
+				"gitnext.fileBlame.heatmap.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.fileBlame.heatmap.enabled.description%"
 				},
-				"git-map.fileBlame.heatmap.location": {
+				"gitnext.fileBlame.heatmap.location": {
 					"type": "string",
 					"enum": ["left", "right"],
 					"default": "right",
 					"description": "%config.fileBlame.heatmap.location.description%"
 				},
-				"git-map.fileBlame.highlight.enabled": {
+				"gitnext.fileBlame.highlight.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.fileBlame.highlight.enabled.description%"
 				},
-				"git-map.fileBlame.highlight.locations": {
+				"gitnext.fileBlame.highlight.locations": {
 					"type": "array",
 					"items": { "type": "string", "enum": ["gutter", "line", "overviewRuler"] },
 					"default": ["gutter", "line", "overviewRuler"],
 					"description": "%config.fileBlame.highlight.locations.description%"
 				},
-				"git-map.fileBlame.toggleMode": {
+				"gitnext.fileBlame.toggleMode": {
 					"type": "string",
 					"enum": ["file", "window"],
 					"default": "file",
 					"description": "%config.fileBlame.toggleMode.description%"
 				},
-				"git-map.fileBlame.delayAfterEdit": {
+				"gitnext.fileBlame.delayAfterEdit": {
 					"type": "number",
 					"default": 5000,
 					"description": "%config.fileBlame.delayAfterEdit.description%"
 				},
-				"git-map.fileBlame.sizeThresholdAfterEdit": {
+				"gitnext.fileBlame.sizeThresholdAfterEdit": {
 					"type": "number",
 					"default": 5000,
 					"description": "%config.fileBlame.sizeThresholdAfterEdit.description%"
 				},
-				"git-map.fileChanges.locations": {
+				"gitnext.fileChanges.locations": {
 					"type": "array",
 					"items": { "type": "string", "enum": ["gutter", "line", "overviewRuler"] },
 					"default": ["gutter", "line", "overviewRuler"],
 					"description": "%config.fileChanges.locations.description%"
 				},
-				"git-map.fileChanges.toggleMode": {
+				"gitnext.fileChanges.toggleMode": {
 					"type": "string",
 					"enum": ["file", "window"],
 					"default": "file",
 					"description": "%config.fileChanges.toggleMode.description%"
 				},
-				"git-map.fileHeatmap.locations": {
+				"gitnext.fileHeatmap.locations": {
 					"type": "array",
 					"items": { "type": "string", "enum": ["gutter", "line", "overviewRuler"] },
 					"default": ["gutter", "overviewRuler"],
 					"description": "%config.fileHeatmap.locations.description%"
 				},
-				"git-map.fileHeatmap.toggleMode": {
+				"gitnext.fileHeatmap.toggleMode": {
 					"type": "string",
 					"enum": ["file", "window"],
 					"default": "file",
 					"description": "%config.fileHeatmap.toggleMode.description%"
 				},
-				"git-map.fileHeatmap.ageThreshold": {
+				"gitnext.fileHeatmap.ageThreshold": {
 					"type": "number",
 					"default": 90,
 					"description": "%config.fileHeatmap.ageThreshold.description%"
 				},
-				"git-map.fileHeatmap.fadeLines": {
+				"gitnext.fileHeatmap.fadeLines": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.fileHeatmap.fadeLines.description%"
 				},
-				"git-map.fileHeatmap.hotColor": {
+				"gitnext.fileHeatmap.hotColor": {
 					"type": "string",
 					"default": "#f66a0a",
 					"description": "%config.fileHeatmap.hotColor.description%"
 				},
-				"git-map.fileHeatmap.coldColor": {
+				"gitnext.fileHeatmap.coldColor": {
 					"type": "string",
 					"default": "#0a60f6",
 					"description": "%config.fileHeatmap.coldColor.description%"
 				},
-				"git-map.launchpad.indicator.enabled": {
+				"gitnext.launchpad.indicator.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.launchpad.indicator.enabled.description%"
 				},
-				"git-map.launchpad.indicator.groups": {
+				"gitnext.launchpad.indicator.groups": {
 					"type": "array",
 					"items": { "type": "string", "enum": ["mergeable", "blocked", "needsReview", "followUp"] },
 					"default": ["mergeable", "blocked", "needsReview", "followUp"],
 					"description": "%config.launchpad.indicator.groups.description%"
 				},
-				"git-map.launchpad.indicator.useColors": {
+				"gitnext.launchpad.indicator.useColors": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.launchpad.indicator.useColors.description%"
 				},
-				"git-map.launchpad.pollingIntervalMinutes": {
+				"gitnext.launchpad.pollingIntervalMinutes": {
 					"type": "number",
 					"default": 30,
 					"description": "%config.launchpad.pollingIntervalMinutes.description%"
 				},
-				"git-map.launchpad.staleThresholdDays": {
+				"gitnext.launchpad.staleThresholdDays": {
 					"type": "number",
 					"default": 14,
 					"description": "%config.launchpad.staleThresholdDays.description%"
 				},
-				"git-map.mode.active": {
+				"gitnext.mode.active": {
 					"type": "string",
 					"default": "default",
 					"description": "%config.mode.active.description%"
 				},
-				"git-map.mode.statusBar.enabled": {
+				"gitnext.mode.statusBar.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.mode.statusBar.enabled.description%"
 				},
-				"git-map.mode.statusBar.alignment": {
+				"gitnext.mode.statusBar.alignment": {
 					"type": "string",
 					"enum": ["left", "right"],
 					"default": "left",
 					"description": "%config.mode.statusBar.alignment.description%"
 				},
-				"git-map.modes": {
+				"gitnext.modes": {
 					"type": "array",
 					"default": [],
 					"items": { "type": "object" },
 					"description": "%config.modes.description%"
 				},
-				"git-map.views.scm.grouped.enabled": {
+				"gitnext.views.scm.grouped.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.views.scm.grouped.enabled.description%"
 				},
-				"git-map.views.scm.grouped.hiddenSections": {
+				"gitnext.views.scm.grouped.hiddenSections": {
 					"type": "array",
 					"items": { "type": "string" },
 					"default": [],
 					"description": "%config.views.scm.grouped.hiddenSections.description%"
 				},
-				"git-map.menus.editor.enabled": {
+				"gitnext.menus.editor.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editor.enabled.description%"
 				},
-				"git-map.menus.editorGroup.enabled": {
+				"gitnext.menus.editorGroup.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.enabled.description%"
 				},
-				"git-map.menus.explorer.enabled": {
+				"gitnext.menus.explorer.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.enabled.description%"
 				},
-				"git-map.menus.scm.enabled": {
+				"gitnext.menus.scm.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.enabled.description%"
 				},
-				"git-map.menus.editorTab.enabled": {
+				"gitnext.menus.editorTab.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorTab.enabled.description%"
 				},
-				"git-map.commitDetailsView.actions": {
+				"gitnext.commitDetailsView.actions": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -1186,7 +1186,7 @@
 					],
 					"description": "%config.commitDetailsView.actions.description%"
 				},
-				"git-map.commitRow.actions": {
+				"gitnext.commitRow.actions": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -1223,7 +1223,7 @@
 					],
 					"description": "%config.commitRow.actions.description%"
 				},
-				"git-map.commitRow.actionsPosition": {
+				"gitnext.commitRow.actionsPosition": {
 					"type": "string",
 					"enum": [
 						"Pointer",
@@ -1238,17 +1238,17 @@
 					"default": "Pointer",
 					"description": "%config.commitRow.actionsPosition.description%"
 				},
-				"git-map.commitDetailsView.autoCenter": {
+				"gitnext.commitDetailsView.autoCenter": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.commitDetailsView.autoCenter.description%"
 				},
-				"git-map.commitDetailsView.fileView.fileTree.compactFolders": {
+				"gitnext.commitDetailsView.fileView.fileTree.compactFolders": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.commitDetailsView.fileView.fileTree.compactFolders.description%"
 				},
-				"git-map.commitDetailsView.fileView.fileTree.defaultState": {
+				"gitnext.commitDetailsView.fileView.fileTree.defaultState": {
 					"type": "string",
 					"enum": [
 						"expanded",
@@ -1261,12 +1261,12 @@
 					"default": "expanded",
 					"description": "%config.commitDetailsView.fileView.fileTree.defaultState.description%"
 				},
-				"git-map.commitDetailsView.fileView.statGuides": {
+				"gitnext.commitDetailsView.fileView.statGuides": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.commitDetailsView.fileView.statGuides.description%"
 				},
-				"git-map.commitDetailsView.fileView.type": {
+				"gitnext.commitDetailsView.fileView.type": {
 					"type": "string",
 					"enum": [
 						"File Tree",
@@ -1279,7 +1279,7 @@
 					"default": "File Tree",
 					"description": "%config.commitDetailsView.fileView.type.description%"
 				},
-				"git-map.commitDetailsView.location": {
+				"gitnext.commitDetailsView.location": {
 					"type": "string",
 					"enum": [
 						"Inline",
@@ -1294,7 +1294,7 @@
 					"default": "Docked to Right",
 					"description": "%config.commitDetailsView.location.description%"
 				},
-				"git-map.contextMenuActionsVisibility": {
+				"gitnext.contextMenuActionsVisibility": {
 					"type": "object",
 					"default": {},
 					"properties": {
@@ -1636,7 +1636,7 @@
 					},
 					"markdownDescription": "%config.contextMenuActionsVisibility.markdownDescription%"
 				},
-				"git-map.customBranchGlobPatterns": {
+				"gitnext.customBranchGlobPatterns": {
 					"type": "array",
 					"items": {
 						"type": "object",
@@ -1661,7 +1661,7 @@
 					"default": [],
 					"description": "%config.customBranchGlobPatterns.description%"
 				},
-				"git-map.customEmojiShortcodeMappings": {
+				"gitnext.customEmojiShortcodeMappings": {
 					"type": "array",
 					"items": {
 						"type": "object",
@@ -1686,7 +1686,7 @@
 					"default": [],
 					"description": "%config.customEmojiShortcodeMappings.description%"
 				},
-				"git-map.customPullRequestProviders": {
+				"gitnext.customPullRequestProviders": {
 					"type": "array",
 					"items": {
 						"type": "object",
@@ -1711,7 +1711,7 @@
 					"default": [],
 					"markdownDescription": "%config.customPullRequestProviders.markdownDescription%"
 				},
-				"git-map.date.format": {
+				"gitnext.date.format": {
 					"type": "string",
 					"enum": [
 						"Date & Time",
@@ -1730,7 +1730,7 @@
 					"default": "Date & Time",
 					"description": "%config.date.format.description%"
 				},
-				"git-map.date.type": {
+				"gitnext.date.type": {
 					"type": "string",
 					"enum": [
 						"Author Date",
@@ -1743,7 +1743,7 @@
 					"default": "Author Date",
 					"description": "%config.date.type.description%"
 				},
-				"git-map.defaultColumnVisibility": {
+				"gitnext.defaultColumnVisibility": {
 					"type": "object",
 					"properties": {
 						"Date": {
@@ -1766,12 +1766,12 @@
 					},
 					"description": "%config.defaultColumnVisibility.description%"
 				},
-				"git-map.dialog.addTag.pushToRemote": {
+				"gitnext.dialog.addTag.pushToRemote": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.addTag.pushToRemote.description%"
 				},
-				"git-map.dialog.addTag.type": {
+				"gitnext.dialog.addTag.type": {
 					"type": "string",
 					"enum": [
 						"Annotated",
@@ -1780,47 +1780,47 @@
 					"default": "Annotated",
 					"description": "%config.dialog.addTag.type.description%"
 				},
-				"git-map.dialog.applyStash.reinstateIndex": {
+				"gitnext.dialog.applyStash.reinstateIndex": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.applyStash.reinstateIndex.description%"
 				},
-				"git-map.dialog.cherryPick.noCommit": {
+				"gitnext.dialog.cherryPick.noCommit": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.cherryPick.noCommit.description%"
 				},
-				"git-map.dialog.cherryPick.recordOrigin": {
+				"gitnext.dialog.cherryPick.recordOrigin": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.cherryPick.recordOrigin.description%"
 				},
-				"git-map.dialog.createBranch.checkOut": {
+				"gitnext.dialog.createBranch.checkOut": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.createBranch.checkOut.description%"
 				},
-				"git-map.dialog.deleteBranch.forceDelete": {
+				"gitnext.dialog.deleteBranch.forceDelete": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.deleteBranch.forceDelete.description%"
 				},
-				"git-map.dialog.fetchIntoLocalBranch.forceFetch": {
+				"gitnext.dialog.fetchIntoLocalBranch.forceFetch": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.fetchIntoLocalBranch.forceFetch.description%"
 				},
-				"git-map.dialog.fetchRemote.prune": {
+				"gitnext.dialog.fetchRemote.prune": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.fetchRemote.prune.description%"
 				},
-				"git-map.dialog.fetchRemote.pruneTags": {
+				"gitnext.dialog.fetchRemote.pruneTags": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.fetchRemote.pruneTags.description%"
 				},
-				"git-map.dialog.general.referenceInputSpaceSubstitution": {
+				"gitnext.dialog.general.referenceInputSpaceSubstitution": {
 					"type": "string",
 					"enum": [
 						"None",
@@ -1835,22 +1835,22 @@
 					"default": "None",
 					"description": "%config.dialog.general.referenceInputSpaceSubstitution.description%"
 				},
-				"git-map.dialog.merge.noCommit": {
+				"gitnext.dialog.merge.noCommit": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.merge.noCommit.description%"
 				},
-				"git-map.dialog.merge.noFastForward": {
+				"gitnext.dialog.merge.noFastForward": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.dialog.merge.noFastForward.description%"
 				},
-				"git-map.dialog.merge.squashCommits": {
+				"gitnext.dialog.merge.squashCommits": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.merge.squashCommits.description%"
 				},
-				"git-map.dialog.merge.squashMessageFormat": {
+				"gitnext.dialog.merge.squashMessageFormat": {
 					"type": "string",
 					"enum": [
 						"Default",
@@ -1863,22 +1863,22 @@
 					"default": "Default",
 					"description": "%config.dialog.merge.squashMessageFormat.description%"
 				},
-				"git-map.dialog.popStash.reinstateIndex": {
+				"gitnext.dialog.popStash.reinstateIndex": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.popStash.reinstateIndex.description%"
 				},
-				"git-map.dialog.pullBranch.noFastForward": {
+				"gitnext.dialog.pullBranch.noFastForward": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.pullBranch.noFastForward.description%"
 				},
-				"git-map.dialog.pullBranch.squashCommits": {
+				"gitnext.dialog.pullBranch.squashCommits": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.pullBranch.squashCommits.description%"
 				},
-				"git-map.dialog.pullBranch.squashMessageFormat": {
+				"gitnext.dialog.pullBranch.squashMessageFormat": {
 					"type": "string",
 					"enum": [
 						"Default",
@@ -1891,17 +1891,17 @@
 					"default": "Default",
 					"description": "%config.dialog.pullBranch.squashMessageFormat.description%"
 				},
-				"git-map.dialog.rebase.ignoreDate": {
+				"gitnext.dialog.rebase.ignoreDate": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.dialog.rebase.ignoreDate.description%"
 				},
-				"git-map.dialog.rebase.launchInteractiveRebase": {
+				"gitnext.dialog.rebase.launchInteractiveRebase": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.dialog.rebase.launchInteractiveRebase.description%"
 				},
-				"git-map.dialog.resetCurrentBranchToCommit.mode": {
+				"gitnext.dialog.resetCurrentBranchToCommit.mode": {
 					"type": "string",
 					"enum": [
 						"Soft",
@@ -1916,7 +1916,7 @@
 					"default": "Mixed",
 					"description": "%config.dialog.resetCurrentBranchToCommit.mode.description%"
 				},
-				"git-map.dialog.resetUncommittedChanges.mode": {
+				"gitnext.dialog.resetUncommittedChanges.mode": {
 					"type": "string",
 					"enum": [
 						"Mixed",
@@ -1929,21 +1929,21 @@
 					"default": "Mixed",
 					"description": "%config.dialog.resetUncommittedChanges.mode.description%"
 				},
-				"git-map.dialog.stashUncommittedChanges.includeUntracked": {
+				"gitnext.dialog.stashUncommittedChanges.includeUntracked": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.dialog.stashUncommittedChanges.includeUntracked.description%"
 				},
-				"git-map.diff.hideUnchangedRegions": {
+				"gitnext.diff.hideUnchangedRegions": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.diff.hideUnchangedRegions.description%"
 				},
-				"git-map.editorContextMenu": {
+				"gitnext.editorContextMenu": {
 					"type": "object",
 					"default": {
 						"viewLineHistory": "Submenu",
-						"viewLineHistoryInGitMap": "Submenu",
+						"viewLineHistoryInGitNext": "Submenu",
 						"viewFileHistory": "Submenu",
 						"visualFileHistory": "Submenu",
 						"toggleFileBlame": "Submenu",
@@ -1967,7 +1967,7 @@
 							],
 							"description": "%config.editorContextMenu.viewLineHistory%"
 						},
-						"viewLineHistoryInGitMap": {
+						"viewLineHistoryInGitNext": {
 							"type": "string",
 							"enum": [
 								"Submenu",
@@ -1979,7 +1979,7 @@
 								"%config.editorContextMenu.contextMenu%",
 								"%config.editorContextMenu.hidden%"
 							],
-							"description": "%config.editorContextMenu.viewLineHistoryInGitMap%"
+							"description": "%config.editorContextMenu.viewLineHistoryInGitNext%"
 						},
 						"viewFileHistory": {
 							"type": "string",
@@ -2083,18 +2083,18 @@
 					"additionalProperties": false,
 					"markdownDescription": "%config.editorContextMenu.markdownDescription%"
 				},
-				"git-map.enhancedAccessibility": {
+				"gitnext.enhancedAccessibility": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.enhancedAccessibility.description%"
 				},
-				"git-map.fileEncoding": {
+				"gitnext.fileEncoding": {
 					"type": "string",
 					"default": "utf8",
 					"markdownDescription": "%config.fileEncoding.markdownDescription%",
 					"scope": "resource"
 				},
-				"git-map.graph.colourPreset": {
+				"gitnext.graph.colourPreset": {
 					"type": "string",
 					"enum": [
 						"Default",
@@ -2115,7 +2115,7 @@
 					"default": "Default",
 					"description": "%config.graph.colourPreset.description%"
 				},
-				"git-map.graph.colours": {
+				"gitnext.graph.colours": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -2138,22 +2138,22 @@
 					],
 					"description": "%config.graph.colours.description%"
 				},
-				"git-map.graph.minimap": {
+				"gitnext.graph.minimap": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.minimap.description%"
 				},
-				"git-map.graph.freezeColumnHeaders": {
+				"gitnext.graph.freezeColumnHeaders": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.freezeColumnHeaders.description%"
 				},
-				"git-map.graph.freezeFooter": {
+				"gitnext.graph.freezeFooter": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.freezeFooter.description%"
 				},
-				"git-map.graph.density": {
+				"gitnext.graph.density": {
 					"type": "string",
 					"enum": [
 						"Comfortable",
@@ -2166,7 +2166,7 @@
 					"default": "Comfortable",
 					"description": "%config.graph.density.description%"
 				},
-				"git-map.graph.nodeStyle": {
+				"gitnext.graph.nodeStyle": {
 					"type": "string",
 					"enum": [
 						"Dot",
@@ -2179,7 +2179,7 @@
 					"default": "Dot",
 					"description": "%config.graph.nodeStyle.description%"
 				},
-				"git-map.graph.style": {
+				"gitnext.graph.style": {
 					"type": "string",
 					"enum": [
 						"rounded",
@@ -2192,7 +2192,7 @@
 					"default": "rounded",
 					"description": "%config.graph.style.description%"
 				},
-				"git-map.graph.uncommittedChanges": {
+				"gitnext.graph.uncommittedChanges": {
 					"type": "string",
 					"enum": [
 						"Open Circle at the Uncommitted Changes",
@@ -2205,18 +2205,18 @@
 					"default": "Open Circle at the Uncommitted Changes",
 					"description": "%config.graph.uncommittedChanges.description%"
 				},
-				"git-map.integratedTerminalShell": {
+				"gitnext.integratedTerminalShell": {
 					"type": "string",
 					"default": "",
 					"description": "%config.integratedTerminalShell.description%",
 					"scope": "machine"
 				},
-				"git-map.integrations.pullRequestStatus.enabled": {
+				"gitnext.integrations.pullRequestStatus.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.integrations.pullRequestStatus.enabled.description%"
 				},
-				"git-map.keyboardShortcut.find": {
+				"gitnext.keyboardShortcut.find": {
 					"type": "string",
 					"enum": [
 						"UNASSIGNED",
@@ -2250,7 +2250,7 @@
 					"default": "CTRL/CMD + F",
 					"description": "%config.keyboardShortcut.find.description%"
 				},
-				"git-map.keyboardShortcut.refresh": {
+				"gitnext.keyboardShortcut.refresh": {
 					"type": "string",
 					"enum": [
 						"UNASSIGNED",
@@ -2284,7 +2284,7 @@
 					"default": "CTRL/CMD + R",
 					"description": "%config.keyboardShortcut.refresh.description%"
 				},
-				"git-map.keyboardShortcut.scrollToHead": {
+				"gitnext.keyboardShortcut.scrollToHead": {
 					"type": "string",
 					"enum": [
 						"UNASSIGNED",
@@ -2318,7 +2318,7 @@
 					"default": "CTRL/CMD + H",
 					"description": "%config.keyboardShortcut.scrollToHead.description%"
 				},
-				"git-map.keyboardShortcut.scrollToStash": {
+				"gitnext.keyboardShortcut.scrollToStash": {
 					"type": "string",
 					"enum": [
 						"UNASSIGNED",
@@ -2352,7 +2352,7 @@
 					"default": "CTRL/CMD + S",
 					"description": "%config.keyboardShortcut.scrollToStash.description%"
 				},
-				"git-map.language": {
+				"gitnext.language": {
 					"type": "string",
 					"enum": [
 						"Auto",
@@ -2367,12 +2367,12 @@
 					"default": "Auto",
 					"description": "%config.language.description%"
 				},
-				"git-map.lineHistory.followCursor": {
+				"gitnext.lineHistory.followCursor": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.lineHistory.followCursor.description%"
 				},
-				"git-map.lineHistory.location": {
+				"gitnext.lineHistory.location": {
 					"type": "string",
 					"enum": [
 						"Drawer",
@@ -2385,17 +2385,17 @@
 					"default": "Drawer",
 					"description": "%config.lineHistory.location.description%"
 				},
-				"git-map.markdown": {
+				"gitnext.markdown": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.markdown.description%"
 				},
-				"git-map.maxDepthOfRepoSearch": {
+				"gitnext.maxDepthOfRepoSearch": {
 					"type": "number",
 					"default": 0,
 					"description": "%config.maxDepthOfRepoSearch.description%"
 				},
-				"git-map.openNewTabEditorGroup": {
+				"gitnext.openNewTabEditorGroup": {
 					"type": "string",
 					"enum": [
 						"Active",
@@ -2426,12 +2426,12 @@
 					"default": "Active",
 					"description": "%config.openNewTabEditorGroup.description%"
 				},
-				"git-map.openToTheRepoOfTheActiveTextEditorDocument": {
+				"gitnext.openToTheRepoOfTheActiveTextEditorDocument": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.openToTheRepoOfTheActiveTextEditorDocument.description%"
 				},
-				"git-map.referenceLabels.alignment": {
+				"gitnext.referenceLabels.alignment": {
 					"type": "string",
 					"enum": [
 						"Normal",
@@ -2448,42 +2448,42 @@
 					"default": "Branches & Tags (in a separate column)",
 					"description": "%config.referenceLabels.alignment.description%"
 				},
-				"git-map.referenceLabels.combineLocalAndRemoteBranchLabels": {
+				"gitnext.referenceLabels.combineLocalAndRemoteBranchLabels": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.referenceLabels.combineLocalAndRemoteBranchLabels.description%"
 				},
-				"git-map.repository.commits.fetchAvatars": {
+				"gitnext.repository.commits.fetchAvatars": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.commits.fetchAvatars.description%"
 				},
-				"git-map.repository.commits.initialLoad": {
+				"gitnext.repository.commits.initialLoad": {
 					"type": "number",
 					"default": 300,
 					"description": "%config.repository.commits.initialLoad.description%"
 				},
-				"git-map.repository.commits.loadMore": {
+				"gitnext.repository.commits.loadMore": {
 					"type": "number",
 					"default": 100,
 					"description": "%config.repository.commits.loadMore.description%"
 				},
-				"git-map.repository.commits.loadMoreAutomatically": {
+				"gitnext.repository.commits.loadMoreAutomatically": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.commits.loadMoreAutomatically.description%"
 				},
-				"git-map.repository.commits.mute.commitsThatAreNotAncestorsOfHead": {
+				"gitnext.repository.commits.mute.commitsThatAreNotAncestorsOfHead": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.commits.mute.commitsThatAreNotAncestorsOfHead.description%"
 				},
-				"git-map.repository.commits.mute.mergeCommits": {
+				"gitnext.repository.commits.mute.mergeCommits": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.commits.mute.mergeCommits.description%"
 				},
-				"git-map.repository.commits.order": {
+				"gitnext.repository.commits.order": {
 					"type": "string",
 					"enum": [
 						"date",
@@ -2498,37 +2498,37 @@
 					"default": "date",
 					"markdownDescription": "%config.repository.commits.order.markdownDescription%"
 				},
-				"git-map.repository.commits.showSignatureStatus": {
+				"gitnext.repository.commits.showSignatureStatus": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.commits.showSignatureStatus.description%"
 				},
-				"git-map.repository.fetchAndPrune": {
+				"gitnext.repository.fetchAndPrune": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.fetchAndPrune.description%"
 				},
-				"git-map.repository.fetchAndPruneTags": {
+				"gitnext.repository.fetchAndPruneTags": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.fetchAndPruneTags.description%"
 				},
-				"git-map.repository.includeCommitsMentionedByReflogs": {
+				"gitnext.repository.includeCommitsMentionedByReflogs": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.includeCommitsMentionedByReflogs.description%"
 				},
-				"git-map.repository.onLoad.scrollToHead": {
+				"gitnext.repository.onLoad.scrollToHead": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.onLoad.scrollToHead.description%"
 				},
-				"git-map.repository.onLoad.showCheckedOutBranch": {
+				"gitnext.repository.onLoad.showCheckedOutBranch": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.onLoad.showCheckedOutBranch.description%"
 				},
-				"git-map.repository.onLoad.showSpecificBranches": {
+				"gitnext.repository.onLoad.showSpecificBranches": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -2537,62 +2537,62 @@
 					"default": [],
 					"markdownDescription": "%config.repository.onLoad.showSpecificBranches.markdownDescription%"
 				},
-				"git-map.repository.onlyFollowFirstParent": {
+				"gitnext.repository.onlyFollowFirstParent": {
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "%config.repository.onlyFollowFirstParent.markdownDescription%"
 				},
-				"git-map.repository.showCommitsOnlyReferencedByTags": {
+				"gitnext.repository.showCommitsOnlyReferencedByTags": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showCommitsOnlyReferencedByTags.description%"
 				},
-				"git-map.repository.showRemoteBranches": {
+				"gitnext.repository.showRemoteBranches": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showRemoteBranches.description%"
 				},
-				"git-map.repository.showRemoteHeads": {
+				"gitnext.repository.showRemoteHeads": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showRemoteHeads.description%"
 				},
-				"git-map.repository.showStashes": {
+				"gitnext.repository.showStashes": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showStashes.description%"
 				},
-				"git-map.repository.showTags": {
+				"gitnext.repository.showTags": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showTags.description%"
 				},
-				"git-map.repository.showUncommittedChanges": {
+				"gitnext.repository.showUncommittedChanges": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showUncommittedChanges.description%"
 				},
-				"git-map.repository.showUntrackedFiles": {
+				"gitnext.repository.showUntrackedFiles": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.repository.showUntrackedFiles.description%"
 				},
-				"git-map.repository.sign.commits": {
+				"gitnext.repository.sign.commits": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.sign.commits.description%"
 				},
-				"git-map.repository.sign.tags": {
+				"gitnext.repository.sign.tags": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.repository.sign.tags.description%"
 				},
-				"git-map.repository.useMailmap": {
+				"gitnext.repository.useMailmap": {
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "%config.repository.useMailmap.markdownDescription%"
 				},
-				"git-map.repositoryDropdownOrder": {
+				"gitnext.repositoryDropdownOrder": {
 					"type": "string",
 					"enum": [
 						"Full Path",
@@ -2607,17 +2607,17 @@
 					"default": "Workspace Full Path",
 					"description": "%config.repositoryDropdownOrder.description%"
 				},
-				"git-map.retainContextWhenHidden": {
+				"gitnext.retainContextWhenHidden": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.retainContextWhenHidden.description%"
 				},
-				"git-map.showStatusBarItem": {
+				"gitnext.showStatusBarItem": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.showStatusBarItem.description%"
 				},
-				"git-map.sourceCodeProviderIntegrationLocation": {
+				"gitnext.sourceCodeProviderIntegrationLocation": {
 					"type": "string",
 					"enum": [
 						"Inline",
@@ -2630,7 +2630,7 @@
 					"default": "Inline",
 					"description": "%config.sourceCodeProviderIntegrationLocation.description%"
 				},
-				"git-map.statusBarItemDisplay": {
+				"gitnext.statusBarItemDisplay": {
 					"type": "string",
 					"enum": [
 						"Icon & Text",
@@ -2645,7 +2645,7 @@
 					"default": "Icon & Text",
 					"description": "%config.statusBarItemDisplay.description%"
 				},
-				"git-map.tabIconColourTheme": {
+				"gitnext.tabIconColourTheme": {
 					"type": "string",
 					"enum": [
 						"colour",
@@ -2658,7 +2658,7 @@
 					"default": "colour",
 					"description": "%config.tabIconColourTheme.description%"
 				},
-				"git-map.ui.iconColorStyle": {
+				"gitnext.ui.iconColorStyle": {
 					"type": "string",
 					"enum": [
 						"monochrome",
@@ -2671,28 +2671,28 @@
 					"default": "monochrome",
 					"description": "%config.ui.iconColorStyle.description%"
 				},
-				"git-map.autoCenterCommitDetailsView": {
+				"gitnext.autoCenterCommitDetailsView": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.autoCenterCommitDetailsView.description%",
 					"deprecationMessage": "%config.autoCenterCommitDetailsView.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.autoCenterCommitDetailsView.markdownDeprecationMessage%"
 				},
-				"git-map.combineLocalAndRemoteBranchLabels": {
+				"gitnext.combineLocalAndRemoteBranchLabels": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.combineLocalAndRemoteBranchLabels.description%",
 					"deprecationMessage": "%config.combineLocalAndRemoteBranchLabels.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.combineLocalAndRemoteBranchLabels.markdownDeprecationMessage%"
 				},
-				"git-map.commitDetailsViewFileTreeCompactFolders": {
+				"gitnext.commitDetailsViewFileTreeCompactFolders": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.commitDetailsViewFileTreeCompactFolders.description%",
 					"deprecationMessage": "%config.commitDetailsViewFileTreeCompactFolders.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.commitDetailsViewFileTreeCompactFolders.markdownDeprecationMessage%"
 				},
-				"git-map.commitDetailsViewLocation": {
+				"gitnext.commitDetailsViewLocation": {
 					"type": "string",
 					"enum": [
 						"Inline",
@@ -2707,7 +2707,7 @@
 					"deprecationMessage": "%config.commitDetailsViewLocation.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.commitDetailsViewLocation.markdownDeprecationMessage%"
 				},
-				"git-map.commitOrdering": {
+				"gitnext.commitOrdering": {
 					"type": "string",
 					"enum": [
 						"date",
@@ -2724,7 +2724,7 @@
 					"deprecationMessage": "%config.commitOrdering.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.commitOrdering.markdownDeprecationMessage%"
 				},
-				"git-map.dateFormat": {
+				"gitnext.dateFormat": {
 					"type": "string",
 					"enum": [
 						"Date & Time",
@@ -2745,7 +2745,7 @@
 					"deprecationMessage": "%config.dateFormat.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.dateFormat.markdownDeprecationMessage%"
 				},
-				"git-map.dateType": {
+				"gitnext.dateType": {
 					"type": "string",
 					"enum": [
 						"Author Date",
@@ -2760,7 +2760,7 @@
 					"deprecationMessage": "%config.dateType.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.dateType.markdownDeprecationMessage%"
 				},
-				"git-map.defaultFileViewType": {
+				"gitnext.defaultFileViewType": {
 					"type": "string",
 					"enum": [
 						"File Tree",
@@ -2775,21 +2775,21 @@
 					"deprecationMessage": "%config.defaultFileViewType.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.defaultFileViewType.markdownDeprecationMessage%"
 				},
-				"git-map.fetchAndPrune": {
+				"gitnext.fetchAndPrune": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.fetchAndPrune.description%",
 					"deprecationMessage": "%config.fetchAndPrune.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.fetchAndPrune.markdownDeprecationMessage%"
 				},
-				"git-map.fetchAvatars": {
+				"gitnext.fetchAvatars": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.fetchAvatars.description%",
 					"deprecationMessage": "%config.fetchAvatars.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.fetchAvatars.markdownDeprecationMessage%"
 				},
-				"git-map.graphColours": {
+				"gitnext.graphColours": {
 					"type": "array",
 					"items": {
 						"type": "string",
@@ -2814,7 +2814,7 @@
 					"deprecationMessage": "%config.graphColours.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.graphColours.markdownDeprecationMessage%"
 				},
-				"git-map.graphStyle": {
+				"gitnext.graphStyle": {
 					"type": "string",
 					"enum": [
 						"rounded",
@@ -2829,56 +2829,56 @@
 					"deprecationMessage": "%config.graphStyle.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.graphStyle.markdownDeprecationMessage%"
 				},
-				"git-map.includeCommitsMentionedByReflogs": {
+				"gitnext.includeCommitsMentionedByReflogs": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.includeCommitsMentionedByReflogs.description%",
 					"deprecationMessage": "%config.includeCommitsMentionedByReflogs.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.includeCommitsMentionedByReflogs.markdownDeprecationMessage%"
 				},
-				"git-map.initialLoadCommits": {
+				"gitnext.initialLoadCommits": {
 					"type": "number",
 					"default": 300,
 					"description": "%config.initialLoadCommits.description%",
 					"deprecationMessage": "%config.initialLoadCommits.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.initialLoadCommits.markdownDeprecationMessage%"
 				},
-				"git-map.loadMoreCommits": {
+				"gitnext.loadMoreCommits": {
 					"type": "number",
 					"default": 100,
 					"description": "%config.loadMoreCommits.description%",
 					"deprecationMessage": "%config.loadMoreCommits.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.loadMoreCommits.markdownDeprecationMessage%"
 				},
-				"git-map.loadMoreCommitsAutomatically": {
+				"gitnext.loadMoreCommitsAutomatically": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.loadMoreCommitsAutomatically.description%",
 					"deprecationMessage": "%config.loadMoreCommitsAutomatically.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.loadMoreCommitsAutomatically.markdownDeprecationMessage%"
 				},
-				"git-map.muteCommitsThatAreNotAncestorsOfHead": {
+				"gitnext.muteCommitsThatAreNotAncestorsOfHead": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.muteCommitsThatAreNotAncestorsOfHead.description%",
 					"deprecationMessage": "%config.muteCommitsThatAreNotAncestorsOfHead.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.muteCommitsThatAreNotAncestorsOfHead.markdownDeprecationMessage%"
 				},
-				"git-map.muteMergeCommits": {
+				"gitnext.muteMergeCommits": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.muteMergeCommits.description%",
 					"deprecationMessage": "%config.muteMergeCommits.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.muteMergeCommits.markdownDeprecationMessage%"
 				},
-				"git-map.onlyFollowFirstParent": {
+				"gitnext.onlyFollowFirstParent": {
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "%config.onlyFollowFirstParent.markdownDescription%",
 					"deprecationMessage": "%config.onlyFollowFirstParent.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.onlyFollowFirstParent.markdownDeprecationMessage%"
 				},
-				"git-map.openDiffTabLocation": {
+				"gitnext.openDiffTabLocation": {
 					"type": "string",
 					"enum": [
 						"Active",
@@ -2911,14 +2911,14 @@
 					"deprecationMessage": "%config.openDiffTabLocation.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.openDiffTabLocation.markdownDeprecationMessage%"
 				},
-				"git-map.openRepoToHead": {
+				"gitnext.openRepoToHead": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.openRepoToHead.description%",
 					"deprecationMessage": "%config.openRepoToHead.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.openRepoToHead.markdownDeprecationMessage%"
 				},
-				"git-map.referenceLabelAlignment": {
+				"gitnext.referenceLabelAlignment": {
 					"type": "string",
 					"enum": [
 						"Normal",
@@ -2935,49 +2935,49 @@
 					"deprecationMessage": "%config.referenceLabelAlignment.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.referenceLabelAlignment.markdownDeprecationMessage%"
 				},
-				"git-map.showCommitsOnlyReferencedByTags": {
+				"gitnext.showCommitsOnlyReferencedByTags": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.showCommitsOnlyReferencedByTags.description%",
 					"deprecationMessage": "%config.showCommitsOnlyReferencedByTags.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showCommitsOnlyReferencedByTags.markdownDeprecationMessage%"
 				},
-				"git-map.showCurrentBranchByDefault": {
+				"gitnext.showCurrentBranchByDefault": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.showCurrentBranchByDefault.description%",
 					"deprecationMessage": "%config.showCurrentBranchByDefault.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showCurrentBranchByDefault.markdownDeprecationMessage%"
 				},
-				"git-map.showSignatureStatus": {
+				"gitnext.showSignatureStatus": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.showSignatureStatus.description%",
 					"deprecationMessage": "%config.showSignatureStatus.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showSignatureStatus.markdownDeprecationMessage%"
 				},
-				"git-map.showTags": {
+				"gitnext.showTags": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.showTags.description%",
 					"deprecationMessage": "%config.showTags.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showTags.markdownDeprecationMessage%"
 				},
-				"git-map.showUncommittedChanges": {
+				"gitnext.showUncommittedChanges": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.showUncommittedChanges.description%",
 					"deprecationMessage": "%config.showUncommittedChanges.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showUncommittedChanges.markdownDeprecationMessage%"
 				},
-				"git-map.showUntrackedFiles": {
+				"gitnext.showUntrackedFiles": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.showUntrackedFiles.description%",
 					"deprecationMessage": "%config.showUntrackedFiles.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.showUntrackedFiles.markdownDeprecationMessage%"
 				},
-				"git-map.agents.default": {
+				"gitnext.agents.default": {
 					"type": "string",
 					"enum": [
 						"",
@@ -2990,269 +2990,269 @@
 					"default": "",
 					"description": "%config.agents.default.description%"
 				},
-				"git-map.graph.overviewBar.enabled": {
+				"gitnext.graph.overviewBar.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.overviewBar.enabled.description%"
 				},
-				"git-map.graph.maxVisibleRefsPerCommit": {
+				"gitnext.graph.maxVisibleRefsPerCommit": {
 					"type": "number",
 					"default": 0,
 					"description": "%config.graph.maxVisibleRefsPerCommit.description%"
 				},
-				"git-map.graph.shortcuts.overrides": {
+				"gitnext.graph.shortcuts.overrides": {
 					"type": "object",
 					"default": {},
 					"description": "%config.graph.shortcuts.overrides.description%"
 				},
-				"git-map.views.scm.grouped.defaultSection": {
+				"gitnext.views.scm.grouped.defaultSection": {
 					"type": "string",
 					"default": "commits",
 					"description": "%config.views.scm.grouped.defaultSection.description%"
 				},
-				"git-map.views.commits.labelFormat": {
+				"gitnext.views.commits.labelFormat": {
 					"type": "string",
 					"default": "${message}",
 					"description": "%config.views.commits.labelFormat.description%"
 				},
-				"git-map.views.commits.descriptionFormat": {
+				"gitnext.views.commits.descriptionFormat": {
 					"type": "string",
 					"default": "${author, }${agoOrDate}",
 					"description": "%config.views.commits.descriptionFormat.description%"
 				},
-				"git-map.views.stashes.labelFormat": {
+				"gitnext.views.stashes.labelFormat": {
 					"type": "string",
 					"default": "${message}",
 					"description": "%config.views.stashes.labelFormat.description%"
 				},
-				"git-map.views.stashes.descriptionFormat": {
+				"gitnext.views.stashes.descriptionFormat": {
 					"type": "string",
 					"default": "${agoOrDate}",
 					"description": "%config.views.stashes.descriptionFormat.description%"
 				},
-				"git-map.views.files.labelFormat": {
+				"gitnext.views.files.labelFormat": {
 					"type": "string",
 					"default": "${file}",
 					"description": "%config.views.files.labelFormat.description%"
 				},
-				"git-map.views.files.descriptionFormat": {
+				"gitnext.views.files.descriptionFormat": {
 					"type": "string",
 					"default": "${directory}",
 					"description": "%config.views.files.descriptionFormat.description%"
 				},
-				"git-map.useMailmap": {
+				"gitnext.useMailmap": {
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "%config.useMailmap.markdownDescription%",
 					"deprecationMessage": "%config.useMailmap.deprecationMessage%",
 					"markdownDeprecationMessage": "%config.useMailmap.markdownDeprecationMessage%"
 				},
-				"git-map.menus.editorGutter.enabled": {
+				"gitnext.menus.editorGutter.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGutter.enabled.description%"
 				},
-				"git-map.menus.editorGroup.conflictAssistant": {
+				"gitnext.menus.editorGroup.conflictAssistant": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.conflictAssistant.description%"
 				},
-				"git-map.menus.editorGroup.diffMode": {
+				"gitnext.menus.editorGroup.diffMode": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.diffMode.description%"
 				},
-				"git-map.menus.editorGroup.fileAnnotations": {
+				"gitnext.menus.editorGroup.fileAnnotations": {
 					"type": "boolean",
 					"default": false,
 					"description": "%config.menus.editorGroup.fileAnnotations.description%"
 				},
-				"git-map.menus.editorGroup.openFile": {
+				"gitnext.menus.editorGroup.openFile": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.openFile.description%"
 				},
-				"git-map.menus.editorGroup.revisionNavigation": {
+				"gitnext.menus.editorGroup.revisionNavigation": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.revisionNavigation.description%"
 				},
-				"git-map.menus.editorGroup.timeMachine": {
+				"gitnext.menus.editorGroup.timeMachine": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGroup.timeMachine.description%"
 				},
-				"git-map.menus.editorGutter.lineHistory": {
+				"gitnext.menus.editorGutter.lineHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGutter.lineHistory.description%"
 				},
-				"git-map.menus.editorGutter.remote": {
+				"gitnext.menus.editorGutter.remote": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorGutter.remote.description%"
 				},
-				"git-map.menus.editorTab.fileHistory": {
+				"gitnext.menus.editorTab.fileHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorTab.fileHistory.description%"
 				},
-				"git-map.menus.editorTab.timeMachine": {
+				"gitnext.menus.editorTab.timeMachine": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorTab.timeMachine.description%"
 				},
-				"git-map.menus.editorTab.visualHistory": {
+				"gitnext.menus.editorTab.visualHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.editorTab.visualHistory.description%"
 				},
-				"git-map.menus.explorer.fileHistory": {
+				"gitnext.menus.explorer.fileHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.fileHistory.description%"
 				},
-				"git-map.menus.explorer.folderHistory": {
+				"gitnext.menus.explorer.folderHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.folderHistory.description%"
 				},
-				"git-map.menus.explorer.removeFromHistory": {
+				"gitnext.menus.explorer.removeFromHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.removeFromHistory.description%"
 				},
-				"git-map.menus.explorer.timeMachine": {
+				"gitnext.menus.explorer.timeMachine": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.timeMachine.description%"
 				},
-				"git-map.menus.explorer.visualHistory": {
+				"gitnext.menus.explorer.visualHistory": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.explorer.visualHistory.description%"
 				},
-				"git-map.menus.scm.conflictAssistant": {
+				"gitnext.menus.scm.conflictAssistant": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.conflictAssistant.description%"
 				},
-				"git-map.menus.scm.explainChanges": {
+				"gitnext.menus.scm.explainChanges": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.explainChanges.description%"
 				},
-				"git-map.menus.scm.generateCommitMessage": {
+				"gitnext.menus.scm.generateCommitMessage": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.generateCommitMessage.description%"
 				},
-				"git-map.menus.scm.reflogExplorer": {
+				"gitnext.menus.scm.reflogExplorer": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.reflogExplorer.description%"
 				},
-				"git-map.menus.scm.reviewChanges": {
+				"gitnext.menus.scm.reviewChanges": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.reviewChanges.description%"
 				},
-				"git-map.menus.scm.view": {
+				"gitnext.menus.scm.view": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.menus.scm.view.description%"
 				},
-				"git-map.fileAnnotations.command": {
+				"gitnext.fileAnnotations.command": {
 					"type": "string",
 					"enum": ["submenu", "blame", "heatmap", "changes"],
 					"enumDescriptions": ["%config.fileAnnotations.command.enumDescriptions.0%", "%config.fileAnnotations.command.enumDescriptions.1%", "%config.fileAnnotations.command.enumDescriptions.2%", "%config.fileAnnotations.command.enumDescriptions.3%"],
 					"default": "submenu",
 					"description": "%config.fileAnnotations.command.description%"
 				},
-				"git-map.defaultDateFormat": {
+				"gitnext.defaultDateFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.defaultDateFormat.description%"
 				},
-				"git-map.defaultDateShortFormat": {
+				"gitnext.defaultDateShortFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.defaultDateShortFormat.description%"
 				},
-				"git-map.defaultTimeFormat": {
+				"gitnext.defaultTimeFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.defaultTimeFormat.description%"
 				},
-				"git-map.defaultDateLocale": {
+				"gitnext.defaultDateLocale": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.defaultDateLocale.description%"
 				},
-				"git-map.blame.currentLine.useUncommittedFormat": {
+				"gitnext.blame.currentLine.useUncommittedFormat": {
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "%config.blame.currentLine.useUncommittedFormat.description%"
 				},
-				"git-map.blame.statusBar.tooltipFormat": {
+				"gitnext.blame.statusBar.tooltipFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.blame.statusBar.tooltipFormat.description%"
 				},
-				"git-map.codeLens.dateFormat": {
+				"gitnext.codeLens.dateFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.codeLens.dateFormat.description%"
 				},
-				"git-map.hovers.annotations.over": {
+				"gitnext.hovers.annotations.over": {
 					"type": "string",
 					"enum": ["line", "annotation"],
 					"enumDescriptions": ["%config.hovers.annotations.over.enumDescriptions.0%", "%config.hovers.annotations.over.enumDescriptions.1%"],
 					"default": "line",
 					"description": "%config.hovers.annotations.over.description%"
 				},
-				"git-map.hovers.annotations.details": {
+				"gitnext.hovers.annotations.details": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.hovers.annotations.details.description%"
 				},
-				"git-map.launchpad.indicator.icon": {
+				"gitnext.launchpad.indicator.icon": {
 					"type": "string",
 					"enum": ["default", "group"],
 					"enumDescriptions": ["%config.launchpad.indicator.icon.enumDescriptions.0%", "%config.launchpad.indicator.icon.enumDescriptions.1%"],
 					"default": "default",
 					"description": "%config.launchpad.indicator.icon.description%"
 				},
-				"git-map.launchpad.indicator.label": {
+				"gitnext.launchpad.indicator.label": {
 					"type": "string",
 					"enum": ["false", "item", "counts"],
 					"enumDescriptions": ["%config.launchpad.indicator.label.enumDescriptions.0%", "%config.launchpad.indicator.label.enumDescriptions.1%", "%config.launchpad.indicator.label.enumDescriptions.2%"],
 					"default": "item",
 					"description": "%config.launchpad.indicator.label.description%"
 				},
-				"git-map.launchpad.indicator.polling.enabled": {
+				"gitnext.launchpad.indicator.polling.enabled": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.launchpad.indicator.polling.enabled.description%"
 				},
-				"git-map.terminalLinks.showIn": {
+				"gitnext.terminalLinks.showIn": {
 					"type": "string",
 					"enum": ["graph", "inspect", "quickpick"],
 					"enumDescriptions": ["%config.terminalLinks.showIn.enumDescriptions.0%", "%config.terminalLinks.showIn.enumDescriptions.1%", "%config.terminalLinks.showIn.enumDescriptions.2%"],
 					"default": "graph",
 					"description": "%config.terminalLinks.showIn.description%"
 				},
-				"git-map.views.commits.tooltipFormat": {
+				"gitnext.views.commits.tooltipFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.views.commits.tooltipFormat.description%"
 				},
-				"git-map.views.stashes.tooltipFormat": {
+				"gitnext.views.stashes.tooltipFormat": {
 					"type": "string",
 					"default": "",
 					"markdownDescription": "%config.views.stashes.tooltipFormat.description%"
 				},
-				"git-map.graph.showUpstreamStatus": {
+				"gitnext.graph.showUpstreamStatus": {
 					"type": "boolean",
 					"default": true,
 					"description": "%config.graph.showUpstreamStatus.description%"
@@ -3262,477 +3262,477 @@
 		"menus": {
 			"commandPalette": [
 				{
-					"command": "git-map.viewFolderHistory",
+					"command": "gitnext.viewFolderHistory",
 					"when": "false"
 				},
 				{
-					"command": "git-map.visualFolderHistory",
+					"command": "gitnext.visualFolderHistory",
 					"when": "false"
 				},
 				{
-					"command": "git-map.openFile",
-					"when": "isInDiffEditor && resourceScheme == git-map && git-map:codiconsSupported"
+					"command": "gitnext.openFile",
+					"when": "isInDiffEditor && resourceScheme == gitnext && gitnext:codiconsSupported"
 				},
 				{
-					"command": "git-map.viewFileHistory",
+					"command": "gitnext.viewFileHistory",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.viewLineHistory",
+					"command": "gitnext.viewLineHistory",
 					"when": "editorIsOpen && resourceScheme == file"
 				},
 				{
-					"command": "git-map.visualFileHistory",
+					"command": "gitnext.visualFileHistory",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.viewCommitInGitMap",
+					"command": "gitnext.viewCommitInGitNext",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.close",
+					"command": "gitnext.lineHistory.close",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.openChanges",
+					"command": "gitnext.lineHistory.openChanges",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.openBefore",
+					"command": "gitnext.lineHistory.openBefore",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.viewCommit",
+					"command": "gitnext.lineHistory.viewCommit",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.copyRemoteLink",
+					"command": "gitnext.lineHistory.copyRemoteLink",
 					"when": "false"
 				},
 				{
-					"command": "git-map.lineHistory.openInGitMap",
+					"command": "gitnext.lineHistory.openInGitNext",
 					"when": "false"
 				},
 				{
-					"command": "git-map.openLineChanges",
+					"command": "gitnext.openLineChanges",
 					"when": "false"
 				},
 				{
-					"command": "git-map.copyRemoteLink",
+					"command": "gitnext.copyRemoteLink",
 					"when": "false"
 				},
 				{
-					"command": "git-map.copyRemoteLinkToLines",
+					"command": "gitnext.copyRemoteLinkToLines",
 					"when": "editorIsOpen && resourceScheme == file"
 				},
 				{
-					"command": "git-map.openLinesOnRemote",
+					"command": "gitnext.openLinesOnRemote",
 					"when": "editorIsOpen && resourceScheme == file"
 				},
 				{
-					"command": "git-map.toggleFileBlame",
+					"command": "gitnext.toggleFileBlame",
 					"when": "editorIsOpen && resourceScheme == file"
 				},
 				{
-					"command": "git-map.openPreviousRevision",
-					"when": "resourceScheme == git-map || resourceScheme == file"
+					"command": "gitnext.openPreviousRevision",
+					"when": "resourceScheme == gitnext || resourceScheme == file"
 				},
 				{
-					"command": "git-map.openNextRevision",
-					"when": "resourceScheme == git-map || resourceScheme == file"
+					"command": "gitnext.openNextRevision",
+					"when": "resourceScheme == gitnext || resourceScheme == file"
 				},
 				{
-					"command": "git-map.escape",
+					"command": "gitnext.escape",
 					"when": "false"
 				},
 				{
-					"command": "git-map.diff.showChangesOnly",
+					"command": "gitnext.diff.showChangesOnly",
 					"when": "!config.diffEditor.hideUnchangedRegions.enabled"
 				},
 				{
-					"command": "git-map.diff.showFullFile",
+					"command": "gitnext.diff.showFullFile",
 					"when": "config.diffEditor.hideUnchangedRegions.enabled"
 				}
 			],
 			"editor/context": [
 				{
-					"submenu": "git-map.editorContext",
-					"group": "gitMap@1",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && (config.git-map.editorContextMenu.viewLineHistory == 'Submenu' || config.git-map.editorContextMenu.viewLineHistoryInGitMap == 'Submenu' || config.git-map.editorContextMenu.viewFileHistory == 'Submenu' || config.git-map.editorContextMenu.visualFileHistory == 'Submenu' || config.git-map.editorContextMenu.toggleFileBlame == 'Submenu' || config.git-map.editorContextMenu.toggleLineBlame == 'Submenu' || config.git-map.editorContextMenu.openPreviousRevision == 'Submenu' || config.git-map.editorContextMenu.copyRemoteLinkToLines == 'Submenu' || config.git-map.editorContextMenu.openLinesOnRemote == 'Submenu')"
+					"submenu": "gitnext.editorContext",
+					"group": "gitNext@1",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && (config.gitnext.editorContextMenu.viewLineHistory == 'Submenu' || config.gitnext.editorContextMenu.viewLineHistoryInGitNext == 'Submenu' || config.gitnext.editorContextMenu.viewFileHistory == 'Submenu' || config.gitnext.editorContextMenu.visualFileHistory == 'Submenu' || config.gitnext.editorContextMenu.toggleFileBlame == 'Submenu' || config.gitnext.editorContextMenu.toggleLineBlame == 'Submenu' || config.gitnext.editorContextMenu.openPreviousRevision == 'Submenu' || config.gitnext.editorContextMenu.copyRemoteLinkToLines == 'Submenu' || config.gitnext.editorContextMenu.openLinesOnRemote == 'Submenu')"
 				},
 				{
-					"command": "git-map.viewLineHistory",
-					"group": "gitMap@2",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.viewLineHistory == 'Context Menu'"
+					"command": "gitnext.viewLineHistory",
+					"group": "gitNext@2",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.viewLineHistory == 'Context Menu'"
 				},
 				{
-					"command": "git-map.viewLineHistoryInGitMap",
-					"group": "gitMap@3",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.viewLineHistoryInGitMap == 'Context Menu'"
+					"command": "gitnext.viewLineHistoryInGitNext",
+					"group": "gitNext@3",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.viewLineHistoryInGitNext == 'Context Menu'"
 				},
 				{
-					"command": "git-map.viewFileHistory",
-					"group": "gitMap@4",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.viewFileHistory == 'Context Menu'"
+					"command": "gitnext.viewFileHistory",
+					"group": "gitNext@4",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.viewFileHistory == 'Context Menu'"
 				},
 				{
-					"command": "git-map.visualFileHistory",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.visualFileHistory == 'Context Menu'",
-					"group": "gitMap@5"
+					"command": "gitnext.visualFileHistory",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.visualFileHistory == 'Context Menu'",
+					"group": "gitNext@5"
 				},
 				{
-					"command": "git-map.toggleFileBlame",
-					"group": "gitMap@6",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.toggleFileBlame == 'Context Menu'"
+					"command": "gitnext.toggleFileBlame",
+					"group": "gitNext@6",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.toggleFileBlame == 'Context Menu'"
 				},
 				{
-					"command": "git-map.toggleLineBlame",
-					"group": "gitMap@7",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.toggleLineBlame == 'Context Menu'"
+					"command": "gitnext.toggleLineBlame",
+					"group": "gitNext@7",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.toggleLineBlame == 'Context Menu'"
 				},
 				{
-					"command": "git-map.openPreviousRevision",
-					"group": "gitMap@8",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.openPreviousRevision == 'Context Menu'"
+					"command": "gitnext.openPreviousRevision",
+					"group": "gitNext@8",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.openPreviousRevision == 'Context Menu'"
 				},
 				{
-					"command": "git-map.copyRemoteLinkToLines",
-					"group": "gitMap@9",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.copyRemoteLinkToLines == 'Context Menu'"
+					"command": "gitnext.copyRemoteLinkToLines",
+					"group": "gitNext@9",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.copyRemoteLinkToLines == 'Context Menu'"
 				},
 				{
-					"command": "git-map.openLinesOnRemote",
-					"group": "gitMap@10",
-					"when": "resourceScheme == file && config.git-map.menus.editor.enabled && config.git-map.editorContextMenu.openLinesOnRemote == 'Context Menu'"
+					"command": "gitnext.openLinesOnRemote",
+					"group": "gitNext@10",
+					"when": "resourceScheme == file && config.gitnext.menus.editor.enabled && config.gitnext.editorContextMenu.openLinesOnRemote == 'Context Menu'"
 				}
 			],
 			"explorer/context": [
 				{
-					"command": "git-map.viewFileHistory",
-					"group": "gitMap@1",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && !explorerResourceIsFolder && config.git-map.menus.explorer.fileHistory"
+					"command": "gitnext.viewFileHistory",
+					"group": "gitNext@1",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && !explorerResourceIsFolder && config.gitnext.menus.explorer.fileHistory"
 				},
 				{
-					"command": "git-map.fileTimeMachine",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && !explorerResourceIsFolder && config.git-map.menus.explorer.timeMachine",
-					"group": "gitMap@1.5"
+					"command": "gitnext.fileTimeMachine",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && !explorerResourceIsFolder && config.gitnext.menus.explorer.timeMachine",
+					"group": "gitNext@1.5"
 				},
 				{
-					"command": "git-map.visualFileHistory",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && !explorerResourceIsFolder && config.git-map.menus.explorer.visualHistory",
-					"group": "gitMap@2"
+					"command": "gitnext.visualFileHistory",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && !explorerResourceIsFolder && config.gitnext.menus.explorer.visualHistory",
+					"group": "gitNext@2"
 				},
 				{
-					"command": "git-map.viewFolderHistory",
-					"group": "gitMap@1",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && explorerResourceIsFolder && config.git-map.menus.explorer.folderHistory"
+					"command": "gitnext.viewFolderHistory",
+					"group": "gitNext@1",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && explorerResourceIsFolder && config.gitnext.menus.explorer.folderHistory"
 				},
 				{
-					"command": "git-map.visualFolderHistory",
-					"group": "gitMap@2",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && explorerResourceIsFolder && config.git-map.menus.explorer.folderHistory"
+					"command": "gitnext.visualFolderHistory",
+					"group": "gitNext@2",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && explorerResourceIsFolder && config.gitnext.menus.explorer.folderHistory"
 				},
 				{
-					"command": "git-map.removeFilesFromHistory",
-					"group": "gitMap@3",
-					"when": "resourceScheme == file && config.git-map.menus.explorer.enabled && config.git-map.menus.explorer.removeFromHistory"
+					"command": "gitnext.removeFilesFromHistory",
+					"group": "gitNext@3",
+					"when": "resourceScheme == file && config.gitnext.menus.explorer.enabled && config.gitnext.menus.explorer.removeFromHistory"
 				}
 			],
 			"editor/title/context": [
 				{
-					"command": "git-map.viewFileHistory",
-					"group": "gitMap@1",
-					"when": "resourceScheme == file && config.git-map.menus.editorTab.enabled && config.git-map.menus.editorTab.fileHistory"
+					"command": "gitnext.viewFileHistory",
+					"group": "gitNext@1",
+					"when": "resourceScheme == file && config.gitnext.menus.editorTab.enabled && config.gitnext.menus.editorTab.fileHistory"
 				},
 				{
-					"command": "git-map.fileTimeMachine",
-					"when": "resourceScheme == file && config.git-map.menus.editorTab.enabled && config.git-map.menus.editorTab.timeMachine",
-					"group": "gitMap@1.5"
+					"command": "gitnext.fileTimeMachine",
+					"when": "resourceScheme == file && config.gitnext.menus.editorTab.enabled && config.gitnext.menus.editorTab.timeMachine",
+					"group": "gitNext@1.5"
 				},
 				{
-					"command": "git-map.visualFileHistory",
-					"when": "resourceScheme == file && config.git-map.menus.editorTab.enabled && config.git-map.menus.editorTab.visualHistory",
-					"group": "gitMap@2"
+					"command": "gitnext.visualFileHistory",
+					"when": "resourceScheme == file && config.gitnext.menus.editorTab.enabled && config.gitnext.menus.editorTab.visualHistory",
+					"group": "gitNext@2"
 				}
 			],
 			"editor/title": [
 				{
-					"command": "git-map.diff.showChangesOnly",
+					"command": "gitnext.diff.showChangesOnly",
 					"group": "navigation@-100",
-					"when": "config.git-map.menus.editorGroup.enabled && isInDiffEditor && !config.diffEditor.hideUnchangedRegions.enabled && config.git-map.menus.editorGroup.diffMode"
+					"when": "config.gitnext.menus.editorGroup.enabled && isInDiffEditor && !config.diffEditor.hideUnchangedRegions.enabled && config.gitnext.menus.editorGroup.diffMode"
 				},
 				{
-					"command": "git-map.diff.showFullFile",
+					"command": "gitnext.diff.showFullFile",
 					"group": "navigation@-100",
-					"when": "config.git-map.menus.editorGroup.enabled && isInDiffEditor && config.diffEditor.hideUnchangedRegions.enabled && config.git-map.menus.editorGroup.diffMode"
+					"when": "config.gitnext.menus.editorGroup.enabled && isInDiffEditor && config.diffEditor.hideUnchangedRegions.enabled && config.gitnext.menus.editorGroup.diffMode"
 				},
 				{
-					"command": "git-map.openFile",
+					"command": "gitnext.openFile",
 					"group": "navigation@-99",
-					"when": "config.git-map.menus.editorGroup.enabled && isInDiffEditor && resourceScheme == git-map && git-map:codiconsSupported && config.git-map.menus.editorGroup.openFile"
+					"when": "config.gitnext.menus.editorGroup.enabled && isInDiffEditor && resourceScheme == gitnext && gitnext:codiconsSupported && config.gitnext.menus.editorGroup.openFile"
 				},
 				{
-					"command": "git-map.openPreviousRevision",
+					"command": "gitnext.openPreviousRevision",
 					"group": "navigation@-98",
-					"when": "config.git-map.menus.editorGroup.enabled && resourceScheme == git-map && config.git-map.menus.editorGroup.revisionNavigation"
+					"when": "config.gitnext.menus.editorGroup.enabled && resourceScheme == gitnext && config.gitnext.menus.editorGroup.revisionNavigation"
 				},
 				{
-					"command": "git-map.openNextRevision",
+					"command": "gitnext.openNextRevision",
 					"group": "navigation@-97",
-					"when": "config.git-map.menus.editorGroup.enabled && resourceScheme == git-map && config.git-map.menus.editorGroup.revisionNavigation"
+					"when": "config.gitnext.menus.editorGroup.enabled && resourceScheme == gitnext && config.gitnext.menus.editorGroup.revisionNavigation"
 				},
 				{
-					"command": "git-map.fileTimeMachine",
+					"command": "gitnext.fileTimeMachine",
 					"group": "navigation@-96",
-					"when": "config.git-map.menus.editorGroup.enabled && resourceScheme == git-map && config.git-map.menus.editorGroup.timeMachine"
+					"when": "config.gitnext.menus.editorGroup.enabled && resourceScheme == gitnext && config.gitnext.menus.editorGroup.timeMachine"
 				},
 				{
-					"command": "git-map.conflictAssistant",
+					"command": "gitnext.conflictAssistant",
 					"group": "navigation@-95",
-					"when": "config.git-map.menus.editorGroup.enabled && resourceScheme == file && git-map:hasMergeConflictMarkers && config.git-map.menus.editorGroup.conflictAssistant"
+					"when": "config.gitnext.menus.editorGroup.enabled && resourceScheme == file && gitnext:hasMergeConflictMarkers && config.gitnext.menus.editorGroup.conflictAssistant"
 				},
 				{
-					"submenu": "git-map.fileAnnotations",
+					"submenu": "gitnext.fileAnnotations",
 					"group": "navigation@-99",
-					"when": "resourceScheme == file && config.git-map.menus.editorGroup.enabled && config.git-map.menus.editorGroup.fileAnnotations && config.git-map.fileAnnotations.command == 'submenu'"
+					"when": "resourceScheme == file && config.gitnext.menus.editorGroup.enabled && config.gitnext.menus.editorGroup.fileAnnotations && config.gitnext.fileAnnotations.command == 'submenu'"
 				},
 				{
-					"command": "git-map.toggleFileBlame",
+					"command": "gitnext.toggleFileBlame",
 					"group": "navigation@-99",
-					"when": "resourceScheme == file && config.git-map.menus.editorGroup.enabled && config.git-map.menus.editorGroup.fileAnnotations && config.git-map.fileAnnotations.command == 'blame'"
+					"when": "resourceScheme == file && config.gitnext.menus.editorGroup.enabled && config.gitnext.menus.editorGroup.fileAnnotations && config.gitnext.fileAnnotations.command == 'blame'"
 				},
 				{
-					"command": "git-map.toggleFileHeatmap",
+					"command": "gitnext.toggleFileHeatmap",
 					"group": "navigation@-99",
-					"when": "resourceScheme == file && config.git-map.menus.editorGroup.enabled && config.git-map.menus.editorGroup.fileAnnotations && config.git-map.fileAnnotations.command == 'heatmap'"
+					"when": "resourceScheme == file && config.gitnext.menus.editorGroup.enabled && config.gitnext.menus.editorGroup.fileAnnotations && config.gitnext.fileAnnotations.command == 'heatmap'"
 				},
 				{
-					"command": "git-map.toggleFileChanges",
+					"command": "gitnext.toggleFileChanges",
 					"group": "navigation@-99",
-					"when": "resourceScheme == file && config.git-map.menus.editorGroup.enabled && config.git-map.menus.editorGroup.fileAnnotations && config.git-map.fileAnnotations.command == 'changes'"
+					"when": "resourceScheme == file && config.gitnext.menus.editorGroup.enabled && config.gitnext.menus.editorGroup.fileAnnotations && config.gitnext.fileAnnotations.command == 'changes'"
 				}
 			],
 			"scm/title": [
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.ai.commitMessage.enabled && config.git-map.menus.scm.generateCommitMessage",
-					"command": "git-map.ai.generateCommitMessage",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.ai.commitMessage.enabled && config.gitnext.menus.scm.generateCommitMessage",
+					"command": "gitnext.ai.generateCommitMessage",
 					"group": "navigation"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.menus.scm.reviewChanges",
-					"command": "git-map.ai.reviewChanges",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.menus.scm.reviewChanges",
+					"command": "gitnext.ai.reviewChanges",
 					"group": "navigation"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.menus.scm.explainChanges",
-					"command": "git-map.ai.explainChanges",
-					"group": "2_gitMap@0"
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.menus.scm.explainChanges",
+					"command": "gitnext.ai.explainChanges",
+					"group": "2_gitNext@0"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.menus.scm.conflictAssistant",
-					"command": "git-map.conflictAssistant",
-					"group": "2_gitMap@1"
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.menus.scm.conflictAssistant",
+					"command": "gitnext.conflictAssistant",
+					"group": "2_gitNext@1"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.menus.scm.reflogExplorer",
-					"command": "git-map.reflogExplorer",
-					"group": "2_gitMap@2"
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.menus.scm.reflogExplorer",
+					"command": "gitnext.reflogExplorer",
+					"group": "2_gitNext@2"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.sourceCodeProviderIntegrationLocation == 'Inline' && config.git-map.menus.scm.view",
-					"command": "git-map.view",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.sourceCodeProviderIntegrationLocation == 'Inline' && config.gitnext.menus.scm.view",
+					"command": "gitnext.view",
 					"group": "navigation"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.sourceCodeProviderIntegrationLocation == 'More Actions' && config.git-map.menus.scm.view",
-					"command": "git-map.view",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.sourceCodeProviderIntegrationLocation == 'More Actions' && config.gitnext.menus.scm.view",
+					"command": "gitnext.view",
 					"group": "inline"
 				}
 			],
 			"scm/repository": [
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.ai.commitMessage.enabled",
-					"command": "git-map.ai.generateCommitMessage",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.ai.commitMessage.enabled",
+					"command": "gitnext.ai.generateCommitMessage",
 					"group": "inline"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.sourceCodeProviderIntegrationLocation == 'Inline'",
-					"command": "git-map.view",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.sourceCodeProviderIntegrationLocation == 'Inline'",
+					"command": "gitnext.view",
 					"group": "inline"
 				},
 				{
-					"when": "scmProvider == git && config.git-map.menus.scm.enabled && config.git-map.sourceCodeProviderIntegrationLocation == 'More Actions'",
-					"command": "git-map.view",
+					"when": "scmProvider == git && config.gitnext.menus.scm.enabled && config.gitnext.sourceCodeProviderIntegrationLocation == 'More Actions'",
+					"command": "gitnext.view",
 					"group": "navigation"
 				}
 			],
 			"view/title": [
 				{
-					"command": "git-map.scmView.refresh",
-					"when": "view == git-map.scmView",
+					"command": "gitnext.scmView.refresh",
+					"when": "view == gitnext.scmView",
 					"group": "navigation@1"
 				},
 				{
-					"command": "git-map.lineHistory.followCursor",
-					"when": "view == git-map.lineHistory && !git-map:lineHistoryFollowCursor",
+					"command": "gitnext.lineHistory.followCursor",
+					"when": "view == gitnext.lineHistory && !gitnext:lineHistoryFollowCursor",
 					"group": "navigation@1"
 				},
 				{
-					"command": "git-map.lineHistory.stopFollowingCursor",
-					"when": "view == git-map.lineHistory && git-map:lineHistoryFollowCursor",
+					"command": "gitnext.lineHistory.stopFollowingCursor",
+					"when": "view == gitnext.lineHistory && gitnext:lineHistoryFollowCursor",
 					"group": "navigation@1"
 				},
 				{
-					"command": "git-map.lineHistory.switchToInline",
-					"when": "view == git-map.lineHistory",
+					"command": "gitnext.lineHistory.switchToInline",
+					"when": "view == gitnext.lineHistory",
 					"group": "navigation@2"
 				},
 				{
-					"command": "git-map.lineHistory.openInGitMap",
-					"when": "view == git-map.lineHistory",
+					"command": "gitnext.lineHistory.openInGitNext",
+					"when": "view == gitnext.lineHistory",
 					"group": "navigation@3"
 				},
 				{
-					"command": "git-map.lineHistory.refresh",
-					"when": "view == git-map.lineHistory",
+					"command": "gitnext.lineHistory.refresh",
+					"when": "view == gitnext.lineHistory",
 					"group": "navigation@4"
 				}
 			],
 			"comments/commentThread/title": [
 				{
-					"command": "git-map.lineHistory.switchToDrawer",
-					"when": "commentController == git-map.lineHistory",
+					"command": "gitnext.lineHistory.switchToDrawer",
+					"when": "commentController == gitnext.lineHistory",
 					"group": "inline@1"
 				},
 				{
-					"command": "git-map.lineHistory.close",
-					"when": "commentController == git-map.lineHistory",
+					"command": "gitnext.lineHistory.close",
+					"when": "commentController == gitnext.lineHistory",
 					"group": "inline@2"
 				}
 			],
 			"comments/comment/title": [
 				{
-					"command": "git-map.lineHistory.openChanges",
-					"when": "commentController == git-map.lineHistory && comment =~ /^gitMapLineHistory(Commit|Uncommitted)$/",
+					"command": "gitnext.lineHistory.openChanges",
+					"when": "commentController == gitnext.lineHistory && comment =~ /^gitNextLineHistory(Commit|Uncommitted)$/",
 					"group": "inline@1"
 				},
 				{
-					"command": "git-map.lineHistory.viewCommit",
-					"when": "commentController == git-map.lineHistory && comment == gitMapLineHistoryCommit",
+					"command": "gitnext.lineHistory.viewCommit",
+					"when": "commentController == gitnext.lineHistory && comment == gitNextLineHistoryCommit",
 					"group": "inline@2"
 				}
 			],
-			"git-map.editorContext": [
+			"gitnext.editorContext": [
 				{
-					"command": "git-map.viewLineHistory",
+					"command": "gitnext.viewLineHistory",
 					"group": "1_history@1",
-					"when": "config.git-map.editorContextMenu.viewLineHistory == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.viewLineHistory == 'Submenu'"
 				},
 				{
-					"command": "git-map.viewLineHistoryInGitMap",
+					"command": "gitnext.viewLineHistoryInGitNext",
 					"group": "1_history@2",
-					"when": "config.git-map.editorContextMenu.viewLineHistoryInGitMap == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.viewLineHistoryInGitNext == 'Submenu'"
 				},
 				{
-					"command": "git-map.viewFileHistory",
+					"command": "gitnext.viewFileHistory",
 					"group": "1_history@3",
-					"when": "config.git-map.editorContextMenu.viewFileHistory == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.viewFileHistory == 'Submenu'"
 				},
 				{
-					"command": "git-map.visualFileHistory",
-					"when": "config.git-map.editorContextMenu.visualFileHistory == 'Submenu'",
+					"command": "gitnext.visualFileHistory",
+					"when": "config.gitnext.editorContextMenu.visualFileHistory == 'Submenu'",
 					"group": "1_history@4"
 				},
 				{
-					"command": "git-map.fileTimeMachine",
-					"when": "config.git-map.editorContextMenu.visualFileHistory == 'Submenu'",
+					"command": "gitnext.fileTimeMachine",
+					"when": "config.gitnext.editorContextMenu.visualFileHistory == 'Submenu'",
 					"group": "1_history@5"
 				},
 				{
-					"command": "git-map.toggleFileBlame",
+					"command": "gitnext.toggleFileBlame",
 					"group": "2_blame@1",
-					"when": "config.git-map.editorContextMenu.toggleFileBlame == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.toggleFileBlame == 'Submenu'"
 				},
 				{
-					"command": "git-map.toggleLineBlame",
+					"command": "gitnext.toggleLineBlame",
 					"group": "2_blame@2",
-					"when": "config.git-map.editorContextMenu.toggleLineBlame == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.toggleLineBlame == 'Submenu'"
 				},
 				{
-					"command": "git-map.toggleFileHeatmap",
+					"command": "gitnext.toggleFileHeatmap",
 					"group": "2_blame@3",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.toggleFileChanges",
+					"command": "gitnext.toggleFileChanges",
 					"group": "2_blame@4",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.toggleCodeLens",
+					"command": "gitnext.toggleCodeLens",
 					"group": "2_blame@5",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.switchMode",
+					"command": "gitnext.switchMode",
 					"group": "2_blame@6",
 					"when": "resourceScheme == file"
 				},
 				{
-					"command": "git-map.openPreviousRevision",
+					"command": "gitnext.openPreviousRevision",
 					"group": "3_revisions@1",
-					"when": "config.git-map.editorContextMenu.openPreviousRevision == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.openPreviousRevision == 'Submenu'"
 				},
 				{
-					"command": "git-map.copyRemoteLinkToLines",
+					"command": "gitnext.copyRemoteLinkToLines",
 					"group": "4_remote@1",
-					"when": "config.git-map.editorContextMenu.copyRemoteLinkToLines == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.copyRemoteLinkToLines == 'Submenu'"
 				},
 				{
-					"command": "git-map.openLinesOnRemote",
+					"command": "gitnext.openLinesOnRemote",
 					"group": "4_remote@2",
-					"when": "config.git-map.editorContextMenu.openLinesOnRemote == 'Submenu'"
+					"when": "config.gitnext.editorContextMenu.openLinesOnRemote == 'Submenu'"
 				}
 			],
 			"editor/lineNumber/context": [
 				{
-					"command": "git-map.viewLineHistory",
-					"group": "gitMap@1",
-					"when": "resourceScheme == file && config.git-map.menus.editorGutter.enabled && config.git-map.menus.editorGutter.lineHistory"
+					"command": "gitnext.viewLineHistory",
+					"group": "gitNext@1",
+					"when": "resourceScheme == file && config.gitnext.menus.editorGutter.enabled && config.gitnext.menus.editorGutter.lineHistory"
 				},
 				{
-					"command": "git-map.copyRemoteLinkToLines",
-					"group": "gitMap@2",
-					"when": "resourceScheme == file && config.git-map.menus.editorGutter.enabled && config.git-map.menus.editorGutter.remote"
+					"command": "gitnext.copyRemoteLinkToLines",
+					"group": "gitNext@2",
+					"when": "resourceScheme == file && config.gitnext.menus.editorGutter.enabled && config.gitnext.menus.editorGutter.remote"
 				},
 				{
-					"command": "git-map.openLinesOnRemote",
-					"group": "gitMap@3",
-					"when": "resourceScheme == file && config.git-map.menus.editorGutter.enabled && config.git-map.menus.editorGutter.remote"
+					"command": "gitnext.openLinesOnRemote",
+					"group": "gitNext@3",
+					"when": "resourceScheme == file && config.gitnext.menus.editorGutter.enabled && config.gitnext.menus.editorGutter.remote"
 				}
 			],
-			"git-map.fileAnnotations": [
+			"gitnext.fileAnnotations": [
 				{
-					"command": "git-map.toggleFileBlame",
+					"command": "gitnext.toggleFileBlame",
 					"group": "1_annotations@1"
 				},
 				{
-					"command": "git-map.toggleFileHeatmap",
+					"command": "gitnext.toggleFileHeatmap",
 					"group": "1_annotations@2"
 				},
 				{
-					"command": "git-map.toggleFileChanges",
+					"command": "gitnext.toggleFileChanges",
 					"group": "1_annotations@3"
 				}
 			]
 		},
 		"submenus": [
 			{
-				"id": "git-map.editorContext",
+				"id": "gitnext.editorContext",
 				"label": "%submenu.editorContext.label%"
 			},
 			{
-				"id": "git-map.fileAnnotations",
+				"id": "gitnext.fileAnnotations",
 				"label": "%submenu.fileAnnotations.label%",
 				"icon": "$(git-commit)"
 			}
@@ -3740,14 +3740,14 @@
 		"viewsContainers": {
 			"secondarySidebar": [
 				{
-					"id": "gitMapLineHistory",
+					"id": "gitNextLineHistory",
 					"title": "%view.lineHistory.containerTitle%",
 					"icon": "resources/line-history.svg"
 				}
 			],
 			"panel": [
 				{
-					"id": "gitMapPanel",
+					"id": "gitNextPanel",
 					"title": "%view.compactGraph.containerTitle%",
 					"icon": "resources/webview-icon.svg"
 				}
@@ -3755,7 +3755,7 @@
 		},
 		"customEditors": [
 			{
-				"viewType": "git-map.rebaseTodoEditor",
+				"viewType": "gitnext.rebaseTodoEditor",
 				"displayName": "%customEditor.rebaseTodoEditor.displayName%",
 				"selector": [
 					{
@@ -3768,36 +3768,36 @@
 		"views": {
 			"scm": [
 				{
-					"id": "git-map.scmView",
+					"id": "gitnext.scmView",
 					"name": "%view.scm.name%",
-					"when": "config.git-map.views.scm.grouped.enabled"
+					"when": "config.gitnext.views.scm.grouped.enabled"
 				}
 			],
-			"gitMapLineHistory": [
+			"gitNextLineHistory": [
 				{
 					"type": "webview",
-					"id": "git-map.lineHistory",
+					"id": "gitnext.lineHistory",
 					"name": "%view.lineHistory.name%"
 				},
 				{
 					"type": "webview",
-					"id": "git-map.inspect",
+					"id": "gitnext.inspect",
 					"name": "%view.inspect.name%"
 				}
 			],
-			"gitMapPanel": [
+			"gitNextPanel": [
 				{
 					"type": "webview",
-					"id": "git-map.compactGraph",
+					"id": "gitnext.compactGraph",
 					"name": "%view.compactGraph.name%"
 				}
 			]
 		},
 		"keybindings": [
 			{
-				"command": "git-map.escape",
+				"command": "gitnext.escape",
 				"key": "escape",
-				"when": "editorTextFocus && git-map:escapable && !editorHasSelection && !editorHasMultipleSelections && !suggestWidgetVisible && !findWidgetVisible && !parameterHintsVisible && !renameInputVisible && !referenceSearchVisible && !inSnippetMode && !inlineSuggestionVisible && !editorHoverVisible && !quickFixWidgetVisible && !inlineChatVisible && !notificationToastsVisible && !isInEmbeddedEditor && !markersNavigationVisible && !accessibilityHelpWidgetVisible"
+				"when": "editorTextFocus && gitnext:escapable && !editorHasSelection && !editorHasMultipleSelections && !suggestWidgetVisible && !findWidgetVisible && !parameterHintsVisible && !renameInputVisible && !referenceSearchVisible && !inSnippetMode && !inlineSuggestionVisible && !editorHoverVisible && !quickFixWidgetVisible && !inlineChatVisible && !notificationToastsVisible && !isInEmbeddedEditor && !markersNavigationVisible && !accessibilityHelpWidgetVisible"
 			}
 		]
 	},

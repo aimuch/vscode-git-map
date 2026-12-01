@@ -100,7 +100,7 @@ export class BranchDashboard extends Disposable {
 		this.logger = logger;
 		BranchDashboard.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.branchDashboard', (arg?: unknown) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.branchDashboard', (arg?: unknown) => this.show(arg)),
 			{
 				dispose: () => {
 					this.loadSeq.cancel();
@@ -125,7 +125,7 @@ export class BranchDashboard extends Disposable {
 		const title = t('Branch Lifecycle Dashboard: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.branchDashboard',
+				'gitnext.branchDashboard',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -188,7 +188,7 @@ export class BranchDashboard extends Disposable {
 				if (err !== null) showErrorMessage(err);
 				await this.refreshRows(repo);
 			} else if (msg.command === 'compareWithDefault' && typeof msg.branch === 'string' && typeof msg.baseBranch === 'string' && msg.branch !== msg.baseBranch) {
-				await vscode.commands.executeCommand('git-map.compareBranchesInGitMap', repo, msg.branch, msg.baseBranch);
+				await vscode.commands.executeCommand('gitnext.compareBranchesInGitNext', repo, msg.branch, msg.baseBranch);
 			} else if (msg.command === 'deleteSelected' && Array.isArray(msg.branches)) {
 				const localBranches = msg.branches.filter((b): b is string => typeof b === 'string' && b !== '' && !b.startsWith('-'));
 				if (localBranches.length === 0) return;

@@ -15,14 +15,14 @@ export const enum DiffSide {
  * Manages providing a specific revision of a repository file for use in the Visual Studio Code Diff View.
  */
 export class DiffDocProvider extends Disposable implements vscode.TextDocumentContentProvider {
-	public static scheme = 'git-map';
+	public static scheme = 'gitnext';
 	private readonly dataSource: DataSource;
 	private readonly docs = new Map<string, DiffDocument>();
 	private readonly onDidChangeEventEmitter = new vscode.EventEmitter<vscode.Uri>();
 
 	/**
-	 * Creates the Git Map Diff Document Provider.
-	 * @param dataSource The Git Map DataSource instance.
+	 * Creates the GitNext Diff Document Provider.
+	 * @param dataSource The GitNext DataSource instance.
 	 */
 	constructor(dataSource: DataSource) {
 		super();
@@ -44,7 +44,7 @@ export class DiffDocProvider extends Disposable implements vscode.TextDocumentCo
 
 	/**
 	 * Provides the content of a text document at a specific Git revision.
-	 * @param uri The `git-map://file.ext?encoded-data` URI.
+	 * @param uri The `gitnext://file.ext?encoded-data` URI.
 	 * @returns The content of the text document.
 	 */
 	public provideTextDocumentContent(uri: vscode.Uri): string | Thenable<string> {
@@ -99,7 +99,7 @@ class DiffDocument {
 /* Encoding and decoding URI's */
 
 /**
- * Represents the data passed through `git-map://file.ext?encoded-data` URI's by the DiffDocProvider.
+ * Represents the data passed through `gitnext://file.ext?encoded-data` URI's by the DiffDocProvider.
  */
 type DiffDocUriData = {
 	filePath: string;
@@ -115,7 +115,7 @@ type DiffDocUriData = {
  * @param commit The commit hash specifying the revision of the file.
  * @param type The Git file status of the change.
  * @param diffSide The side of the Diff View that this URI will be displayed on.
- * @returns A URI of the form `git-map://file.ext?encoded-data` or `file://path/file.ext`
+ * @returns A URI of the form `gitnext://file.ext?encoded-data` or `file://path/file.ext`
  */
 export function encodeDiffDocUri(repo: string, filePath: string, commit: string, type: GitFileStatus, diffSide: DiffSide): vscode.Uri {
 	if (commit === UNCOMMITTED && type !== GitFileStatus.Deleted) {
@@ -145,7 +145,7 @@ export function encodeDiffDocUri(repo: string, filePath: string, commit: string,
 }
 
 /**
- * Decode the data from a `git-map://file.ext?encoded-data` URI.
+ * Decode the data from a `gitnext://file.ext?encoded-data` URI.
  * @param uri The URI to decode data from.
  * @returns The decoded DiffDocUriData.
  */

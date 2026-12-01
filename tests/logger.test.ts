@@ -20,7 +20,7 @@ describe('Logger', () => {
 		logger.dispose();
 
 		// Assert
-		expect(vscode.window.createOutputChannel).toHaveBeenCalledWith('Git Map');
+		expect(vscode.window.createOutputChannel).toHaveBeenCalledWith('GitNext');
 		expect(outputChannel.dispose).toHaveBeenCalledTimes(1);
 	});
 

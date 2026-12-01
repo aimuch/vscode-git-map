@@ -9,7 +9,7 @@ type BranchCompareMachineEvent =
 	| { readonly type: 'RESET' };
 
 /**
- * Compares two branches in the Git Map View ("Compare with Branch…"): a bar below the control bar shows the branches, their merge base and
+ * Compares two branches in the GitNext View ("Compare with Branch…"): a bar below the control bar shows the branches, their merge base and
  * how many commits each has that the other doesn't, the graph shows only those commits (marked with the colour of their branch), and a
  * panel docked on the right lists the files changed on the first branch since it diverged from the second (what merging it would bring in).
  */
@@ -28,7 +28,7 @@ class BranchCompare {
 
 	/**
 	 * Construct a new BranchCompare instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;

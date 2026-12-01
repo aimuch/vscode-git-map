@@ -45,7 +45,7 @@ export class MultiRepoOverview extends Disposable {
 		this.gitFeatures = new GitFeatures(dataSource);
 		MultiRepoOverview.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.multiRepoOverview', () => this.show()),
+			vscode.commands.registerCommand('gitnext.multiRepoOverview', () => this.show()),
 			{
 				dispose: () => {
 					this.statusSeq.cancel();
@@ -69,7 +69,7 @@ export class MultiRepoOverview extends Disposable {
 		const title = t('Multi-Repository Overview ({0})', String(repoPaths.length));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.multiRepoOverview',
+				'gitnext.multiRepoOverview',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -183,7 +183,7 @@ export class MultiRepoOverview extends Disposable {
 				this.panel.webview.postMessage({ command: 'cards', cards: cards });
 			}
 		} else if (msg.command === 'openRepo' && typeof msg.repo === 'string' && typeof known[msg.repo] !== 'undefined') {
-			await vscode.commands.executeCommand('git-map.view', vscode.Uri.file(msg.repo));
+			await vscode.commands.executeCommand('gitnext.view', vscode.Uri.file(msg.repo));
 		} else if (msg.command === 'openTerminal' && typeof msg.repo === 'string' && typeof known[msg.repo] !== 'undefined') {
 			await this.dataSource.openGitTerminal(msg.repo, null, known[msg.repo].name || getRepoName(msg.repo));
 		} else if (msg.command === 'batchFetch' && validRepos.length > 0) {
@@ -248,7 +248,7 @@ function getMultiRepoHtml(cards: ReadonlyArray<MultiRepoStatusCard> | null, cspS
 		pullAll: t('Pull Selected (--ff-only)'),
 		switchBranch: t('Switch Branch…'),
 		refresh: t('Refresh'),
-		openGitMap: t('Open in Git Map'),
+		openGitNext: t('Open in GitNext'),
 		terminal: t('Terminal'),
 		clean: t('Clean'),
 		detached: t('Detached HEAD'),
@@ -315,7 +315,7 @@ const MR_SCRIPT = `
 				(c.operation ? '<span class="mrPill dirty">' + esc(c.operation) + '</span>' : '') +
 				(dirtyParts.length > 0 ? '<span class="mrPill dirty">' + esc(dirtyParts.join(', ')) + '</span>' : '<span class="mrPill clean">' + esc(STRINGS.clean) + '</span>') +
 				'</div><div class="mrSubj">' + esc(c.lastSubject) + '</div>' +
-				'<div class="mrFoot"><button type="button" class="mrBtn primary" data-open="' + esc(c.repo) + '">' + esc(STRINGS.openGitMap) + '</button>' +
+				'<div class="mrFoot"><button type="button" class="mrBtn primary" data-open="' + esc(c.repo) + '">' + esc(STRINGS.openGitNext) + '</button>' +
 				'<button type="button" class="mrBtn" data-term="' + esc(c.repo) + '">' + esc(STRINGS.terminal) + '</button></div></div>';
 		}).join('');
 	}

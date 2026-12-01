@@ -14,7 +14,7 @@ import { Event } from './utils/event';
 import { t } from './l10n';
 
 /**
- * Manages the registration and execution of Git Map Commands.
+ * Manages the registration and execution of GitNext Commands.
  */
 export class CommandManager extends Disposable {
 	private readonly context: vscode.ExtensionContext;
@@ -26,15 +26,15 @@ export class CommandManager extends Disposable {
 	private gitExecutable: GitExecutable | null;
 
 	/**
-	 * Creates the Git Map Command Manager.
+	 * Creates the GitNext Command Manager.
 	 * @param extensionPath The absolute file path of the directory containing the extension.
-	 * @param avatarManger The Git Map AvatarManager instance.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param extensionState The Git Map ExtensionState instance.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param gitExecutable The Git executable available to Git Map at startup.
-	 * @param onDidChangeGitExecutable The Event emitting the Git executable for Git Map to use.
-	 * @param logger The Git Map Logger instance.
+	 * @param avatarManger The GitNext AvatarManager instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param extensionState The GitNext ExtensionState instance.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param gitExecutable The Git executable available to GitNext at startup.
+	 * @param onDidChangeGitExecutable The Event emitting the Git executable for GitNext to use.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(context: vscode.ExtensionContext, avatarManger: AvatarManager, dataSource: DataSource, extensionState: ExtensionState, repoManager: RepoManager, gitExecutable: GitExecutable | null, onDidChangeGitExecutable: Event<GitExecutable>, logger: Logger) {
 		super();
@@ -47,38 +47,38 @@ export class CommandManager extends Disposable {
 		this.gitExecutable = gitExecutable;
 
 		// Register Extension Commands
-		this.registerCommand('git-map.view', (arg) => this.view(arg));
-		this.registerCommand('git-map.addGitRepository', () => this.addGitRepository());
-		this.registerCommand('git-map.removeGitRepository', () => this.removeGitRepository());
-		this.registerCommand('git-map.clearAvatarCache', () => this.clearAvatarCache());
-		this.registerCommand('git-map.fetch', () => this.openAndRun('fetch'));
-		this.registerCommand('git-map.cleanUpBranches', () => this.openAndRun('cleanUpBranches'));
-		this.registerCommand('git-map.endAllWorkspaceCodeReviews', () => this.endAllWorkspaceCodeReviews());
-		this.registerCommand('git-map.endSpecificWorkspaceCodeReview', () => this.endSpecificWorkspaceCodeReview());
-		this.registerCommand('git-map.resumeWorkspaceCodeReview', () => this.resumeWorkspaceCodeReview());
-		this.registerCommand('git-map.version', () => this.version());
-		this.registerCommand('git-map.selectGraphColourPreset', () => this.selectGraphColourPreset());
-		this.registerCommand('git-map.openFile', (arg) => this.openFile(arg));
-		this.registerCommand('git-map.viewFileHistory', (arg) => this.viewFileHistory(arg));
-		this.registerCommand('git-map.viewFolderHistory', (arg) => this.viewFileHistory(arg));
-		this.registerCommand('git-map.viewLineHistoryInGitMap', (arg) => this.viewLineHistoryInGitMap(arg));
-		this.registerCommand('git-map.viewCommitInGitMap', (repo, hash) => this.viewCommitInGitMap(repo, hash));
-		this.registerCommand('git-map.viewAuthorInGitMap', (repo, author) => {
+		this.registerCommand('gitnext.view', (arg) => this.view(arg));
+		this.registerCommand('gitnext.addGitRepository', () => this.addGitRepository());
+		this.registerCommand('gitnext.removeGitRepository', () => this.removeGitRepository());
+		this.registerCommand('gitnext.clearAvatarCache', () => this.clearAvatarCache());
+		this.registerCommand('gitnext.fetch', () => this.openAndRun('fetch'));
+		this.registerCommand('gitnext.cleanUpBranches', () => this.openAndRun('cleanUpBranches'));
+		this.registerCommand('gitnext.endAllWorkspaceCodeReviews', () => this.endAllWorkspaceCodeReviews());
+		this.registerCommand('gitnext.endSpecificWorkspaceCodeReview', () => this.endSpecificWorkspaceCodeReview());
+		this.registerCommand('gitnext.resumeWorkspaceCodeReview', () => this.resumeWorkspaceCodeReview());
+		this.registerCommand('gitnext.version', () => this.version());
+		this.registerCommand('gitnext.selectGraphColourPreset', () => this.selectGraphColourPreset());
+		this.registerCommand('gitnext.openFile', (arg) => this.openFile(arg));
+		this.registerCommand('gitnext.viewFileHistory', (arg) => this.viewFileHistory(arg));
+		this.registerCommand('gitnext.viewFolderHistory', (arg) => this.viewFileHistory(arg));
+		this.registerCommand('gitnext.viewLineHistoryInGitNext', (arg) => this.viewLineHistoryInGitNext(arg));
+		this.registerCommand('gitnext.viewCommitInGitNext', (repo, hash) => this.viewCommitInGitNext(repo, hash));
+		this.registerCommand('gitnext.viewAuthorInGitNext', (repo, author) => {
 			if (typeof repo === 'string' && typeof author === 'string' && author !== '') {
 				GitGraphView.createOrShow(this.context.extensionPath, this.dataSource, this.extensionState, this.avatarManager, this.repoManager, this.logger, { repo: repo, authorFilter: author });
 			}
 		});
-		this.registerCommand('git-map.viewDateRangeInGitMap', (repo, after, before) => {
+		this.registerCommand('gitnext.viewDateRangeInGitNext', (repo, after, before) => {
 			if (typeof repo === 'string' && typeof after === 'string' && typeof before === 'string' && after !== '' && before !== '') {
 				GitGraphView.createOrShow(this.context.extensionPath, this.dataSource, this.extensionState, this.avatarManager, this.repoManager, this.logger, { repo: repo, dateRange: { after: after, before: before } });
 			}
 		});
-		this.registerCommand('git-map.compareBranchesInGitMap', (repo, left, right) => {
+		this.registerCommand('gitnext.compareBranchesInGitNext', (repo, left, right) => {
 			if (typeof repo === 'string' && typeof left === 'string' && typeof right === 'string' && left !== '' && right !== '' && left !== right) {
 				GitGraphView.createOrShow(this.context.extensionPath, this.dataSource, this.extensionState, this.avatarManager, this.repoManager, this.logger, { repo: repo, compareBranches: { left: left, right: right } });
 			}
 		});
-		this.registerCommand('git-map.toggleLineBlame', () => this.toggleLineBlame());
+		this.registerCommand('gitnext.toggleLineBlame', () => this.toggleLineBlame());
 
 		this.registerDisposable(
 			onDidChangeGitExecutable((gitExecutable) => {
@@ -88,14 +88,14 @@ export class CommandManager extends Disposable {
 
 		// Register Extension Contexts
 		try {
-			this.registerContext('git-map:codiconsSupported', doesVersionMeetRequirement(vscode.version, VsCodeVersionRequirement.Codicons));
+			this.registerContext('gitnext:codiconsSupported', doesVersionMeetRequirement(vscode.version, VsCodeVersionRequirement.Codicons));
 		} catch (_) {
-			this.logger.logError('Unable to set Visual Studio Code Context "git-map:codiconsSupported"');
+			this.logger.logError('Unable to set Visual Studio Code Context "gitnext:codiconsSupported"');
 		}
 	}
 
 	/**
-	 * Register a Git Map command with Visual Studio Code.
+	 * Register a GitNext command with Visual Studio Code.
 	 * @param command A unique identifier for the command.
 	 * @param callback A command handler function.
 	 */
@@ -124,7 +124,7 @@ export class CommandManager extends Disposable {
 	/* Commands */
 
 	/**
-	 * The method run when the `git-map.view` command is invoked.
+	 * The method run when the `gitnext.view` command is invoked.
 	 * @param arg An optional argument passed to the command (when invoked from the Visual Studio Code Git Extension).
 	 */
 	private async view(arg: any) {
@@ -147,7 +147,7 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.viewFileHistory` command is invoked: open the Git Map View showing the history of a file.
+	 * The method run when the `gitnext.viewFileHistory` command is invoked: open the GitNext View showing the history of a file.
 	 * @param arg The URI of the file (when invoked from the Explorer or an editor's title), otherwise the file in the active text editor is used.
 	 */
 	private async viewFileHistory(arg: any) {
@@ -158,11 +158,11 @@ export class CommandManager extends Disposable {
 		}
 		const file = await this.getRepoOfFile(uri);
 		if (file === null) {
-			showErrorMessage(t('Unable to View File History: {0}', t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(uri))));
+			showErrorMessage(t('Unable to View File History: {0}', t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(uri))));
 			return;
 		}
 		if (file.path === '') {
-			// The root folder of a repository: its history is the whole Git Map View
+			// The root folder of a repository: its history is the whole GitNext View
 			GitGraphView.createOrShow(this.context.extensionPath, this.dataSource, this.extensionState, this.avatarManager, this.repoManager, this.logger, { repo: file.repo });
 			return;
 		}
@@ -190,11 +190,11 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.viewLineHistoryInGitMap` command is invoked: open the Git Map View showing the history of the
+	 * The method run when the `gitnext.viewLineHistoryInGitNext` command is invoked: open the GitNext View showing the history of the
 	 * selected lines (or the line the cursor is on) in the active text editor, or of the lines given by the Line History drawer.
 	 * @param arg The repository, file & lines in HEAD (from the Line History drawer), or undefined to use the active text editor.
 	 */
-	private async viewLineHistoryInGitMap(arg: any) {
+	private async viewLineHistoryInGitNext(arg: any) {
 		if (typeof arg === 'object' && arg !== null && typeof arg.repo === 'string' && typeof arg.filePath === 'string' && typeof arg.lineRange === 'object' && arg.lineRange !== null) {
 			const lineRange = { start: arg.lineRange.start, end: arg.lineRange.end };
 			const commit = await this.dataSource.getLatestCommitOfLines(arg.repo, arg.filePath, lineRange);
@@ -208,7 +208,7 @@ export class CommandManager extends Disposable {
 		}
 		const file = await this.getRepoOfFile(editor.document.uri);
 		if (file === null) {
-			showErrorMessage(t('Unable to View Line History: {0}', t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(editor.document.uri))));
+			showErrorMessage(t('Unable to View Line History: {0}', t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(editor.document.uri))));
 			return;
 		}
 		// The selected lines of the editor (which may have uncommitted changes) are mapped to the same lines in HEAD
@@ -223,45 +223,45 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.viewCommitInGitMap` command is invoked (by the link in the hover of the blame of a line): open the
-	 * Git Map View showing the details of a commit.
+	 * The method run when the `gitnext.viewCommitInGitNext` command is invoked (by the link in the hover of the blame of a line): open the
+	 * GitNext View showing the details of a commit.
 	 * @param repo The repository containing the commit.
 	 * @param hash The hash of the commit.
 	 */
-	private viewCommitInGitMap(repo: any, hash: any) {
+	private viewCommitInGitNext(repo: any, hash: any) {
 		if (typeof repo !== 'string' || typeof hash !== 'string') return;
 		GitGraphView.createOrShow(this.context.extensionPath, this.dataSource, this.extensionState, this.avatarManager, this.repoManager, this.logger, { repo: repo, commitDetails: { commitHash: hash, compareWithHash: null } });
 	}
 
 	/**
-	 * The method run when the `git-map.toggleLineBlame` command is invoked: show or hide the blame of the current line. The setting is
+	 * The method run when the `gitnext.toggleLineBlame` command is invoked: show or hide the blame of the current line. The setting is
 	 * changed where it's set (a workspace's setting overrides the user's), and the change is reported (also if GitLens shows the blame of the
 	 * current line, as it would otherwise look like nothing changed).
 	 */
 	private async toggleLineBlame() {
-		const config = vscode.workspace.getConfiguration('git-map'), values = config.inspect<boolean>('blame.currentLine'), show = !getConfig().blameCurrentLine;
+		const config = vscode.workspace.getConfiguration('gitnext'), values = config.inspect<boolean>('blame.currentLine'), show = !getConfig().blameCurrentLine;
 		const target = typeof values !== 'undefined' && typeof values.workspaceValue !== 'undefined' ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
 		await config.update('blame.currentLine', show, target);
-		vscode.window.setStatusBarMessage(show ? t('$(eye) Git Map: Current Line Blame On') : t('$(eye-closed) Git Map: Current Line Blame Off'), 4000);
+		vscode.window.setStatusBarMessage(show ? t('$(eye) GitNext: Current Line Blame On') : t('$(eye-closed) GitNext: Current Line Blame Off'), 4000);
 		if (vscode.extensions.getExtension('eamodio.gitlens') !== undefined && vscode.workspace.getConfiguration('gitlens').get<boolean>('currentLine.enabled', true)) {
 			// The message isn't awaited, as it's only resolved when it's closed
 			showInformationMessage(show
-				? t('Git Map shows the blame of the current line again. GitLens also shows it (the "gitlens.currentLine.enabled" setting).')
-				: t('Git Map no longer shows the blame of the current line. The blame still shown is GitLens\' (the "gitlens.currentLine.enabled" setting).'));
+				? t('GitNext shows the blame of the current line again. GitLens also shows it (the "gitlens.currentLine.enabled" setting).')
+				: t('GitNext no longer shows the blame of the current line. The blame still shown is GitLens\' (the "gitlens.currentLine.enabled" setting).'));
 		}
 	}
 
 	/**
-	 * Get the repository (known by Git Map) containing a file, and the path of the file within it.
+	 * Get the repository (known by GitNext) containing a file, and the path of the file within it.
 	 * @param uri The URI of the file.
-	 * @returns The repository & path, or NULL if the file isn't in a repository known by Git Map.
+	 * @returns The repository & path, or NULL if the file isn't in a repository known by GitNext.
 	 */
 	private getRepoOfFile(uri: vscode.Uri): Promise<{ repo: string, path: string } | null> {
 		return this.repoManager.getRepoAndPathOfFile(getPathFromUri(uri));
 	}
 
 	/**
-	 * The method run when the `git-map.addGitRepository` command is invoked.
+	 * The method run when the `gitnext.addGitRepository` command is invoked.
 	 */
 	private addGitRepository() {
 		if (this.gitExecutable === null) {
@@ -275,20 +275,20 @@ export class CommandManager extends Disposable {
 				if (isPathInWorkspace(path)) {
 					this.repoManager.registerRepo(path, false).then(status => {
 						if (status.error === null) {
-							showInformationMessage(t('The repository "{0}" was added to Git Map.', status.root!));
+							showInformationMessage(t('The repository "{0}" was added to GitNext.', status.root!));
 						} else {
-							showErrorMessage(t('{0} Therefore it could not be added to Git Map.', status.error));
+							showErrorMessage(t('{0} Therefore it could not be added to GitNext.', status.error));
 						}
 					});
 				} else {
-					showErrorMessage(t('The folder "{0}" is not within the opened Visual Studio Code workspace, and therefore could not be added to Git Map.', path));
+					showErrorMessage(t('The folder "{0}" is not within the opened Visual Studio Code workspace, and therefore could not be added to GitNext.', path));
 				}
 			}
 		}, () => { });
 	}
 
 	/**
-	 * The method run when the `git-map.removeGitRepository` command is invoked.
+	 * The method run when the `gitnext.removeGitRepository` command is invoked.
 	 */
 	private removeGitRepository() {
 		if (this.gitExecutable === null) {
@@ -303,21 +303,21 @@ export class CommandManager extends Disposable {
 		}));
 
 		vscode.window.showQuickPick(items, {
-			placeHolder: t('Select a repository to remove from Git Map:'),
+			placeHolder: t('Select a repository to remove from GitNext:'),
 			canPickMany: false
 		}).then((item) => {
 			if (item && item.description !== undefined) {
 				if (this.repoManager.ignoreRepo(item.description)) {
-					showInformationMessage(t('The repository "{0}" was removed from Git Map.', item.label));
+					showInformationMessage(t('The repository "{0}" was removed from GitNext.', item.label));
 				} else {
-					showErrorMessage(t('The repository "{0}" is not known to Git Map.', item.label));
+					showErrorMessage(t('The repository "{0}" is not known to GitNext.', item.label));
 				}
 			}
 		}, () => { });
 	}
 
 	/**
-	 * The method run when the `git-map.clearAvatarCache` command is invoked.
+	 * The method run when the `gitnext.clearAvatarCache` command is invoked.
 	 */
 	private clearAvatarCache() {
 		this.avatarManager.clearCache().then((errorInfo) => {
@@ -332,7 +332,7 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.fetch` or `git-map.cleanUpBranches` command is invoked: open a repository in Git Map, and fetch from
+	 * The method run when the `gitnext.fetch` or `gitnext.cleanUpBranches` command is invoked: open a repository in GitNext, and fetch from
 	 * its remote(s) or open the list of the branches that can be cleaned up.
 	 * @param command The command run when the repository is loaded.
 	 */
@@ -356,7 +356,7 @@ export class CommandManager extends Disposable {
 			}
 
 			vscode.window.showQuickPick(items, {
-				placeHolder: command === 'fetch' ? t('Select the repository you want to open in Git Map, and fetch from remote(s):') : t('Select the repository whose branches you want to clean up:'),
+				placeHolder: command === 'fetch' ? t('Select the repository you want to open in GitNext, and fetch from remote(s):') : t('Select the repository whose branches you want to clean up:'),
 				canPickMany: false
 			}).then((item) => {
 				if (item && item.description) {
@@ -379,7 +379,7 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.endAllWorkspaceCodeReviews` command is invoked.
+	 * The method run when the `gitnext.endAllWorkspaceCodeReviews` command is invoked.
 	 */
 	private endAllWorkspaceCodeReviews() {
 		this.extensionState.endAllWorkspaceCodeReviews();
@@ -387,7 +387,7 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.endSpecificWorkspaceCodeReview` command is invoked.
+	 * The method run when the `gitnext.endSpecificWorkspaceCodeReview` command is invoked.
 	 */
 	private endSpecificWorkspaceCodeReview() {
 		const codeReviews = this.extensionState.getCodeReviews();
@@ -415,7 +415,7 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.resumeWorkspaceCodeReview` command is invoked.
+	 * The method run when the `gitnext.resumeWorkspaceCodeReview` command is invoked.
 	 */
 	private resumeWorkspaceCodeReview() {
 		const codeReviews = this.extensionState.getCodeReviews();
@@ -444,23 +444,23 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.version` command is invoked.
+	 * The method run when the `gitnext.version` command is invoked.
 	 */
 	/**
-	 * The method run when the `git-map.selectGraphColourPreset` command is invoked.
+	 * The method run when the `gitnext.selectGraphColourPreset` command is invoked.
 	 */
 	private async selectGraphColourPreset() {
 		const current = getConfig().graphColourPreset;
 		const items: (vscode.QuickPickItem & { preset: string })[] = GRAPH_COLOUR_PRESET_NAMES.map((preset) => ({
 			label: t(preset),
 			description: preset === current ? t('Current') : undefined,
-			detail: preset === 'Default' ? t('The colours specified by "git-map.graph.colours"') : GRAPH_COLOUR_PRESETS[preset].join('  '),
+			detail: preset === 'Default' ? t('The colours specified by "gitnext.graph.colours"') : GRAPH_COLOUR_PRESETS[preset].join('  '),
 			preset: preset
 		}));
 		const selected = await vscode.window.showQuickPick(items, { placeHolder: t('Select the preset of colours used on the graph'), ignoreFocusOut: true });
 		if (selected) {
 			try {
-				const config = vscode.workspace.getConfiguration('git-map');
+				const config = vscode.workspace.getConfiguration('gitnext');
 				await config.update('graph.colourPreset', selected.preset, getSettingTarget(config, 'graph.colourPreset'));
 			} catch (_) {
 				showErrorMessage(t('Unable to save the Graph Colour Preset.'));
@@ -471,7 +471,7 @@ export class CommandManager extends Disposable {
 	private async version() {
 		try {
 			const gitGraphVersion = await getExtensionVersion(this.context);
-			const information = 'Git Map: ' + gitGraphVersion + '\nVisual Studio Code: ' + vscode.version + '\nOS: ' + os.type() + ' ' + os.arch() + ' ' + os.release() + '\nGit: ' + (this.gitExecutable !== null ? this.gitExecutable.version : '(none)');
+			const information = 'GitNext: ' + gitGraphVersion + '\nVisual Studio Code: ' + vscode.version + '\nOS: ' + os.type() + ' ' + os.arch() + ' ' + os.release() + '\nGit: ' + (this.gitExecutable !== null ? this.gitExecutable.version : '(none)');
 			vscode.window.showInformationMessage(information, { modal: true }, t('Copy')).then((selectedItem) => {
 				if (selectedItem === t('Copy')) {
 					copyToClipboard(information).then((result) => {
@@ -487,14 +487,14 @@ export class CommandManager extends Disposable {
 	}
 
 	/**
-	 * Opens a file in Visual Studio Code, based on a Git Map URI (from the Diff View).
-	 * The method run when the `git-map.openFile` command is invoked.
-	 * @param arg The Git Map URI.
+	 * Opens a file in Visual Studio Code, based on a GitNext URI (from the Diff View).
+	 * The method run when the `gitnext.openFile` command is invoked.
+	 * @param arg The GitNext URI.
 	 */
 	private openFile(arg?: vscode.Uri) {
 		const uri = arg || vscode.window.activeTextEditor?.document.uri;
 		if (typeof uri === 'object' && uri && uri.scheme === DiffDocProvider.scheme) {
-			// A Git Map URI has been provided
+			// A GitNext URI has been provided
 			const request = decodeDiffDocUri(uri);
 			return openFile(request.repo, request.filePath, request.commit, this.dataSource, vscode.ViewColumn.Active).then((errorInfo) => {
 				if (errorInfo !== null) {
@@ -566,7 +566,7 @@ interface CodeReviewQuickPickItem extends vscode.QuickPickItem {
 }
 
 /**
- * Get the commit whose details are opened when the Git Map View is loaded (selecting it in the history of a file or lines).
+ * Get the commit whose details are opened when the GitNext View is loaded (selecting it in the history of a file or lines).
  * @param commit The hash of the commit, or NULL.
  * @returns The part of the view's "load view to" that opens the commit's details.
  */

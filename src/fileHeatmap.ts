@@ -90,7 +90,7 @@ export class FileHeatmap extends Disposable {
 		};
 
 		const disposables: vscode.Disposable[] = [
-			vscode.commands.registerCommand('git-map.toggleFileHeatmap', () => this.toggle()),
+			vscode.commands.registerCommand('gitnext.toggleFileHeatmap', () => this.toggle()),
 			vscode.window.onDidChangeVisibleTextEditors((editors) => {
 				editors.forEach((editor) => {
 					if (this.shouldAnnotateDocument(editor.document)) {
@@ -133,7 +133,7 @@ export class FileHeatmap extends Disposable {
 		];
 		if (typeof onDidChangeConfiguration === 'function') {
 			disposables.push(onDidChangeConfiguration((e) => {
-				if (e.affectsConfiguration('git-map.heatmap') || e.affectsConfiguration('git-map.blame')) {
+				if (e.affectsConfiguration('gitnext.heatmap') || e.affectsConfiguration('gitnext.blame')) {
 					this.rebuildDecorationTypes();
 					refreshAll();
 				}
@@ -255,7 +255,7 @@ export class FileHeatmap extends Disposable {
 		const filePath = getPathFromUri(doc.uri);
 		const file = await this.repoManager.getRepoAndPathOfFile(filePath);
 		if (file === null) {
-			showErrorMessage(t('Unable to Toggle File Heatmap: {0}', t('The file {0} isn\'t in a repository known by Git Map.', filePath)));
+			showErrorMessage(t('Unable to Toggle File Heatmap: {0}', t('The file {0} isn\'t in a repository known by GitNext.', filePath)));
 			return;
 		}
 		this.files.set(key, { repo: file.repo, filePath: file.path, blame: null });
@@ -388,6 +388,6 @@ export class FileHeatmap extends Disposable {
 	}
 
 	private updateContext() {
-		vscode.commands.executeCommand('setContext', 'git-map:fileHeatmapShown', this.isWindowOrFileActive());
+		vscode.commands.executeCommand('setContext', 'gitnext:fileHeatmapShown', this.isWindowOrFileActive());
 	}
 }

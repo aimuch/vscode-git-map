@@ -14,7 +14,7 @@ type ProviderPick = vscode.QuickPickItem & { readonly provider: string | null };
 type ModelPick = vscode.QuickPickItem & { readonly model: string | null };
 
 /**
- * The method run when the `git-map.ai.switchModel` command is invoked: choose the provider & model of AI features (the default), or of one
+ * The method run when the `gitnext.ai.switchModel` command is invoked: choose the provider & model of AI features (the default), or of one
  * task (which can use the default model). The models of the chosen provider are listed (from Visual Studio Code, or the provider's
  * `/models` endpoint), and any model can also be entered.
  * @param arg The task (`'default'` or an `AiTaskKey`, also as `{ task }`); otherwise the default.
@@ -82,7 +82,7 @@ export async function switchAiModel(arg?: unknown): Promise<boolean> {
 
 	// 3. Save it
 	if (task === null) {
-		const config = vscode.workspace.getConfiguration('git-map');
+		const config = vscode.workspace.getConfiguration('gitnext');
 		try {
 			if (provider !== cfg.aiProvider) {
 				await config.update('ai.provider', provider, vscode.ConfigurationTarget.Global);
@@ -103,7 +103,7 @@ export async function switchAiModel(arg?: unknown): Promise<boolean> {
  * Save the provider & model of a task (NULL => the task uses the default model).
  */
 async function saveTaskModel(task: AiTaskKey, value: AiTaskModelOverride | null) {
-	const config = vscode.workspace.getConfiguration('git-map');
+	const config = vscode.workspace.getConfiguration('gitnext');
 	const current = Object.assign({}, <{ [key: string]: unknown }>(config.get('ai.taskModels') || {}));
 	if (value === null) delete current[task];
 	else current[task] = value;
@@ -120,10 +120,10 @@ function getProviderName(provider: string) {
 
 function getTitle(task: AiTaskKey | null) {
 	switch (task) {
-		case 'commitMessage': return t('Git Map: AI Model for Composing Commits');
-		case 'reviewChanges': return t('Git Map: AI Model for Reviewing Changes');
-		case 'resolveConflicts': return t('Git Map: AI Model for Resolving Conflicts');
-		case 'explainAndSearch': return t('Git Map: AI Model for Explaining & Searching');
-		default: return t('Git Map: Default AI Provider & Model');
+		case 'commitMessage': return t('GitNext: AI Model for Composing Commits');
+		case 'reviewChanges': return t('GitNext: AI Model for Reviewing Changes');
+		case 'resolveConflicts': return t('GitNext: AI Model for Resolving Conflicts');
+		case 'explainAndSearch': return t('GitNext: AI Model for Explaining & Searching');
+		default: return t('GitNext: Default AI Provider & Model');
 	}
 }

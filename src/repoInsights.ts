@@ -228,7 +228,7 @@ export class RepoInsights extends Disposable {
 		this.logger = logger;
 		RepoInsights.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.repoInsights', (arg?: unknown) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.repoInsights', (arg?: unknown) => this.show(arg)),
 			{
 				dispose: () => {
 					this.dataSeq.cancel();
@@ -253,7 +253,7 @@ export class RepoInsights extends Disposable {
 		const title = t('Insights: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.repoInsights',
+				'gitnext.repoInsights',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -303,15 +303,15 @@ export class RepoInsights extends Disposable {
 				this.panel.webview.postMessage({ command: 'insightsData', data: data });
 			}
 		} else if (msg.command === 'openTimeMachine' && typeof msg.filePath === 'string') {
-			await vscode.commands.executeCommand('git-map.fileTimeMachine', { repo: repo, filePath: msg.filePath });
+			await vscode.commands.executeCommand('gitnext.fileTimeMachine', { repo: repo, filePath: msg.filePath });
 		} else if (msg.command === 'openVisualHistory' && typeof msg.filePath === 'string') {
-			await vscode.commands.executeCommand('git-map.visualFileHistory', { repo: repo, filePath: msg.filePath });
-		} else if (msg.command === 'filterAuthorInGitMap' && typeof msg.author === 'string') {
-			await vscode.commands.executeCommand('git-map.viewAuthorInGitMap', repo, msg.author);
-		} else if (msg.command === 'filterMonthInGitMap' && typeof msg.month === 'string') {
+			await vscode.commands.executeCommand('gitnext.visualFileHistory', { repo: repo, filePath: msg.filePath });
+		} else if (msg.command === 'filterAuthorInGitNext' && typeof msg.author === 'string') {
+			await vscode.commands.executeCommand('gitnext.viewAuthorInGitNext', repo, msg.author);
+		} else if (msg.command === 'filterMonthInGitNext' && typeof msg.month === 'string') {
 			const range = getMonthDateRange(msg.month);
 			if (range !== null) {
-				await vscode.commands.executeCommand('git-map.viewDateRangeInGitMap', repo, range.after, range.before);
+				await vscode.commands.executeCommand('gitnext.viewDateRangeInGitNext', repo, range.after, range.before);
 			}
 		}
 	}
@@ -470,9 +470,9 @@ const RI_SCRIPT = `
 		} else if (vfh) {
 			vscode.postMessage({ command: 'openVisualHistory', filePath: vfh.dataset.vfh });
 		} else if (auth) {
-			vscode.postMessage({ command: 'filterAuthorInGitMap', author: auth.dataset.author });
+			vscode.postMessage({ command: 'filterAuthorInGitNext', author: auth.dataset.author });
 		} else if (mon) {
-			vscode.postMessage({ command: 'filterMonthInGitMap', month: mon.dataset.month });
+			vscode.postMessage({ command: 'filterMonthInGitNext', month: mon.dataset.month });
 		}
 	});
 	window.addEventListener('message', function (ev) {

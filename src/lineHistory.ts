@@ -45,8 +45,8 @@ interface ShownLineHistory {
 
 /**
  * Shows the history of lines: how they were changed by each commit (and the uncommitted changes), in the drawer (a view in the Secondary
- * Side Bar) or an inline window below the lines in the editor (the `git-map.lineHistory.location` Extension Setting). The drawer can follow
- * the cursor (the `git-map.lineHistory.followCursor` Extension Setting).
+ * Side Bar) or an inline window below the lines in the editor (the `gitnext.lineHistory.location` Extension Setting). The drawer can follow
+ * the cursor (the `gitnext.lineHistory.followCursor` Extension Setting).
  */
 export class LineHistory extends Disposable {
 	private static instance: LineHistory | null = null;
@@ -65,11 +65,11 @@ export class LineHistory extends Disposable {
 
 	/**
 	 * Creates the Line History.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param avatarManager The Git Map AvatarManager instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param avatarManager The GitNext AvatarManager instance.
 	 * @param onDidChangeConfiguration The Event emitting when the configuration changes.
-	 * @param logger The Git Map Logger instance.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(dataSource: DataSource, repoManager: RepoManager, avatarManager: AvatarManager, onDidChangeConfiguration: Event<vscode.ConfigurationChangeEvent>, logger: Logger) {
 		super();
@@ -89,32 +89,32 @@ export class LineHistory extends Disposable {
 			this.drawer,
 			this.inline,
 			vscode.window.registerWebviewViewProvider(LineHistoryDrawer.viewId, this.drawer),
-			vscode.commands.registerCommand('git-map.viewLineHistory', (arg: any) => this.viewLineHistory(arg)),
-			vscode.commands.registerCommand('git-map.lineHistory.switchToDrawer', () => this.switchLocation(LineHistoryLocation.Drawer)),
-			vscode.commands.registerCommand('git-map.lineHistory.switchToInline', () => this.switchLocation(LineHistoryLocation.InlineWindow)),
-			vscode.commands.registerCommand('git-map.lineHistory.followCursor', () => this.setFollowCursor(true)),
-			vscode.commands.registerCommand('git-map.lineHistory.stopFollowingCursor', () => this.setFollowCursor(false)),
-			vscode.commands.registerCommand('git-map.lineHistory.openInGitMap', () => this.openInGitMap()),
-			vscode.commands.registerCommand('git-map.lineHistory.refresh', () => this.refresh()),
-			vscode.commands.registerCommand('git-map.lineHistory.close', () => this.inline.close()),
-			entryCommand('git-map.lineHistory.openChanges', 'openChanges'),
-			entryCommand('git-map.lineHistory.openBefore', 'openBefore'),
-			entryCommand('git-map.lineHistory.viewCommit', 'viewCommit'),
-			entryCommand('git-map.lineHistory.copyRemoteLink', 'copyRemoteLink'),
-			vscode.commands.registerCommand('git-map.openLineChanges', (repo: any, hash: any, filePath: any, line: any) => this.openLineChanges(repo, hash, filePath, line)),
-			vscode.commands.registerCommand('git-map.copyRemoteLink', (repo: any, hash: any, filePath: any, start: any, end: any) => {
+			vscode.commands.registerCommand('gitnext.viewLineHistory', (arg: any) => this.viewLineHistory(arg)),
+			vscode.commands.registerCommand('gitnext.lineHistory.switchToDrawer', () => this.switchLocation(LineHistoryLocation.Drawer)),
+			vscode.commands.registerCommand('gitnext.lineHistory.switchToInline', () => this.switchLocation(LineHistoryLocation.InlineWindow)),
+			vscode.commands.registerCommand('gitnext.lineHistory.followCursor', () => this.setFollowCursor(true)),
+			vscode.commands.registerCommand('gitnext.lineHistory.stopFollowingCursor', () => this.setFollowCursor(false)),
+			vscode.commands.registerCommand('gitnext.lineHistory.openInGitNext', () => this.openInGitNext()),
+			vscode.commands.registerCommand('gitnext.lineHistory.refresh', () => this.refresh()),
+			vscode.commands.registerCommand('gitnext.lineHistory.close', () => this.inline.close()),
+			entryCommand('gitnext.lineHistory.openChanges', 'openChanges'),
+			entryCommand('gitnext.lineHistory.openBefore', 'openBefore'),
+			entryCommand('gitnext.lineHistory.viewCommit', 'viewCommit'),
+			entryCommand('gitnext.lineHistory.copyRemoteLink', 'copyRemoteLink'),
+			vscode.commands.registerCommand('gitnext.openLineChanges', (repo: any, hash: any, filePath: any, line: any) => this.openLineChanges(repo, hash, filePath, line)),
+			vscode.commands.registerCommand('gitnext.copyRemoteLink', (repo: any, hash: any, filePath: any, start: any, end: any) => {
 				if (typeof repo === 'string' && typeof hash === 'string' && typeof filePath === 'string' && typeof start === 'number' && typeof end === 'number') {
 					this.remoteLinkToLines(repo, hash, filePath, { start: start, end: end }, false).then((error) => {
 						if (error !== null) showErrorMessage(error);
 					});
 				}
 			}),
-			vscode.commands.registerCommand('git-map.copyRemoteLinkToLines', (arg?: unknown) => this.remoteLinkToSelectedLines(false, arg)),
-			vscode.commands.registerCommand('git-map.openLinesOnRemote', (arg?: unknown) => this.remoteLinkToSelectedLines(true, arg)),
+			vscode.commands.registerCommand('gitnext.copyRemoteLinkToLines', (arg?: unknown) => this.remoteLinkToSelectedLines(false, arg)),
+			vscode.commands.registerCommand('gitnext.openLinesOnRemote', (arg?: unknown) => this.remoteLinkToSelectedLines(true, arg)),
 			vscode.window.onDidChangeTextEditorSelection((event) => this.onSelectionChange(event.textEditor)),
 			avatarManager.onAvatar((event) => this.onAvatar(event.email, event.image)),
 			onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration('git-map.lineHistory.followCursor')) this.updateContext();
+				if (event.affectsConfiguration('gitnext.lineHistory.followCursor')) this.updateContext();
 			}),
 			{
 				dispose: () => {
@@ -160,7 +160,7 @@ export class LineHistory extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.viewLineHistory` command is invoked: show the history of the selected lines (or the line the cursor is
+	 * The method run when the `gitnext.viewLineHistory` command is invoked: show the history of the selected lines (or the line the cursor is
 	 * on) in the active text editor, or of the lines given (e.g. by a CodeLens).
 	 * @param arg The file & lines (`{ uri, start, end }`, where `uri` is a URI or its string), or undefined to use the active text editor.
 	 */
@@ -185,7 +185,7 @@ export class LineHistory extends Disposable {
 		}
 		const target = await this.getTarget(document.uri, range);
 		if (target === null) {
-			showErrorMessage(t('Unable to View Line History: {0}', t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(document.uri))));
+			showErrorMessage(t('Unable to View Line History: {0}', t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(document.uri))));
 			return;
 		}
 		await this.load(target, document.getText(), COMMITS_PER_LOAD, getConfig().lineHistoryLocation, true);
@@ -260,7 +260,7 @@ export class LineHistory extends Disposable {
 	 * @param location The location.
 	 */
 	private async switchLocation(location: LineHistoryLocation) {
-		const config = vscode.workspace.getConfiguration('git-map');
+		const config = vscode.workspace.getConfiguration('gitnext');
 		await config.update('lineHistory.location', location === LineHistoryLocation.InlineWindow ? 'Inline Window' : 'Drawer', getSettingTarget(config, 'lineHistory.location'));
 		if (this.shown === null) {
 			if (location === LineHistoryLocation.Drawer) await this.revealDrawer();
@@ -280,7 +280,7 @@ export class LineHistory extends Disposable {
 	 * @param follow TRUE => Follow the cursor, FALSE => Stop following the cursor.
 	 */
 	private async setFollowCursor(follow: boolean) {
-		const config = vscode.workspace.getConfiguration('git-map');
+		const config = vscode.workspace.getConfiguration('gitnext');
 		await config.update('lineHistory.followCursor', follow, getSettingTarget(config, 'lineHistory.followCursor'));
 		this.updateContext();
 		const editor = vscode.window.activeTextEditor;
@@ -291,7 +291,7 @@ export class LineHistory extends Disposable {
 	 * Update the context keys used by the menus of the drawer.
 	 */
 	private updateContext() {
-		vscode.commands.executeCommand('setContext', 'git-map:lineHistoryFollowCursor', getConfig().lineHistoryFollowCursor);
+		vscode.commands.executeCommand('setContext', 'gitnext:lineHistoryFollowCursor', getConfig().lineHistoryFollowCursor);
 	}
 
 	/**
@@ -326,15 +326,15 @@ export class LineHistory extends Disposable {
 	}
 
 	/**
-	 * Open the history of the lines that's shown in the Git Map View.
+	 * Open the history of the lines that's shown in the GitNext View.
 	 */
-	private openInGitMap() {
+	private openInGitNext() {
 		if (this.shown === null) return;
 		if (this.shown.history.headRange === null) {
 			showErrorMessage(t('Unable to View Line History: {0}', t('The selected lines haven\'t been committed yet.')));
 			return;
 		}
-		vscode.commands.executeCommand('git-map.viewLineHistoryInGitMap', { repo: this.shown.target.repo, filePath: this.shown.target.filePath, lineRange: this.shown.history.headRange });
+		vscode.commands.executeCommand('gitnext.viewLineHistoryInGitNext', { repo: this.shown.target.repo, filePath: this.shown.target.filePath, lineRange: this.shown.history.headRange });
 	}
 
 	/**
@@ -400,7 +400,7 @@ export class LineHistory extends Disposable {
 				}
 				break;
 			case 'viewCommit':
-				if (!uncommitted) await vscode.commands.executeCommand('git-map.viewCommitInGitMap', repo, entry.hash);
+				if (!uncommitted) await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', repo, entry.hash);
 				break;
 			case 'copyHash':
 				if (!uncommitted) error = await copyToClipboard(entry.hash);
@@ -440,7 +440,7 @@ export class LineHistory extends Disposable {
 		const editor = vscode.window.activeTextEditor;
 		if (typeof editor === 'undefined' || editor.document.uri.scheme !== 'file') return fail(t('Open a file in an editor, and select the lines.'));
 		const target = await this.getTarget(editor.document.uri, isGutterMenuArg(arg) && arg.uri.toString() === editor.document.uri.toString() ? getGutterMenuLines(arg) : getSelectedLines(editor.selection));
-		if (target === null) return fail(t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(editor.document.uri)));
+		if (target === null) return fail(t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(editor.document.uri)));
 		const head = await this.dataSource.getHeadHash(target.repo), lines = await this.dataSource.getLinesInHead(target.repo, target.filePath, target.range, editor.document.getText());
 		if (head === null || lines === null) return fail(t('The selected lines haven\'t been committed yet.'));
 		const error = await this.remoteLinkToLines(target.repo, head, target.filePath, lines, open);
@@ -556,10 +556,10 @@ export class LineHistory extends Disposable {
 	}
 
 	/**
-	 * Get the lines of a file (in a repository known by Git Map).
+	 * Get the lines of a file (in a repository known by GitNext).
 	 * @param uri The file.
 	 * @param range The lines.
-	 * @returns The lines, or NULL if the file isn't in a repository known by Git Map.
+	 * @returns The lines, or NULL if the file isn't in a repository known by GitNext.
 	 */
 	private async getTarget(uri: vscode.Uri, range: GitLineRange): Promise<LineHistoryTarget | null> {
 		const filePath = getPathFromUri(uri), file = await this.repoManager.getRepoAndPathOfFile(filePath);

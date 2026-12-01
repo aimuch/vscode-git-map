@@ -1,8 +1,8 @@
 /**
  * End-to-End Test Suite - Runs inside the Extension Host of a real instance of Visual Studio Code (see ./run.js).
  *
- * The checks drive Git Map the way a user does (running its commands, and the messages exchanged between the
- * Git Map View's Webview and the extension), against real Git repositories. Each check writes its result to the
+ * The checks drive GitNext the way a user does (running its commands, and the messages exchanged between the
+ * GitNext View's Webview and the extension), against real Git repositories. Each check writes its result to the
  * report, so that the run can be verified & repeated.
  */
 const cp = require('child_process');
@@ -95,7 +95,7 @@ function realpath(p) {
 }
 
 /**
- * Create a new repository for a check that changes it (outside of the workspace, so that it isn't discovered by Git Map).
+ * Create a new repository for a check that changes it (outside of the workspace, so that it isn't discovered by GitNext).
  * @param name The name of the repository.
  * @param files The files committed in the first commit of the repository.
  * @returns The path of the repository.
@@ -106,7 +106,7 @@ function createScratchRepo(name, files) {
 	fs.mkdirSync(repo, { recursive: true });
 	git(repo, 'init', '-q', '-b', 'main');
 	git(repo, 'config', 'commit.gpgsign', 'false');
-	// The identity used by the Git commands that Git Map runs (the global Git config isn't used by the checks)
+	// The identity used by the Git commands that GitNext runs (the global Git config isn't used by the checks)
 	git(repo, 'config', 'user.name', 'E2E Committer');
 	git(repo, 'config', 'user.email', 'committer@example.com');
 	Object.keys(files).forEach((file) => fs.writeFileSync(path.join(repo, file), files[file]));
@@ -127,7 +127,7 @@ function commitFile(repo, file, contents, message) {
 }
 
 /**
- * Instrument the Git Map View, recording the messages exchanged between its Webview and the extension.
+ * Instrument the GitNext View, recording the messages exchanged between its Webview and the extension.
  */
 function instrumentGitGraphView(extensionPath) {
 	const { GitGraphView } = require(path.join(extensionPath, 'out', 'gitGraphView.js'));
@@ -154,7 +154,7 @@ function instrumentGitGraphView(extensionPath) {
 }
 
 function getGitGraphTabs() {
-	return vscode.window.tabGroups.all.flatMap((group) => group.tabs).filter((tab) => tab.input instanceof vscode.TabInputWebview && tab.label === 'Git Map');
+	return vscode.window.tabGroups.all.flatMap((group) => group.tabs).filter((tab) => tab.input instanceof vscode.TabInputWebview && tab.label === 'GitNext');
 }
 
 /**
@@ -173,38 +173,38 @@ function marker(record) {
 }
 
 async function run() {
-	const extension = vscode.extensions.getExtension('aimdev.git-map');
-	assert(extension, 'The Git Map extension is not loaded');
+	const extension = vscode.extensions.getExtension('aimdev.gitnext');
+	assert(extension, 'The GitNext extension is not loaded');
 	const { GitGraphView, record } = instrumentGitGraphView(extension.extensionPath);
 	await extension.activate();
 
 	const main = realpath(fixtures.main), sub = realpath(fixtures.sub), wt = realpath(fixtures.wt);
 
-	// Get the open Git Map View (opening it if a previous check failed to), so that each check is independent of the others
+	// Get the open GitNext View (opening it if a previous check failed to), so that each check is independent of the others
 	const getView = async () => {
-		if (!GitGraphView.currentPanel) await vscode.commands.executeCommand('git-map.view');
-		return waitFor('the Git Map View to open', () => GitGraphView.currentPanel);
+		if (!GitGraphView.currentPanel) await vscode.commands.executeCommand('gitnext.view');
+		return waitFor('the GitNext View to open', () => GitGraphView.currentPanel);
 	};
 
-	await check('activation', 'Git Map activates in this version of Visual Studio Code (onStartupFinished)', async () => {
+	await check('activation', 'GitNext activates in this version of Visual Studio Code (onStartupFinished)', async () => {
 		const packageJson = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'package.json'), 'utf8'));
 		assert(extension.isActive, 'The extension is not active');
 		assert(JSON.stringify(packageJson.activationEvents) === '["onStartupFinished"]', 'Unexpected activation events: ' + JSON.stringify(packageJson.activationEvents));
 		return 'Visual Studio Code ' + vscode.version + ', engines.vscode ' + packageJson.engines.vscode;
 	});
 
-	await check('#903', '"View Git Map" is contributed to the scm/repository menu (Source Control Repositories view)', async () => {
+	await check('#903', '"View GitNext" is contributed to the scm/repository menu (Source Control Repositories view)', async () => {
 		const menus = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'package.json'), 'utf8')).contributes.menus;
 		const repositoryMenu = menus['scm/repository'] || [];
-		assert(repositoryMenu.some((item) => item.command === 'git-map.view' && item.group === 'inline' && item.when.includes('\'Inline\'')), 'No inline scm/repository menu item');
-		assert(repositoryMenu.some((item) => item.command === 'git-map.view' && item.group !== 'inline' && item.when.includes('\'More Actions\'')), 'No "More Actions" scm/repository menu item');
+		assert(repositoryMenu.some((item) => item.command === 'gitnext.view' && item.group === 'inline' && item.when.includes('\'Inline\'')), 'No inline scm/repository menu item');
+		assert(repositoryMenu.some((item) => item.command === 'gitnext.view' && item.group !== 'inline' && item.when.includes('\'More Actions\'')), 'No "More Actions" scm/repository menu item');
 	});
 
-	await check('status-bar', 'The Status Bar Item displays the Git Map icon and / or text, as configured by git-map.statusBarItemDisplay', async () => {
+	await check('status-bar', 'The Status Bar Item displays the GitNext icon and / or text, as configured by gitnext.statusBarItemDisplay', async () => {
 		const packageJson = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'package.json'), 'utf8'));
-		const icon = packageJson.contributes.icons['git-map-logo'];
-		assert(icon && fs.statSync(path.join(extension.extensionPath, icon.default.fontPath)).size > 0, 'The git-map-logo icon font is missing');
-		for (const colorIconId of ['git-map-logo-color', 'git-map-rocket-color', 'git-map-commit-color', 'git-map-eye-color', 'git-map-zen-color']) {
+		const icon = packageJson.contributes.icons['gitnext-logo'];
+		assert(icon && fs.statSync(path.join(extension.extensionPath, icon.default.fontPath)).size > 0, 'The gitnext-logo icon font is missing');
+		for (const colorIconId of ['gitnext-logo-color', 'gitnext-rocket-color', 'gitnext-commit-color', 'gitnext-eye-color', 'gitnext-zen-color']) {
 			const cIcon = packageJson.contributes.icons[colorIconId];
 			assert(cIcon && fs.statSync(path.join(extension.extensionPath, cIcon.default.fontPath)).size > 0, 'The ' + colorIconId + ' icon font is missing');
 		}
@@ -218,31 +218,31 @@ async function run() {
 		let colorText = '';
 		try {
 			for (const display of ['Icon', 'Text', 'Icon & Text']) {
-				await vscode.workspace.getConfiguration('git-map').update('statusBarItemDisplay', display, vscode.ConfigurationTarget.Global);
-				onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'git-map' || section === 'git-map.statusBarItemDisplay' });
+				await vscode.workspace.getConfiguration('gitnext').update('statusBarItemDisplay', display, vscode.ConfigurationTarget.Global);
+				onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'gitnext' || section === 'gitnext.statusBarItemDisplay' });
 				texts[display] = statusBarItem.statusBarItem.text;
 			}
-			await vscode.workspace.getConfiguration('git-map').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
-			await vscode.workspace.getConfiguration('git-map').update('ui.iconColorStyle', 'colorful', vscode.ConfigurationTarget.Global);
-			onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'git-map' || section === 'git-map.ui.iconColorStyle' });
+			await vscode.workspace.getConfiguration('gitnext').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('ui.iconColorStyle', 'colorful', vscode.ConfigurationTarget.Global);
+			onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'gitnext' || section === 'gitnext.ui.iconColorStyle' });
 			colorText = statusBarItem.statusBarItem.text;
-			assert(colorText === '$(git-map-logo-color) Git Map' && typeof statusBarItem.statusBarItem.color === 'undefined', 'Unexpected colorful Status Bar text/color: ' + colorText);
+			assert(colorText === '$(gitnext-logo-color) GitNext' && typeof statusBarItem.statusBarItem.color === 'undefined', 'Unexpected colorful Status Bar text/color: ' + colorText);
 			await sleep(600);
 			await screenshot('status-bar-colorful');
 		} finally {
-			await vscode.workspace.getConfiguration('git-map').update('ui.iconColorStyle', undefined, vscode.ConfigurationTarget.Global);
-			await vscode.workspace.getConfiguration('git-map').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('ui.iconColorStyle', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
 			statusBarItem.dispose();
 			logger.dispose();
 		}
-		assert(texts['Icon'] === '$(git-map-logo)' && texts['Text'] === 'Git Map' && texts['Icon & Text'] === '$(git-map-logo) Git Map', 'Unexpected texts: ' + JSON.stringify(texts));
+		assert(texts['Icon'] === '$(gitnext-logo)' && texts['Text'] === 'GitNext' && texts['Icon & Text'] === '$(gitnext-logo) GitNext', 'Unexpected texts: ' + JSON.stringify(texts));
 		return JSON.stringify(Object.assign({}, texts, { colorful: colorText }));
 	});
 
-	await check('#794', 'The "View Git Map" command opens the view when invoked with a null argument', async () => {
+	await check('#794', 'The "View GitNext" command opens the view when invoked with a null argument', async () => {
 		const since = marker(record);
-		await vscode.commands.executeCommand('git-map.view', null);
-		await waitFor('the Git Map View to open', () => GitGraphView.currentPanel && getGitGraphTabs().length === 1, 10000);
+		await vscode.commands.executeCommand('gitnext.view', null);
+		await waitFor('the GitNext View to open', () => GitGraphView.currentPanel && getGitGraphTabs().length === 1, 10000);
 		// The Webview's script runs & requests the repositories, i.e. the Webview's resources load in this version of Visual Studio Code
 		await waitFor('the Webview to request data', () => record.requests.slice(since.requests).some((msg) => msg.command === 'loadRepoInfo'));
 		return 'Webview requests: ' + Array.from(new Set(record.requests.map((msg) => msg.command))).join(', ');
@@ -316,42 +316,42 @@ async function run() {
 		return 'Repositories: ' + repos.map((repo) => path.relative(realpath(fixtures.workspace), repo)).join(', ');
 	});
 
-	// Migrating the Extension Settings from git-graph.* to git-map.* (run.js sets them under their old names). The ways it could go wrong,
+	// Migrating the Extension Settings from git-graph.* to gitnext.* (run.js sets them under their old names). The ways it could go wrong,
 	// which this check asserts don't happen: a value isn't copied (losing the user's setting), a value already set under the new name is
 	// overwritten, a value is copied to a different scope (user / workspace), legacy names & values that are arrays aren't copied, the
-	// settings are read before they're copied (#668 relies on git-map.maxDepthOfRepoSearch being copied before the repositories are
+	// settings are read before they're copied (#668 relies on gitnext.maxDepthOfRepoSearch being copied before the repositories are
 	// discovered), the old settings are removed without asking, the migration runs again (copying a value the user has reset since), and
 	// removing the old settings fails (as they're no longer registered) or also removes the new ones.
-	await check('settings-migration', '[Rename] The git-graph.* Extension Settings are copied to git-map.* when Git Map starts (once for the user & the workspace), and can then be removed', async () => {
+	await check('settings-migration', '[Rename] The git-graph.* Extension Settings are copied to gitnext.* when GitNext starts (once for the user & the workspace), and can then be removed', async () => {
 		const { migrateSettings, removeOldSettings } = require(path.join(extension.extensionPath, 'out', 'settingsMigration.js'));
 		const { Logger } = require(path.join(extension.extensionPath, 'out', 'logger.js'));
 		const user = (section, name) => vscode.workspace.getConfiguration(section).inspect(name).globalValue;
 		const workspace = (section, name) => vscode.workspace.getConfiguration(section).inspect(name).workspaceValue;
 		const memento = (migrated) => {
-			const values = { settingsMigratedToGitMap: migrated };
+			const values = { settingsMigratedToGitNext: migrated };
 			return { get: (key, defaultValue) => key in values ? values[key] : defaultValue, update: async (key, value) => { values[key] = value; }, keys: () => Object.keys(values), values: values };
 		};
 
-		// Copied when Git Map started
-		assert(user('git-map', 'maxDepthOfRepoSearch') === 2 && user('git-map', 'integratedTerminalShell') === '/bin/sh', 'The user settings weren\'t copied');
-		assert(user('git-map', 'repository.commits.mute.mergeCommits') === true && JSON.stringify(user('git-map', 'customEmojiShortcodeMappings')) === JSON.stringify([{ shortcode: ':e2e-migrated:', emoji: '✅' }]), 'The legacy name or the array wasn\'t copied');
-		assert(user('git-map', 'muteMergeCommits') === undefined && workspace('git-map', 'commitOrdering') === undefined, 'A deprecated (legacy) name was set');
-		assert(user('git-map', 'tabIconColourTheme') === 'colour', 'The setting already set under its new name was overwritten');
-		assert(workspace('git-map', 'fileEncoding') === 'utf8' && workspace('git-map', 'repository.commits.order') === 'date' && user('git-map', 'fileEncoding') === undefined && user('git-map', 'repository.commits.order') === undefined, 'The workspace settings weren\'t copied to the workspace');
+		// Copied when GitNext started
+		assert(user('gitnext', 'maxDepthOfRepoSearch') === 2 && user('gitnext', 'integratedTerminalShell') === '/bin/sh', 'The user settings weren\'t copied');
+		assert(user('gitnext', 'repository.commits.mute.mergeCommits') === true && JSON.stringify(user('gitnext', 'customEmojiShortcodeMappings')) === JSON.stringify([{ shortcode: ':e2e-migrated:', emoji: '✅' }]), 'The legacy name or the array wasn\'t copied');
+		assert(user('gitnext', 'muteMergeCommits') === undefined && workspace('gitnext', 'commitOrdering') === undefined, 'A deprecated (legacy) name was set');
+		assert(user('gitnext', 'tabIconColourTheme') === 'colour', 'The setting already set under its new name was overwritten');
+		assert(workspace('gitnext', 'fileEncoding') === 'utf8' && workspace('gitnext', 'repository.commits.order') === 'date' && user('gitnext', 'fileEncoding') === undefined && user('gitnext', 'repository.commits.order') === undefined, 'The workspace settings weren\'t copied to the workspace');
 		assert(user('git-graph', 'maxDepthOfRepoSearch') === 2 && workspace('git-graph', 'fileEncoding') === 'utf8', 'The old settings were removed without asking');
 
 		const logger = new Logger();
 		try {
 			// Once migrated, a setting the user resets isn't copied again
-			await vscode.workspace.getConfiguration('git-map').update('tabIconColourTheme', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('tabIconColourTheme', undefined, vscode.ConfigurationTarget.Global);
 			const again = await migrateSettings(memento(true), memento(true), extension.packageJSON, logger);
-			assert(again.copied.length === 0 && user('git-map', 'tabIconColourTheme') === undefined, 'The settings were migrated again: ' + JSON.stringify(again.copied));
+			assert(again.copied.length === 0 && user('gitnext', 'tabIconColourTheme') === undefined, 'The settings were migrated again: ' + JSON.stringify(again.copied));
 
-			// Migrating (as when Git Map starts for the first time) only copies the settings that aren't set under their new names
+			// Migrating (as when GitNext starts for the first time) only copies the settings that aren't set under their new names
 			const globalState = memento(false), workspaceState = memento(false);
 			const result = await migrateSettings(globalState, workspaceState, extension.packageJSON, logger);
-			assert(JSON.stringify(result.copied) === JSON.stringify(['git-map.tabIconColourTheme (User)']) && user('git-map', 'tabIconColourTheme') === 'grey' && result.errors.length === 0, 'Unexpected migration: ' + JSON.stringify(result));
-			assert(globalState.values.settingsMigratedToGitMap === true && workspaceState.values.settingsMigratedToGitMap === true, 'The migration wasn\'t recorded');
+			assert(JSON.stringify(result.copied) === JSON.stringify(['gitnext.tabIconColourTheme (User)']) && user('gitnext', 'tabIconColourTheme') === 'grey' && result.errors.length === 0, 'Unexpected migration: ' + JSON.stringify(result));
+			assert(globalState.values.settingsMigratedToGitNext === true && workspaceState.values.settingsMigratedToGitNext === true, 'The migration wasn\'t recorded');
 			const oldNames = result.oldValues.map((value) => value.name + (value.target === vscode.ConfigurationTarget.Global ? ' (User)' : ' (Workspace)')).sort();
 
 			// Removing the old settings (from the notification) removes them from the settings files, keeping the new settings
@@ -359,15 +359,15 @@ async function run() {
 			const userSettings = fs.readFileSync(path.join(path.dirname(fixtures.workspace), 'user-data', 'User', 'settings.json'), 'utf8');
 			const workspaceSettings = fs.readFileSync(path.join(fixtures.workspace, '.vscode', 'settings.json'), 'utf8');
 			assert(errors.length === 0 && !userSettings.includes('"git-graph.') && !workspaceSettings.includes('"git-graph.'), 'The old settings weren\'t removed: ' + errors.join(', ') + '\n' + userSettings + '\n' + workspaceSettings);
-			assert(user('git-map', 'maxDepthOfRepoSearch') === 2 && workspace('git-map', 'fileEncoding') === 'utf8' && user('git-map', 'repository.commits.mute.mergeCommits') === true, 'The new settings were removed');
+			assert(user('gitnext', 'maxDepthOfRepoSearch') === 2 && workspace('gitnext', 'fileEncoding') === 'utf8' && user('gitnext', 'repository.commits.mute.mergeCommits') === true, 'The new settings were removed');
 			return 'Copied at startup (user: maxDepthOfRepoSearch, integratedTerminalShell, muteMergeCommits → repository.commits.mute.mergeCommits, customEmojiShortcodeMappings; workspace: fileEncoding, commitOrdering → repository.commits.order; tabIconColourTheme kept); not migrated again; removed ' + oldNames.join(', ');
 		} finally {
-			await vscode.workspace.getConfiguration('git-map').update('tabIconColourTheme', 'colour', vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('tabIconColourTheme', 'colour', vscode.ConfigurationTarget.Global);
 		}
 	});
 
 	await check('#935', 'Commits after a commit whose subject contains a raw CR character are loaded (from the Webview)', async () => {
-		await vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file(main) }); // As invoked from the Source Control View
+		await vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file(main) }); // As invoked from the Source Control View
 		const response = await waitForCommitsLoaded(record, main, { requests: 0, responses: 0 }); // The repository may already have been loaded when the view was opened
 		const hashes = response.commits.map((commit) => commit.hash);
 		const crCommit = response.commits.find((commit) => commit.hash === fixtures.crCommit);
@@ -436,7 +436,7 @@ async function run() {
 		const stats = result.stats;
 		assert(JSON.stringify(stats[fixtures.firstCommit]) === JSON.stringify({ files: 1, additions: 1, deletions: 0 }) && JSON.stringify(stats[fixtures.secondAuthorCommit]) === JSON.stringify({ files: 1, additions: 1, deletions: 1 }) && stats[fixtures.headCommit].files === 2 && stats['*'] === null, 'Unexpected stats: ' + JSON.stringify(stats));
 		// A merge commit is compared to its first parent
-		const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'git-map-e2e-merge-'));
+		const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-e2e-merge-'));
 		try {
 			git(repo, 'init', '-q', '-b', 'main');
 			fs.writeFileSync(path.join(repo, 'a.txt'), '1\n');
@@ -480,8 +480,8 @@ async function run() {
 	await check('ui-file-history', '[Redesign] The history of a file follows it through renames, with the parents of its commits rewritten (so the graph is connected), the changes to the file in each commit, and its diff', async () => {
 		const dataSource = (await getView()).dataSource;
 		const commands = await vscode.commands.getCommands(true);
-		assert(commands.includes('git-map.viewFileHistory'), 'The View File History command isn\'t registered');
-		const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'git-map-e2e-history-')); // Outside of the workspace, so it isn't discovered
+		assert(commands.includes('gitnext.viewFileHistory'), 'The View File History command isn\'t registered');
+		const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-e2e-history-')); // Outside of the workspace, so it isn't discovered
 		try {
 			git(repo, 'init', '-q', '-b', 'main');
 			fs.mkdirSync(path.join(repo, 'dir'));
@@ -520,11 +520,11 @@ async function run() {
 		}
 	});
 
-	await check('ui-file-history-command', '[Redesign] The "View File History in Git Map" command opens the view showing the history of the file (relative to its repository)', async () => {
+	await check('ui-file-history-command', '[Redesign] The "View File History in GitNext" command opens the view showing the history of the file (relative to its repository)', async () => {
 		await getView();
 		await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 		const since = { requests: record.requests.length, responses: record.responses.length };
-		await vscode.commands.executeCommand('git-map.viewFileHistory', vscode.Uri.file(path.join(main, 'file.txt')));
+		await vscode.commands.executeCommand('gitnext.viewFileHistory', vscode.Uri.file(path.join(main, 'file.txt')));
 		const request = await waitFor('the history of file.txt to be requested', () => record.requests.slice(since.requests).find((msg) => msg.command === 'loadCommits' && msg.repo === main && msg.filePath === 'file.txt'));
 		const response = await waitFor('the history to be loaded', () => record.responses.slice(since.responses).find((msg) => msg.command === 'loadCommits' && msg.refreshId === request.refreshId));
 		const hashes = response.commits.map((commit) => commit.hash);
@@ -546,7 +546,7 @@ async function run() {
 		const reflogBefore = git(main, 'reflog', '--format=%gs').split('\n').length;
 		const error = await dataSource.rebase(main, fixtures.injectionBranch, 'Branch', false, true);
 		assert(error === null, 'Rebase returned an error: ' + error);
-		const terminal = vscode.window.terminals.find((terminal) => terminal.name === 'Git Map: Rebase on "' + fixtures.injectionBranch + '"');
+		const terminal = vscode.window.terminals.find((terminal) => terminal.name === 'GitNext: Rebase on "' + fixtures.injectionBranch + '"');
 		assert(terminal, 'The interactive rebase terminal was not opened');
 		// The rebase runs in the Integrated Terminal, wait for it to finish
 		await waitFor('the interactive rebase to finish', () => {
@@ -604,7 +604,7 @@ async function run() {
 		return 'main: ' + git(repo, 'log', '--format=%s', '-4').split('\n').join(' ← ');
 	});
 
-	// Undoing Git Map's actions. The ways it could go wrong, which these checks assert don't happen: losing uncommitted changes or
+	// Undoing GitNext's actions. The ways it could go wrong, which these checks assert don't happen: losing uncommitted changes or
 	// untracked files, undoing after the repository was changed by something else (or while a merge is in progress), restoring a
 	// different commit / tag object than was there, losing a branch's upstream, and offering to undo after it was undone.
 	const undoHelpers = (view, repo) => {
@@ -648,7 +648,7 @@ async function run() {
 
 		// Undo is refused when the repository has been changed by something else since
 		await respond({ command: 'merge', repo: repo, obj: 'feature', actionOn: 'Branch', createNewCommit: true, squash: false, noCommit: false }, 'merge');
-		git(repo, 'commit', '-q', '--allow-empty', '-m', 'Committed outside of Git Map');
+		git(repo, 'commit', '-q', '--allow-empty', '-m', 'Committed outside of GitNext');
 		const afterExternal = git(repo, 'rev-parse', 'HEAD');
 		const refused = await undo();
 		assert(refused !== null && refused.includes('has changed') && git(repo, 'rev-parse', 'HEAD') === afterExternal, 'Undo wasn\'t refused after an external commit: ' + refused);
@@ -948,7 +948,7 @@ async function run() {
 		return results.join('; ');
 	});
 
-	await check('visual-file-history', '[GitLens] "Visual File History" shows the commits that changed a file (following renames) on a timeline by author, from the Explorer / an editor (a URI) or the Git Map View (a repository & path)', async () => {
+	await check('visual-file-history', '[GitLens] "Visual File History" shows the commits that changed a file (following renames) on a timeline by author, from the Explorer / an editor (a URI) or the GitNext View (a repository & path)', async () => {
 		const view = await getView();
 		const { VisualFileHistory } = require(path.join(extension.extensionPath, 'out', 'visualFileHistory.js'));
 		const repo = createScratchRepo('visual-file-history', { 'old.txt': '1\n' });
@@ -958,7 +958,7 @@ async function run() {
 		git(repo, 'commit', '-q', '-m', 'Rename');
 		commitFile(repo, 'new.txt', '1\n2\n3\n', 'Add another line');
 		try {
-			await vscode.commands.executeCommand('git-map.visualFileHistory', vscode.Uri.file(path.join(repo, 'new.txt')));
+			await vscode.commands.executeCommand('gitnext.visualFileHistory', vscode.Uri.file(path.join(repo, 'new.txt')));
 			const shown = await waitFor('the Visual File History', () => VisualFileHistory.getInstance().getShown());
 			assert(shown.repo === repo && shown.filePath === 'new.txt' && shown.commits === 4, 'Unexpected history: ' + JSON.stringify({ repo: shown.repo, filePath: shown.filePath, commits: shown.commits }));
 			assert(shown.html.includes('Content-Security-Policy') && shown.html.includes('Add another line') && shown.html.includes('E2E Author') && shown.html.includes('"f":"old.txt"'), 'The page doesn\'t show the commits');
@@ -966,10 +966,10 @@ async function run() {
 			await sleep(500);
 			await screenshot('visual-file-history');
 
-			// From the Git Map View
+			// From the GitNext View
 			await view.respondToMessage({ command: 'viewVisualFileHistory', repo: repo, filePath: 'new.txt' });
 			await waitFor('the history to be shown again', () => { const again = VisualFileHistory.getInstance().getShown(); return again !== null && again.commits === 4; });
-			return 'Showed 4 commits of new.txt (including those before it was renamed), from a URI and from the Git Map View';
+			return 'Showed 4 commits of new.txt (including those before it was renamed), from a URI and from the GitNext View';
 		} finally {
 			await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 		}
@@ -986,7 +986,7 @@ async function run() {
 		commitFile(repo, 'app.py', 'def greet(name="world"):\n    return f"hello {name}"\n\ndef helper():\n    return 42\n', 'Parameterize greet');
 		fs.writeFileSync(path.join(repo, 'app.py'), 'def greet(name="world"):\n    return f"hello {name}!"\n\ndef helper():\n    return 99\n');
 		try {
-			await vscode.commands.executeCommand('git-map.fileTimeMachine', vscode.Uri.file(path.join(repo, 'app.py')));
+			await vscode.commands.executeCommand('gitnext.fileTimeMachine', vscode.Uri.file(path.join(repo, 'app.py')));
 			const shown = await waitFor('the File Time Machine', () => FileTimeMachine.getInstance().getShown());
 			assert(shown.repo === repo && shown.filePath === 'app.py' && shown.entries === 5, 'Unexpected File Time Machine entries: ' + JSON.stringify({ repo: shown.repo, filePath: shown.filePath, entries: shown.entries }));
 			assert(shown.html.includes('ftmRulerDock') && shown.html.includes('ftmZoomSlider') && shown.html.includes('LIVE') && shown.html.includes('Parameterize greet'), 'File Time Machine HTML missing expected elements');
@@ -995,7 +995,7 @@ async function run() {
 			await screenshot('file-time-machine');
 
 			await view.respondToMessage({ command: 'viewFileTimeMachine', repo: repo, filePath: 'app.py' });
-			await waitFor('File Time Machine reopened from Git Map View', () => {
+			await waitFor('File Time Machine reopened from GitNext View', () => {
 				const again = FileTimeMachine.getInstance().getShown();
 				return again !== null && again.entries === 5;
 			});
@@ -1021,7 +1021,7 @@ async function run() {
 			cp.execFileSync('git', ['commit', '-q', '-m', subject], { cwd: repo, env: Object.assign({}, GIT_ENV, { GIT_AUTHOR_NAME: author, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date }) });
 		});
 		try {
-			await vscode.commands.executeCommand('git-map.visualFileHistory', { repo: repo, filePath: 'code.txt' });
+			await vscode.commands.executeCommand('gitnext.visualFileHistory', { repo: repo, filePath: 'code.txt' });
 			await waitFor('the Visual File History', () => { const shown = VisualFileHistory.getInstance().getShown(); return shown !== null && shown.repo === repo; });
 			// Run a test script in the page itself (its messages are still handled by the extension)
 			const panel = VisualFileHistory.getInstance().panel;
@@ -1060,14 +1060,14 @@ async function run() {
 		}
 	});
 
-	await check('blame-options', '[GitLens] The blame of the current line is shown in the Status Bar (git-map.blame.statusBar), and blame can ignore whitespace changes (git-map.blame.ignoreWhitespace) and the commits listed in .git-blame-ignore-revs', async () => {
+	await check('blame-options', '[GitLens] The blame of the current line is shown in the Status Bar (gitnext.blame.statusBar), and blame can ignore whitespace changes (gitnext.blame.ignoreWhitespace) and the commits listed in .git-blame-ignore-revs', async () => {
 		const view = await getView(), dataSource = view.dataSource;
 		const { LineBlame } = require(path.join(extension.extensionPath, 'out', 'lineBlame.js'));
 		const repo = createScratchRepo('blame-options', { 'code.txt': 'one\ntwo\n' });
 		const first = git(repo, 'rev-parse', 'HEAD');
 		const reindent = commitFile(repo, 'code.txt', '    one\ntwo\n', 'Reindent');
 		await view.repoManager.registerRepo(repo, false);
-		const config = () => vscode.workspace.getConfiguration('git-map');
+		const config = () => vscode.workspace.getConfiguration('gitnext');
 		const lineBlame = LineBlame.getInstance(), contents = '    one\ntwo\n';
 		const results = [];
 		try {
@@ -1077,7 +1077,7 @@ async function run() {
 			results.push('Status Bar: ' + lineBlame.getStatusBarText());
 			await config().update('blame.statusBar', false, vscode.ConfigurationTarget.Global);
 			await waitFor('the blame to be removed from the Status Bar', () => lineBlame.getStatusBarText() === null);
-			results.push('hidden by git-map.blame.statusBar');
+			results.push('hidden by gitnext.blame.statusBar');
 
 			// Whitespace changes
 			let blame = await dataSource.getLineBlame(repo, 'code.txt', 1, contents);
@@ -1094,7 +1094,7 @@ async function run() {
 			assert(blame.hash === first, 'The commit in .git-blame-ignore-revs wasn\'t ignored: ' + blame.hash);
 			await config().update('blame.ignoreRevsFile', '', vscode.ConfigurationTarget.Global);
 			blame = await dataSource.getLineBlame(repo, 'code.txt', 1, contents);
-			assert(blame.hash === reindent, 'The commit was still ignored without git-map.blame.ignoreRevsFile: ' + blame.hash);
+			assert(blame.hash === reindent, 'The commit was still ignored without gitnext.blame.ignoreRevsFile: ' + blame.hash);
 			results.push('.git-blame-ignore-revs used (and not when the setting is empty)');
 			return results.join('; ');
 		} finally {
@@ -1103,12 +1103,12 @@ async function run() {
 		}
 	});
 
-	await check('explain-commit', '[AI] Explaining a commit is refused unless git-map.ai.explainCommit.enabled is on, and otherwise uses a language model provided in Visual Studio Code (an error explains what\'s needed when there isn\'t one)', async () => {
+	await check('explain-commit', '[AI] Explaining a commit is refused unless gitnext.ai.explainCommit.enabled is on, and otherwise uses a language model provided in Visual Studio Code (an error explains what\'s needed when there isn\'t one)', async () => {
 		const view = await getView();
 		const { respond } = undoHelpers(view, main);
-		const config = () => vscode.workspace.getConfiguration('git-map');
+		const config = () => vscode.workspace.getConfiguration('gitnext');
 		const refused = await respond({ command: 'explainCommit', repo: main, commitHash: fixtures.firstCommit, modelId: null }, 'explainCommit', (msg) => msg.done);
-		assert(refused.text === '' && refused.error !== null && refused.error.includes('git-map.ai.explainCommit.enabled'), 'Explaining wasn\'t refused while it\'s turned off: ' + JSON.stringify(refused));
+		assert(refused.text === '' && refused.error !== null && refused.error.includes('gitnext.ai.explainCommit.enabled'), 'Explaining wasn\'t refused while it\'s turned off: ' + JSON.stringify(refused));
 		const models = await respond({ command: 'loadLanguageModels' }, 'loadLanguageModels');
 		try {
 			await config().update('ai.explainCommit.enabled', true, vscode.ConfigurationTarget.Global);
@@ -1124,12 +1124,12 @@ async function run() {
 		}
 	});
 
-	await check('explain-commit-direct', '[AI] Explaining a commit can call an OpenAI-compatible API directly (git-map.ai.provider), storing the API key in Secret Storage and streaming the explanation', async () => {
+	await check('explain-commit-direct', '[AI] Explaining a commit can call an OpenAI-compatible API directly (gitnext.ai.provider), storing the API key in Secret Storage and streaming the explanation', async () => {
 		const view = await getView();
 		const { respond } = undoHelpers(view, main);
-		const config = () => vscode.workspace.getConfiguration('git-map');
+		const config = () => vscode.workspace.getConfiguration('gitnext');
 		const commands = await vscode.commands.getCommands(true);
-		assert(commands.includes('git-map.ai.setApiKey') && commands.includes('git-map.ai.clearApiKey') && commands.includes('git-map.ai.generateCommitMessage'), 'AI commands aren\'t registered');
+		assert(commands.includes('gitnext.ai.setApiKey') && commands.includes('gitnext.ai.clearApiKey') && commands.includes('gitnext.ai.generateCommitMessage'), 'AI commands aren\'t registered');
 
 		let receivedAuth = '', receivedBody = null, receivedUrl = '';
 		const server = http.createServer((req, res) => {
@@ -1153,12 +1153,12 @@ async function run() {
 			await config().update('ai.explainCommit.enabled', true, vscode.ConfigurationTarget.Global);
 			await config().update('ai.provider', 'DeepSeek', vscode.ConfigurationTarget.Global);
 			await config().update('ai.baseUrl', 'http://' + host + '/v1', vscode.ConfigurationTarget.Global);
-			await vscode.commands.executeCommand('git-map.ai.clearApiKey');
+			await vscode.commands.executeCommand('gitnext.ai.clearApiKey');
 
 			const missingKey = await respond({ command: 'loadLanguageModels' }, 'loadLanguageModels');
 			assert(missingKey.models.length === 0 && missingKey.needsApiKey === true && missingKey.error.includes('Set AI API Key'), 'Expected missing API key error: ' + JSON.stringify(missingKey));
 
-			const stored = await vscode.commands.executeCommand('git-map.ai.setApiKey', 'e2e-deepseek-key');
+			const stored = await vscode.commands.executeCommand('gitnext.ai.setApiKey', 'e2e-deepseek-key');
 			assert(stored === true, 'The API key wasn\'t stored');
 
 			const loaded = await respond({ command: 'loadLanguageModels' }, 'loadLanguageModels');
@@ -1169,7 +1169,7 @@ async function run() {
 			assert(receivedBody && receivedBody.model === 'deepseek-chat' && receivedBody.stream === true && receivedBody.messages[0].content.includes('First commit'), 'Unexpected request body');
 			assert(explained.error === null && explained.model === 'deepseek-chat (DeepSeek)' && explained.text === '## Summary\nExplained directly by DeepSeek.', 'Unexpected explanation: ' + JSON.stringify(explained));
 
-			// Generate Commit Message (both Webview request and git-map.ai.generateCommitMessage SCM command) sharing the same direct provider
+			// Generate Commit Message (both Webview request and gitnext.ai.generateCommitMessage SCM command) sharing the same direct provider
 			const aiRepo = createScratchRepo('ai-commit-msg', { 'hello.ts': 'export const n = 1;\n' });
 			fs.writeFileSync(path.join(aiRepo, 'hello.ts'), 'export const n = 2;\n');
 			git(aiRepo, 'add', 'hello.ts');
@@ -1179,20 +1179,20 @@ async function run() {
 
 			await respond({ command: 'setGlobalViewState', state: { alwaysAcceptCheckoutCommit: false, issueLinkingConfig: null, pushTagSkipRemoteCheck: false, explainCommitAccepted: true, explainCommitAcceptedTarget: 'direct:DeepSeek:' + host, explainCommitModel: 'deepseek-chat' } }, 'setGlobalViewState');
 			const fakeInputBox = { value: '' };
-			const scmMsg = await vscode.commands.executeCommand('git-map.ai.generateCommitMessage', { rootUri: vscode.Uri.file(aiRepo), inputBox: fakeInputBox });
+			const scmMsg = await vscode.commands.executeCommand('gitnext.ai.generateCommitMessage', { rootUri: vscode.Uri.file(aiRepo), inputBox: fakeInputBox });
 			assert(scmMsg === '## Summary\nExplained directly by DeepSeek.' && fakeInputBox.value === scmMsg, 'SCM inputBox wasn\'t populated: ' + JSON.stringify({ scmMsg, value: fakeInputBox.value }));
 
 			// updateExtensionSetting supports AI settings (ai.provider, ai.model, ai.baseUrl, ai.commitMessage.enabled)
 			const badUrl = await respond({ command: 'updateExtensionSetting', key: 'ai.baseUrl', value: 'ftp://bad.example.com' }, 'updateExtensionSetting');
 			assert(badUrl.error !== null && badUrl.error.includes('https://'), 'Expected invalid URL error: ' + JSON.stringify(badUrl));
 
-			await vscode.commands.executeCommand('git-map.ai.clearApiKey');
+			await vscode.commands.executeCommand('gitnext.ai.clearApiKey');
 			const cleared = await respond({ command: 'loadLanguageModels' }, 'loadLanguageModels');
 			assert(cleared.needsApiKey === true, 'The API key wasn\'t cleared: ' + JSON.stringify(cleared));
 			return 'needsApiKey → stored in Secret Storage → explained & generated commit message from ' + host + ' → cleared';
 		} finally {
 			await respond({ command: 'setGlobalViewState', state: { alwaysAcceptCheckoutCommit: false, issueLinkingConfig: null, pushTagSkipRemoteCheck: false, explainCommitAccepted: false, explainCommitAcceptedTarget: null, explainCommitModel: null } }, 'setGlobalViewState');
-			await vscode.commands.executeCommand('git-map.ai.clearApiKey');
+			await vscode.commands.executeCommand('gitnext.ai.clearApiKey');
 			for (const setting of ['ai.explainCommit.enabled', 'ai.commitMessage.enabled', 'ai.provider', 'ai.baseUrl', 'ai.model']) {
 				await config().update(setting, undefined, vscode.ConfigurationTarget.Global);
 			}
@@ -1274,12 +1274,12 @@ async function run() {
 		assert(JSON.stringify(data.commits.map((commit) => commit.parents)) === JSON.stringify([[changed3], [created], []]), 'The graph isn\'t connected: ' + JSON.stringify(data.commits.map((commit) => commit.parents)));
 		assert(history.lineRange.start === 5 && history.commits[changed3].additions === 1 && history.commits[changed3].deletions === 1 && history.commits[changedAgain].additions === 1, 'Unexpected changes to the line: ' + JSON.stringify(history.commits));
 
-		// The "View Line History in Git Map" command shows the history of the selected lines of the active editor
+		// The "View Line History in GitNext" command shows the history of the selected lines of the active editor
 		const document = await vscode.workspace.openTextDocument(path.join(main, 'file.txt'));
 		const editor = await vscode.window.showTextDocument(document);
 		editor.selection = new vscode.Selection(0, 0, 0, 2);
 		const since = record.requests.length, sinceResponses = record.responses.length;
-		await vscode.commands.executeCommand('git-map.viewLineHistoryInGitMap');
+		await vscode.commands.executeCommand('gitnext.viewLineHistoryInGitNext');
 		const request = await waitFor('the Webview to request the line history', () => record.requests.slice(since).find((msg) => msg.command === 'loadCommits' && msg.filePath === 'file.txt' && msg.lineRange))
 			.catch((err) => { throw new Error(err.message + ' (requests: ' + record.requests.slice(since).map((msg) => msg.command + (msg.command === 'loadCommits' ? ' ' + msg.repo + ' ' + msg.filePath + ' ' + JSON.stringify(msg.lineRange) : '')).join(', ') + '; HTML loadViewTo: ' + (record.html.length > 0 ? (record.html[record.html.length - 1].match(/"loadViewTo":(\{[^}]*\}[^,]*)/) || [])[1] : '') + ')'); });
 		assert(request.repo === main && request.lineRange.start === 1 && request.lineRange.end === 1, 'Unexpected request: ' + JSON.stringify(request));
@@ -1291,7 +1291,7 @@ async function run() {
 		return 'Line 5 of renamed.txt: ' + data.commits.map((commit) => commit.message).join(' ← ') + '; command: line 1 of file.txt (' + shown.length + ' commits)';
 	});
 
-	await check('line-blame', '[GitLens] The line the cursor is on is blamed using the contents of the editor (so lines of files with uncommitted changes match), and the blame links to the commit in Git Map', async () => {
+	await check('line-blame', '[GitLens] The line the cursor is on is blamed using the contents of the editor (so lines of files with uncommitted changes match), and the blame links to the commit in GitNext', async () => {
 		const view = await getView(), dataSource = view.dataSource;
 		const repo = createScratchRepo('line-blame', { 'code.txt': 'one\ntwo\nthree\n' });
 		const changedTwo = commitFile(repo, 'code.txt', 'one\ntwo (changed)\nthree\n', 'Change line two');
@@ -1305,9 +1305,9 @@ async function run() {
 		assert(/^E2E Author, \d+ seconds? ago • Change line two$/.test(text) && getBlameText(uncommitted) === 'You, Uncommitted changes', 'Unexpected text: ' + text);
 		assert(await dataSource.getLineBlame(repo, 'untracked.txt', 1, 'x\n') === null, 'An untracked file was blamed');
 
-		// The link opens the commit in the Git Map View (as soon as the view, which was just shown again, has loaded)
+		// The link opens the commit in the GitNext View (as soon as the view, which was just shown again, has loaded)
 		const since = record.requests.length;
-		await vscode.commands.executeCommand('git-map.viewCommitInGitMap', main, fixtures.firstCommit);
+		await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', main, fixtures.firstCommit);
 		const details = await waitFor('the details of the commit to be requested', () => record.requests.slice(since).find((msg) => msg.command === 'commitDetails' && msg.commitHash === fixtures.firstCommit))
 			.catch((err) => { throw new Error(err.message + ' (requests: ' + record.requests.slice(since).map((msg) => msg.command + (msg.repo ? ' ' + msg.repo : '')).join(', ') + ')'); });
 		return 'Blame: ' + text + '; the link requested the details of ' + details.commitHash.substring(0, 8);
@@ -1319,7 +1319,7 @@ async function run() {
 	// of a change isn't how it changed the lines, the drawer or the inline window doesn't show the history (or the inline window can be
 	// replied to, or lacks the authors, dates & avatars, or isn't closed), the actions open the wrong revision or don't select the lines, the
 	// remote link is to the wrong commit or lines, and the drawer doesn't follow the cursor (or follows it when it shouldn't).
-	await check('line-history-drawer', '[GitLens] The history of lines (right-click > Git Map > View Line History) is shown in a drawer on the right, or an inline window below the lines: the uncommitted changes & each commit that changed them, with its author, date & avatar', async () => {
+	await check('line-history-drawer', '[GitLens] The history of lines (right-click > GitNext > View Line History) is shown in a drawer on the right, or an inline window below the lines: the uncommitted changes & each commit that changed them, with its author, date & avatar', async () => {
 		const view = await getView();
 		const { LineHistory } = require(path.join(extension.extensionPath, 'out', 'lineHistory.js'));
 		const { getLineHistoryPage } = require(path.join(extension.extensionPath, 'out', 'lineHistoryDrawer.js'));
@@ -1341,7 +1341,7 @@ async function run() {
 		const latest = commitFile(repo, 'src.ts', lines({ 4: 'line 4 (latest)', 9: 'line 9 (changed)' }), 'Change line 4 again');
 		git(repo, 'remote', 'add', 'origin', 'git@github.com:e2e-owner/e2e-repo.git');
 		await view.repoManager.registerRepo(repo, false);
-		const config = () => vscode.workspace.getConfiguration('git-map');
+		const config = () => vscode.workspace.getConfiguration('gitnext');
 		const shown = () => lineHistory.getShown();
 		const waitForHistory = (description, condition) => waitFor(description, () => shown() !== null && condition(shown()) ? shown() : null)
 			.catch((err) => { throw new Error(err.message + ' (shown: ' + JSON.stringify(shown() !== null ? { range: shown().target.range, headRange: shown().history.headRange, entries: shown().history.entries.map((entry) => entry.subject || entry.hash) } : null) + ')'); });
@@ -1351,7 +1351,7 @@ async function run() {
 		const editor = await vscode.window.showTextDocument(document);
 		await editor.edit((builder) => builder.insert(new vscode.Position(0, 0), 'new 1\nnew 2\n'));
 		editor.selection = new vscode.Selection(5, 0, 6, 3);
-		await vscode.commands.executeCommand('git-map.viewLineHistory');
+		await vscode.commands.executeCommand('gitnext.viewLineHistory');
 		let history = (await waitForHistory('the history of lines 6-7', (value) => value.target.range.start === 6 && value.target.range.end === 7)).history;
 		assert(JSON.stringify(history.headRange) === JSON.stringify({ start: 4, end: 5 }), 'The lines weren\'t mapped to HEAD: ' + JSON.stringify(history.headRange));
 		assert(JSON.stringify(history.entries.map((entry) => entry.hash)) === JSON.stringify([latest, bySecond, created]), 'Unexpected changes: ' + history.entries.map((entry) => entry.subject).join(', '));
@@ -1365,41 +1365,41 @@ async function run() {
 		// The selected line itself is changed (not committed): its history is its previous version's, after the uncommitted change
 		await editor.edit((builder) => builder.replace(new vscode.Range(5, 0, 5, 15), 'line 4 (uncommitted)'));
 		editor.selection = new vscode.Selection(5, 0, 6, 3);
-		await vscode.commands.executeCommand('git-map.viewLineHistory');
+		await vscode.commands.executeCommand('gitnext.viewLineHistory');
 		history = (await waitForHistory('the history including the uncommitted change', (value) => value.history.entries.length > 0 && value.history.entries[0].hash === '*')).history;
 		const uncommitted = history.entries[0];
 		assert(JSON.stringify(history.headRange) === JSON.stringify({ start: 4, end: 5 }) && JSON.stringify(uncommitted.diff) === JSON.stringify(['-line 4 (latest)', '+line 4 (uncommitted)', ' line 5']) && history.entries[1].hash === latest, 'Unexpected uncommitted change: ' + JSON.stringify(uncommitted) + ', head range ' + JSON.stringify(history.headRange));
 
 		// The inline window below the lines: a comment for each change, which can't be replied to
-		await vscode.commands.executeCommand('git-map.lineHistory.switchToInline');
+		await vscode.commands.executeCommand('gitnext.lineHistory.switchToInline');
 		const thread = await waitFor('the inline window', () => lineHistory.getInline().getThread());
 		const comments = thread.comments;
 		assert(config().get('lineHistory.location') === 'Inline Window' && thread.canReply === false && thread.range.start.line === 5 && thread.range.end.line === 6 && thread.uri.toString() === document.uri.toString(), 'Unexpected inline window: ' + JSON.stringify({ canReply: thread.canReply, range: thread.range }));
 		assert(comments.length === history.entries.length && comments[0].author.name === 'You' && comments[2].author.name === 'Second Author' && comments[2].timestamp instanceof Date && comments[2].author.iconPath.scheme === 'data' && comments[1].label === latest.substring(0, 8), 'Unexpected comments: ' + JSON.stringify(comments.map((comment) => ({ author: comment.author.name, label: comment.label }))));
-		assert(comments[1].body.value.includes('```diff') && comments[1].body.value.includes('+line 4 (latest)') && comments[1].body.value.includes('command:git-map.lineHistory.openChanges'), 'Unexpected comment: ' + comments[1].body.value);
+		assert(comments[1].body.value.includes('```diff') && comments[1].body.value.includes('+line 4 (latest)') && comments[1].body.value.includes('command:gitnext.lineHistory.openChanges'), 'Unexpected comment: ' + comments[1].body.value);
 		await sleep(1500);
 		await screenshot('line-history-inline');
-		await vscode.commands.executeCommand('git-map.lineHistory.close');
+		await vscode.commands.executeCommand('gitnext.lineHistory.close');
 		assert(lineHistory.getInline().getThread() === null, 'The inline window wasn\'t closed');
-		await vscode.commands.executeCommand('git-map.lineHistory.switchToDrawer');
+		await vscode.commands.executeCommand('gitnext.lineHistory.switchToDrawer');
 		assert(config().get('lineHistory.location') === 'Drawer', 'The drawer wasn\'t chosen');
 
 		// The actions: the changes of a commit (selecting the lines), and the lines before it
-		await vscode.commands.executeCommand('git-map.lineHistory.openChanges', latest);
+		await vscode.commands.executeCommand('gitnext.lineHistory.openChanges', latest);
 		const diffTab = await waitFor('the diff', () => {
 			const tab = vscode.window.tabGroups.activeTabGroup.activeTab;
-			return tab && tab.input instanceof vscode.TabInputTextDiff && tab.input.modified.scheme === 'git-map' ? tab : null;
+			return tab && tab.input instanceof vscode.TabInputTextDiff && tab.input.modified.scheme === 'gitnext' ? tab : null;
 		});
 		const diffSelection = vscode.window.activeTextEditor.selection.start.line;
 		await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
-		await vscode.commands.executeCommand('git-map.lineHistory.openBefore', latest);
-		const before = await waitFor('the lines before the change', () => vscode.window.activeTextEditor && vscode.window.activeTextEditor.document.uri.scheme === 'git-map' && vscode.window.activeTextEditor.document.getText().includes('line 4 (second)') ? vscode.window.activeTextEditor : null);
+		await vscode.commands.executeCommand('gitnext.lineHistory.openBefore', latest);
+		const before = await waitFor('the lines before the change', () => vscode.window.activeTextEditor && vscode.window.activeTextEditor.document.uri.scheme === 'gitnext' && vscode.window.activeTextEditor.document.getText().includes('line 4 (second)') ? vscode.window.activeTextEditor : null);
 		assert(diffSelection === 3 && before.selection.start.line === 3, 'The lines weren\'t selected: ' + diffSelection + ', ' + before.selection.start.line);
 		await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
 
 		// The link to the lines on the remote's web page, at the commit
 		await vscode.env.clipboard.writeText('');
-		await vscode.commands.executeCommand('git-map.lineHistory.copyRemoteLink', latest);
+		await vscode.commands.executeCommand('gitnext.lineHistory.copyRemoteLink', latest);
 		const link = await waitFor('the link to be copied', async () => (await vscode.env.clipboard.readText()) || null);
 		assert(link === 'https://github.com/e2e-owner/e2e-repo/blob/' + latest + '/src.ts#L4-L5', 'Unexpected link: ' + link);
 
@@ -1421,14 +1421,14 @@ async function run() {
 		// The page of the drawer (for screenshots), showing the history of lines 6-7
 		editor.selection = new vscode.Selection(5, 0, 6, 3);
 		await vscode.window.showTextDocument(document, { selection: new vscode.Selection(5, 0, 6, 3) });
-		await vscode.commands.executeCommand('git-map.viewLineHistory');
+		await vscode.commands.executeCommand('gitnext.viewLineHistory');
 		await waitForHistory('the history of lines 6-7 again', (value) => value.target.range.start === 6 && value.history.entries.length === 4);
 		fs.writeFileSync(path.join(path.dirname(fixtures.workspace), 'line-history-drawer.html'), getLineHistoryPage(drawer.getContent(), ''));
 		await sleep(1500);
 		await screenshot('line-history-drawer');
 		await config().update('language', 'Simplified Chinese', vscode.ConfigurationTarget.Global);
 		try {
-			await vscode.commands.executeCommand('git-map.lineHistory.refresh');
+			await vscode.commands.executeCommand('gitnext.lineHistory.refresh');
 			await sleep(1500);
 			await screenshot('line-history-drawer-zh');
 		} finally {
@@ -1461,21 +1461,21 @@ async function run() {
 		assert(change !== null && JSON.stringify(change.diff) === JSON.stringify(['-two', '+two (changed)']), 'Unexpected change: ' + JSON.stringify(change));
 		const uri = vscode.Uri.file(path.join(repo, 'code.txt'));
 		const hover = getBlameHover(repo, blame, uri, 3, change.diff);
-		const links = (hover.value.match(/command:git-map\.[a-zA-Z.]+/g) || []).map((link) => link.substring(8));
-		assert(hover.value.includes('```diff\n-two\n+two (changed)\n```') && JSON.stringify(links) === JSON.stringify(['git-map.viewLineHistory', 'git-map.openLineChanges', 'git-map.viewCommitInGitMap', 'git-map.copyRemoteLink']) && links.every((link) => hover.isTrusted.enabledCommands.includes(link)), 'Unexpected hover: ' + hover.value);
+		const links = (hover.value.match(/command:gitnext\.[a-zA-Z.]+/g) || []).map((link) => link.substring(8));
+		assert(hover.value.includes('```diff\n-two\n+two (changed)\n```') && JSON.stringify(links) === JSON.stringify(['gitnext.viewLineHistory', 'gitnext.openLineChanges', 'gitnext.viewCommitInGitNext', 'gitnext.copyRemoteLink']) && links.every((link) => hover.isTrusted.enabledCommands.includes(link)), 'Unexpected hover: ' + hover.value);
 
 		// The links: the changes (selecting the line), the history of the line (the file is given as a string), and the link to the line on the remote
-		await vscode.commands.executeCommand('git-map.openLineChanges', repo, changedTwo, 'code.txt', 2);
+		await vscode.commands.executeCommand('gitnext.openLineChanges', repo, changedTwo, 'code.txt', 2);
 		const diffEditor = await waitFor('the changes', () => {
 			const tab = vscode.window.tabGroups.activeTabGroup.activeTab;
-			return tab && tab.input instanceof vscode.TabInputTextDiff && tab.input.modified.scheme === 'git-map' && vscode.window.activeTextEditor ? vscode.window.activeTextEditor : null;
+			return tab && tab.input instanceof vscode.TabInputTextDiff && tab.input.modified.scheme === 'gitnext' && vscode.window.activeTextEditor ? vscode.window.activeTextEditor : null;
 		});
 		assert(diffEditor.selection.start.line === 1, 'The line wasn\'t selected: ' + diffEditor.selection.start.line);
 		await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
 		const document = await vscode.workspace.openTextDocument(uri);
 		const editor = await vscode.window.showTextDocument(document);
 		await editor.edit((builder) => builder.insert(new vscode.Position(0, 0), 'zero (uncommitted)\n'));
-		await vscode.commands.executeCommand('git-map.viewLineHistory', { uri: uri.toString(), start: 3, end: 3 });
+		await vscode.commands.executeCommand('gitnext.viewLineHistory', { uri: uri.toString(), start: 3, end: 3 });
 		const shown = await waitFor('the history of the line', () => {
 			const value = LineHistory.getInstance().getShown();
 			return value !== null && value.target.uri.toString() === uri.toString() && value.target.range.start === 3 ? value : null;
@@ -1483,14 +1483,14 @@ async function run() {
 		assert(shown.history.entries[0].hash === changedTwo && JSON.stringify(shown.history.headRange) === JSON.stringify({ start: 2, end: 2 }), 'Unexpected history: ' + JSON.stringify(shown.history.entries.map((entry) => entry.subject)));
 		const head = git(repo, 'rev-parse', 'HEAD');
 		await vscode.env.clipboard.writeText('');
-		await vscode.commands.executeCommand('git-map.copyRemoteLink', repo, changedTwo, 'code.txt', 2, 2);
+		await vscode.commands.executeCommand('gitnext.copyRemoteLink', repo, changedTwo, 'code.txt', 2, 2);
 		const commitLink = await waitFor('the link to the line', async () => (await vscode.env.clipboard.readText()) || null);
 		assert(commitLink === 'https://gitlab.com/e2e-group/e2e-repo/-/blob/' + changedTwo + '/code.txt#L2', 'Unexpected link: ' + commitLink);
 
 		// The link to the selected lines of the editor (lines 3-4, which are lines 2-3 at HEAD)
 		await vscode.window.showTextDocument(document, { selection: new vscode.Selection(2, 0, 3, 2) });
 		await vscode.env.clipboard.writeText('');
-		await vscode.commands.executeCommand('git-map.copyRemoteLinkToLines');
+		await vscode.commands.executeCommand('gitnext.copyRemoteLinkToLines');
 		const linesLink = await waitFor('the link to the selected lines', async () => (await vscode.env.clipboard.readText()) || null);
 		assert(linesLink === 'https://gitlab.com/e2e-group/e2e-repo/-/blob/' + head + '/code.txt#L2-3', 'Unexpected link: ' + linesLink);
 
@@ -1525,7 +1525,7 @@ async function run() {
 		const editor = await vscode.window.showTextDocument(document);
 		await editor.edit((builder) => builder.insert(new vscode.Position(0, 0), 'draft line\n'));
 
-		await vscode.commands.executeCommand('git-map.toggleFileBlame');
+		await vscode.commands.executeCommand('gitnext.toggleFileBlame');
 		let annotations = await waitFor('the annotations', () => fileBlame.getAnnotations(uri) !== null && fileBlame.getAnnotations(uri).length === 7 ? fileBlame.getAnnotations(uri) : null);
 		const labels = annotations.map((annotation) => annotation.label);
 		assert(JSON.stringify(labels) === JSON.stringify(['Uncommitted You', '2020-01-01 Second Author', '', '', '2024-06-01 E2E Author', '', '2020-01-01 Second Author']), 'Unexpected labels: ' + JSON.stringify(labels));
@@ -1538,7 +1538,7 @@ async function run() {
 		annotations = await waitFor('the annotations to be updated', () => fileBlame.getAnnotations(uri) !== null && fileBlame.getAnnotations(uri).length === 6 ? fileBlame.getAnnotations(uri) : null);
 		assert(annotations[0].label === '2020-01-01 Second Author' && annotations[3].label === '2024-06-01 E2E Author', 'The annotations weren\'t updated: ' + JSON.stringify(annotations.map((annotation) => annotation.label)));
 
-		await vscode.commands.executeCommand('git-map.toggleFileBlame');
+		await vscode.commands.executeCommand('gitnext.toggleFileBlame');
 		assert(fileBlame.getAnnotations(uri) === null, 'Toggling File Blame didn\'t remove the annotations');
 		await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
 		return 'Labels: ' + labels.filter((label) => label !== '').join(' | ') + '; heat: ' + annotations.map((annotation) => annotation.heat.toFixed(1)).join(' ');
@@ -1547,7 +1547,7 @@ async function run() {
 	// Navigating through the revisions of a file. The ways it could go wrong, which this check asserts don't happen: the previous revision
 	// skips a commit or doesn't follow the file through a rename, the next revision isn't the next commit that changed the file, the first &
 	// latest revisions aren't recognised, and the uncommitted changes aren't shown after the latest commit.
-	await check('revision-navigation', '[GitLens] Show Previous / Next Revision step through the commits that changed a file (following it through renames), from its editor or the changes opened by Git Map', async () => {
+	await check('revision-navigation', '[GitLens] Show Previous / Next Revision step through the commits that changed a file (following it through renames), from its editor or the changes opened by GitNext', async () => {
 		const view = await getView();
 		const { decodeDiffDocUri } = require(path.join(extension.extensionPath, 'out', 'diffDocProvider.js'));
 		const repo = createScratchRepo('revision-navigation', { 'other.txt': 'other\n' });
@@ -1572,25 +1572,25 @@ async function run() {
 		};
 		await vscode.window.showTextDocument(vscode.Uri.file(path.join(repo, 'moved.txt')));
 		const steps = [];
-		steps.push(await step('git-map.openPreviousRevision', latest));
-		const renameStep = await step('git-map.openPreviousRevision', renamed);
+		steps.push(await step('gitnext.openPreviousRevision', latest));
+		const renameStep = await step('gitnext.openPreviousRevision', renamed);
 		steps.push(renameStep);
-		steps.push(await step('git-map.openPreviousRevision', changed));
-		const createdStep = await step('git-map.openPreviousRevision', created);
+		steps.push(await step('gitnext.openPreviousRevision', changed));
+		const createdStep = await step('gitnext.openPreviousRevision', created);
 		steps.push(createdStep);
 		assert(renameStep.path === 'moved.txt' && renameStep.originalPath === 'nav.txt' && createdStep.originalExists === false, 'Unexpected changes: ' + JSON.stringify([renameStep, createdStep]));
-		await vscode.commands.executeCommand('git-map.openPreviousRevision');
+		await vscode.commands.executeCommand('gitnext.openPreviousRevision');
 		await sleep(500);
 		assert(shown().commit === created, 'The first revision isn\'t recognised');
-		steps.push(await step('git-map.openNextRevision', changed));
-		steps.push(await step('git-map.openNextRevision', renamed));
-		steps.push(await step('git-map.openNextRevision', latest));
-		await vscode.commands.executeCommand('git-map.openNextRevision');
+		steps.push(await step('gitnext.openNextRevision', changed));
+		steps.push(await step('gitnext.openNextRevision', renamed));
+		steps.push(await step('gitnext.openNextRevision', latest));
+		await vscode.commands.executeCommand('gitnext.openNextRevision');
 		await sleep(500);
 		assert(shown().commit === latest, 'The latest revision isn\'t recognised');
 		// After the latest commit, the uncommitted changes
 		fs.writeFileSync(path.join(repo, 'moved.txt'), 'a\nb (changed)\nc\nd (uncommitted)\n');
-		steps.push(await step('git-map.openNextRevision', '*'));
+		steps.push(await step('gitnext.openNextRevision', '*'));
 		await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 		return 'Previous: ' + steps.slice(0, 4).map((value) => value.commit.substring(0, 8) + ' ' + (value.originalPath !== value.path ? value.originalPath + ' → ' : '') + value.path).join(' ← ') + '; next: ' + steps.slice(4).map((value) => value.commit === '*' ? 'uncommitted' : value.commit.substring(0, 8)).join(' → ');
 	});
@@ -1598,7 +1598,7 @@ async function run() {
 	// The Git CodeLens. The ways it could go wrong, which this check asserts don't happen: it's shown when it isn't enabled, the most recent
 	// change & the number of authors of a function are wrong (e.g. including the lines of other functions), and clicking it doesn't show the
 	// history of the function's lines.
-	await check('code-lens', '[GitLens] The Git CodeLens (git-map.codeLens.enabled) shows who changed functions & classes most recently, and how many authors changed them', async () => {
+	await check('code-lens', '[GitLens] The Git CodeLens (gitnext.codeLens.enabled) shows who changed functions & classes most recently, and how many authors changed them', async () => {
 		const view = await getView();
 		const { LineHistory } = require(path.join(extension.extensionPath, 'out', 'lineHistory.js'));
 		const repo = createScratchRepo('code-lens', { 'placeholder.txt': 'x\n' });
@@ -1613,8 +1613,8 @@ async function run() {
 		await view.repoManager.registerRepo(repo, false);
 		const uri = vscode.Uri.file(path.join(repo, 'code.js'));
 		await vscode.window.showTextDocument(uri);
-		const config = vscode.workspace.getConfiguration('git-map');
-		const ourLenses = async () => ((await vscode.commands.executeCommand('vscode.executeCodeLensProvider', uri, 10)) || []).filter((lens) => lens.command && lens.command.command === 'git-map.viewLineHistory');
+		const config = vscode.workspace.getConfiguration('gitnext');
+		const ourLenses = async () => ((await vscode.commands.executeCommand('vscode.executeCodeLensProvider', uri, 10)) || []).filter((lens) => lens.command && lens.command.command === 'gitnext.viewLineHistory');
 		assert((await ourLenses()).length === 0, 'The CodeLens is shown while it isn\'t enabled');
 		await config.update('codeLens.enabled', true, vscode.ConfigurationTarget.Global);
 		try {
@@ -1647,7 +1647,7 @@ async function run() {
 		const repo = createScratchRepo('line-blame-toggle', { 'code.txt': 'one\ntwo\nthree\n' });
 		await view.repoManager.registerRepo(repo, false);
 		const uri = vscode.Uri.file(path.join(repo, 'code.txt')), lineBlame = LineBlame.getInstance();
-		const config = () => vscode.workspace.getConfiguration('git-map');
+		const config = () => vscode.workspace.getConfiguration('gitnext');
 		const shownLine = () => {
 			const shown = lineBlame.getShownLine();
 			return shown !== null && shown.uri.toString() === uri.toString() ? shown.line : null;
@@ -1655,13 +1655,13 @@ async function run() {
 		await vscode.window.showTextDocument(uri, { selection: new vscode.Selection(1, 0, 1, 0) });
 		try {
 			await waitFor('the blame of line 2', () => shownLine() === 1);
-			await vscode.commands.executeCommand('git-map.toggleLineBlame');
+			await vscode.commands.executeCommand('gitnext.toggleLineBlame');
 			await waitFor('the blame to be hidden', () => shownLine() === null && config().inspect('blame.currentLine').globalValue === false);
-			await vscode.commands.executeCommand('git-map.toggleLineBlame');
+			await vscode.commands.executeCommand('gitnext.toggleLineBlame');
 			await waitFor('the blame to be shown again', () => shownLine() === 1 && config().inspect('blame.currentLine').globalValue === true);
 			// A workspace's setting overrides the user's, so it's the one that's changed
 			await config().update('blame.currentLine', true, vscode.ConfigurationTarget.Workspace);
-			await vscode.commands.executeCommand('git-map.toggleLineBlame');
+			await vscode.commands.executeCommand('gitnext.toggleLineBlame');
 			await waitFor('the blame to be hidden for the workspace', () => shownLine() === null && config().inspect('blame.currentLine').workspaceValue === false && config().inspect('blame.currentLine').globalValue === true);
 			return 'Hidden & shown again (user setting); hidden by changing the workspace\'s setting';
 		} finally {
@@ -1674,7 +1674,7 @@ async function run() {
 	// Escape. The ways it could go wrong, which this check asserts don't happen: it doesn't close what was shown most recently first, it
 	// closes the File Blame of a file that isn't in the active editor, it closes something that was already closed (instead of the next
 	// thing), and its keybinding takes Escape from the editor's own uses (selections, widgets, suggestions).
-	await check('escape', '[GitLens] Escape closes what Git Map showed most recently (the File Blame, the Line History inline window or drawer), returning to how it was before', async () => {
+	await check('escape', '[GitLens] Escape closes what GitNext showed most recently (the File Blame, the Line History inline window or drawer), returning to how it was before', async () => {
 		const view = await getView();
 		const { LineHistory } = require(path.join(extension.extensionPath, 'out', 'lineHistory.js'));
 		const { FileBlame } = require(path.join(extension.extensionPath, 'out', 'fileBlame.js'));
@@ -1682,34 +1682,34 @@ async function run() {
 		commitFile(repo, 'a.txt', 'one\ntwo (changed)\nthree\n', 'Change two');
 		await view.repoManager.registerRepo(repo, false);
 		const a = vscode.Uri.file(path.join(repo, 'a.txt')), b = vscode.Uri.file(path.join(repo, 'b.txt'));
-		const lineHistory = LineHistory.getInstance(), fileBlame = FileBlame.getInstance(), config = vscode.workspace.getConfiguration('git-map');
-		const binding = extension.packageJSON.contributes.keybindings.find((keybinding) => keybinding.command === 'git-map.escape');
-		assert(binding.key === 'escape' && ['git-map:escapable', '!editorHasSelection', '!editorHasMultipleSelections', '!suggestWidgetVisible', '!findWidgetVisible', '!inlineSuggestionVisible', '!renameInputVisible'].every((term) => binding.when.split(' && ').includes(term)), 'Unexpected keybinding: ' + JSON.stringify(binding));
+		const lineHistory = LineHistory.getInstance(), fileBlame = FileBlame.getInstance(), config = vscode.workspace.getConfiguration('gitnext');
+		const binding = extension.packageJSON.contributes.keybindings.find((keybinding) => keybinding.command === 'gitnext.escape');
+		assert(binding.key === 'escape' && ['gitnext:escapable', '!editorHasSelection', '!editorHasMultipleSelections', '!suggestWidgetVisible', '!findWidgetVisible', '!inlineSuggestionVisible', '!renameInputVisible'].every((term) => binding.when.split(' && ').includes(term)), 'Unexpected keybinding: ' + JSON.stringify(binding));
 		const closed = [];
 		try {
 			// The drawer, then the File Blame of a.txt, then the inline window
 			await vscode.window.showTextDocument(a, { selection: new vscode.Selection(1, 0, 1, 0) });
-			await vscode.commands.executeCommand('git-map.viewLineHistory');
+			await vscode.commands.executeCommand('gitnext.viewLineHistory');
 			await waitFor('the drawer', () => lineHistory.getDrawer().isVisible() && lineHistory.getShown() !== null && lineHistory.getShown().target.uri.toString() === a.toString());
 			await vscode.window.showTextDocument(a);
-			await vscode.commands.executeCommand('git-map.toggleFileBlame');
+			await vscode.commands.executeCommand('gitnext.toggleFileBlame');
 			await waitFor('the File Blame', () => fileBlame.getAnnotations(a) !== null);
 			await config.update('lineHistory.location', 'Inline Window', vscode.ConfigurationTarget.Global);
-			await vscode.commands.executeCommand('git-map.viewLineHistory');
+			await vscode.commands.executeCommand('gitnext.viewLineHistory');
 			await waitFor('the inline window', () => lineHistory.getInline().getThread() !== null);
 
-			await vscode.commands.executeCommand('git-map.escape');
+			await vscode.commands.executeCommand('gitnext.escape');
 			await waitFor('the inline window to close', () => lineHistory.getInline().getThread() === null);
 			assert(fileBlame.getAnnotations(a) !== null && lineHistory.getDrawer().isVisible(), 'Escape closed more than the inline window');
 			closed.push('inline window');
 			// In another file's editor, Escape doesn't close the File Blame of a.txt (the drawer is closed instead)
 			await vscode.window.showTextDocument(b);
-			await vscode.commands.executeCommand('git-map.escape');
+			await vscode.commands.executeCommand('gitnext.escape');
 			await waitFor('the drawer to close', () => !lineHistory.getDrawer().isVisible());
 			assert(fileBlame.getAnnotations(a) !== null, 'Escape closed the File Blame of a file that isn\'t in the active editor');
 			closed.push('drawer (in b.txt, keeping the File Blame of a.txt)');
 			await vscode.window.showTextDocument(a);
-			await vscode.commands.executeCommand('git-map.escape');
+			await vscode.commands.executeCommand('gitnext.escape');
 			await waitFor('the File Blame to close', () => fileBlame.getAnnotations(a) === null);
 			closed.push('File Blame of a.txt');
 			return 'Escape closed: ' + closed.join(', then ');
@@ -1722,20 +1722,20 @@ async function run() {
 	// The context menu of editors. The ways it could go wrong, which this check asserts don't happen: an action is shown both in the submenu &
 	// directly (or neither, unless it's hidden), the submenu is shown when it's empty, and a setting that only sets some actions loses the
 	// default of the others (the menus' conditions read each action's value).
-	await check('editor-context-menu', '[GitLens] The Git Map actions of the context menu of editors are in a "Git Map" submenu, or directly in the context menu, or hidden, as set by git-map.editorContextMenu', async () => {
-		const menus = extension.packageJSON.contributes.menus, actions = Object.keys(extension.packageJSON.contributes.configuration.properties['git-map.editorContextMenu'].properties);
-		const submenuItems = menus['git-map.editorContext'], contextItems = menus['editor/context'];
-		const submenuEntry = contextItems.find((item) => item.submenu === 'git-map.editorContext');
+	await check('editor-context-menu', '[GitLens] The GitNext actions of the context menu of editors are in a "GitNext" submenu, or directly in the context menu, or hidden, as set by gitnext.editorContextMenu', async () => {
+		const menus = extension.packageJSON.contributes.menus, actions = Object.keys(extension.packageJSON.contributes.configuration.properties['gitnext.editorContextMenu'].properties);
+		const submenuItems = menus['gitnext.editorContext'], contextItems = menus['editor/context'];
+		const submenuEntry = contextItems.find((item) => item.submenu === 'gitnext.editorContext');
 		const problems = actions.filter((action) => {
-			const inSubmenu = submenuItems.find((item) => item.command === 'git-map.' + action), direct = contextItems.find((item) => item.command === 'git-map.' + action);
+			const inSubmenu = submenuItems.find((item) => item.command === 'gitnext.' + action), direct = contextItems.find((item) => item.command === 'gitnext.' + action);
 			return !inSubmenu || !direct || !inSubmenu.when.includes("editorContextMenu." + action + " == 'Submenu'") || !direct.when.includes("editorContextMenu." + action + " == 'Context Menu'") || !submenuEntry.when.includes("editorContextMenu." + action + " == 'Submenu'");
 		});
 		assert(actions.length === 9 && problems.length === 0, 'Unexpected menus for: ' + problems.join(', '));
-		const config = vscode.workspace.getConfiguration('git-map');
+		const config = vscode.workspace.getConfiguration('gitnext');
 		await config.update('editorContextMenu', { viewLineHistory: 'Context Menu', openLinesOnRemote: 'Hidden' }, vscode.ConfigurationTarget.Global);
 		try {
-			const value = (action) => vscode.workspace.getConfiguration().get('git-map.editorContextMenu.' + action);
-			assert(value('viewLineHistory') === 'Context Menu' && value('openLinesOnRemote') === 'Hidden' && value('toggleFileBlame') === 'Submenu', 'The setting isn\'t merged with its default: ' + JSON.stringify(vscode.workspace.getConfiguration().get('git-map.editorContextMenu')));
+			const value = (action) => vscode.workspace.getConfiguration().get('gitnext.editorContextMenu.' + action);
+			assert(value('viewLineHistory') === 'Context Menu' && value('openLinesOnRemote') === 'Hidden' && value('toggleFileBlame') === 'Submenu', 'The setting isn\'t merged with its default: ' + JSON.stringify(vscode.workspace.getConfiguration().get('gitnext.editorContextMenu')));
 		} finally {
 			await config.update('editorContextMenu', undefined, vscode.ConfigurationTarget.Global);
 		}
@@ -1860,7 +1860,7 @@ async function run() {
 		vscode.window.showErrorMessage = async (message, options) => { dialogs.push({ type: 'error', message: message, detail: options && options.detail }); };
 		const last = (type) => dialogs.filter((dialog) => dialog.type === type).pop();
 		const run = (command, arg) => withTimeout(vscode.commands.executeCommand(command, arg), 60000, command);
-		const remove = () => run('git-map.removeFilesFromHistory', { repo: repo, paths: ['secret.bin'] });
+		const remove = () => run('gitnext.removeFilesFromHistory', { repo: repo, paths: ['secret.bin'] });
 
 		try {
 			// It's refused while there are uncommitted changes, explaining why
@@ -1897,7 +1897,7 @@ async function run() {
 
 			// Restoring the backup
 			answers.pick = (items) => items[0];
-			await run('git-map.restoreHistoryBackup');
+			await run('gitnext.restoreHistoryBackup');
 			assert(refs() === before && git(repo, 'show', 'main:secret.bin') === 'secret 2', 'The history wasn\'t restored: ' + JSON.stringify(last('error')));
 
 			// Removing it again, keeping it as an untracked file (the default)
@@ -1909,7 +1909,7 @@ async function run() {
 
 			// Restoring it, and removing it once more: the file is only deleted from the working directory when that's chosen
 			answers.warning = (buttons) => buttons[0];
-			await run('git-map.restoreHistoryBackup');
+			await run('gitnext.restoreHistoryBackup');
 			assert(refs() === before, 'The history wasn\'t restored again: ' + JSON.stringify(last('error')));
 			answers.pick = (items) => items[2];
 			answers.warning = (buttons) => buttons[1]; // Remove Without a Backup
@@ -1917,7 +1917,7 @@ async function run() {
 			await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
 			assert(inHistory() === '' && refs() === rewritten && !fs.existsSync(path.join(repo, 'secret.bin')) && dialogs.filter((dialog) => dialog.type === 'warning' && dialog.modal).pop().detail.includes('also deleted from the working directory'), 'The file wasn\'t deleted from the working directory when that was chosen (or that wasn\'t said before confirming)');
 			answers.warning = (buttons) => buttons[1]; // Clean Up & Delete the Backup
-			await run('git-map.cleanUpRemovedFiles');
+			await run('gitnext.cleanUpRemovedFiles');
 			const cleanUp = dialogs.filter((dialog) => dialog.type === 'warning' && dialog.modal).pop(), remaining = last('warning');
 			assert(cleanUp.detail.includes('origin/main') && cleanUp.buttons.join(', ') === 'Clean Up, Clean Up & Delete the Backup', 'The remote-tracking branch wasn\'t reported before cleaning up: ' + JSON.stringify(cleanUp));
 			assert(!remaining.modal && remaining.message.includes('2 of 2 versions') && remaining.message.includes('origin/main') && !fs.existsSync(backup), 'What still contains the file wasn\'t reported: ' + JSON.stringify(remaining));
@@ -1925,7 +1925,7 @@ async function run() {
 			// Once the remote-tracking branch is updated, cleaning up deletes every version of the file from the repository
 			git(repo, 'update-ref', 'refs/remotes/origin/main', 'main');
 			answers.warning = (buttons) => buttons[0];
-			await run('git-map.cleanUpRemovedFiles');
+			await run('gitnext.cleanUpRemovedFiles');
 			let stored = true;
 			try {
 				git(repo, 'cat-file', '-e', blob);
@@ -1940,8 +1940,8 @@ async function run() {
 		}
 	});
 
-	await check('#932', 'An externally configured GIT_ASKPASS is used for authentication instead of Git Map\'s', async () => {
-		const result = await withTimeout((await getView()).dataSource.fetch(main, 'httpauth', false, false), 30000, 'fetching from the remote requiring authentication (Git Map\'s own Askpass prompt would wait for input)');
+	await check('#932', 'An externally configured GIT_ASKPASS is used for authentication instead of GitNext\'s', async () => {
+		const result = await withTimeout((await getView()).dataSource.fetch(main, 'httpauth', false, false), 30000, 'fetching from the remote requiring authentication (GitNext\'s own Askpass prompt would wait for input)');
 		assert(result !== null, 'The fetch unexpectedly succeeded');
 		assert(fs.existsSync(fixtures.askpassLog), 'The external Askpass program was not invoked. Fetch result: ' + result);
 		const prompts = fs.readFileSync(fixtures.askpassLog, 'utf8').trim().split('\n');
@@ -1955,9 +1955,9 @@ async function run() {
 	]) {
 		await check(id, title, async () => {
 			let since = marker(record);
-			await vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file(repo) });
+			await vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file(repo) });
 			await waitForCommitsLoaded(record, repo, since);
-			await sleep(2500); // File events are muted for 1.5 seconds after the Git Map View has run Git commands
+			await sleep(2500); // File events are muted for 1.5 seconds after the GitNext View has run Git commands
 
 			since = marker(record);
 			git(repo, 'commit', '-q', '--allow-empty', '-m', 'Commit made outside of Visual Studio Code');
@@ -1969,26 +1969,26 @@ async function run() {
 		});
 	}
 
-	await check('#775', 'Selecting a graph colour preset re-renders the open Git Map View with the preset\'s colours', async () => {
+	await check('#775', 'Selecting a graph colour preset re-renders the open GitNext View with the preset\'s colours', async () => {
 		const commands = await vscode.commands.getCommands(true);
-		assert(commands.includes('git-map.selectGraphColourPreset'), 'The "Select Graph Colour Preset" command is not registered');
-		await vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file(main) });
-		await waitFor('the Git Map View to be visible', () => GitGraphView.currentPanel && GitGraphView.currentPanel.panel.visible);
+		assert(commands.includes('gitnext.selectGraphColourPreset'), 'The "Select Graph Colour Preset" command is not registered');
+		await vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file(main) });
+		await waitFor('the GitNext View to be visible', () => GitGraphView.currentPanel && GitGraphView.currentPanel.panel.visible);
 		const colourOf = (html) => (html.match(/--git-graph-color0:([^;]+);/) || [])[1];
 		try {
 			const renders = record.html.length;
-			await vscode.workspace.getConfiguration('git-map').update('graph.colourPreset', 'Tokyo Subway', vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('graph.colourPreset', 'Tokyo Subway', vscode.ConfigurationTarget.Global);
 			const html = await waitFor('the view to be re-rendered', () => record.html.slice(renders).find((html) => html.includes('id="view"')));
 			assert(colourOf(html) === '#f62e36', 'Unexpected first graph colour: ' + colourOf(html));
 		} finally {
 			const renders = record.html.length;
-			await vscode.workspace.getConfiguration('git-map').update('graph.colourPreset', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('graph.colourPreset', undefined, vscode.ConfigurationTarget.Global);
 			await waitFor('the view to be re-rendered with the default colours', () => record.html.slice(renders).some((html) => colourOf(html) === '#0085d9'));
 		}
 		return 'Tokyo Subway → --git-graph-color0: #f62e36, Default → #0085d9';
 	});
 
-	// Webview UI checks: run ./webview-harness.js inside a copy of the Git Map View's HTML, in a real Webview of this version of Visual Studio Code
+	// Webview UI checks: run ./webview-harness.js inside a copy of the GitNext View's HTML, in a real Webview of this version of Visual Studio Code
 	const runWebviewHarness = async (html, titlePrefix) => {
 		if (ONLY !== null && !ONLY.includes('harness')) return;
 		const start = Date.now();
@@ -1997,7 +1997,7 @@ async function run() {
 			const harness = fs.readFileSync(path.join(__dirname, 'webview-harness.js'), 'utf8');
 			const harnessHtml = html.replace(/<script nonce="[^"]+" src=/, (match) => '<script nonce="' + nonce + '">' + harness + '</script>' + match);
 
-			const panel = vscode.window.createWebviewPanel('git-graph-e2e-harness', 'Git Map (E2E UI Harness)', vscode.ViewColumn.One, {
+			const panel = vscode.window.createWebviewPanel('git-graph-e2e-harness', 'GitNext (E2E UI Harness)', vscode.ViewColumn.One, {
 				enableScripts: true,
 				localResourceRoots: [vscode.Uri.file(path.join(extension.extensionPath, 'media'))]
 			});
@@ -2025,7 +2025,7 @@ async function run() {
 	await getView();
 	await runWebviewHarness(await waitFor('the Webview HTML', () => record.html.slice().reverse().find((html) => html.includes('id="view"'))), '[Webview UI] ');
 
-	// Display the Git Map View, Status Bar Item & Webview UI in Simplified Chinese (git-map.language), as a user who has set it would see them
+	// Display the GitNext View, Status Bar Item & Webview UI in Simplified Chinese (gitnext.language), as a user who has set it would see them
 	let chineseHtml = null;
 	await check('ui-settings-update', '[Redesign] The Repository Settings panel can only update its whitelisted Extension Settings, for all repositories', async () => {
 		const view = await getView();
@@ -2037,10 +2037,10 @@ async function run() {
 		};
 		try {
 			const valid = await send('statusBarItemDisplay', 'Text');
-			assert(valid.error === null && vscode.workspace.getConfiguration('git-map').inspect('statusBarItemDisplay').globalValue === 'Text', 'The valid setting wasn\'t updated: ' + valid.error);
+			assert(valid.error === null && vscode.workspace.getConfiguration('gitnext').inspect('statusBarItemDisplay').globalValue === 'Text', 'The valid setting wasn\'t updated: ' + valid.error);
 			const invalidValue = await send('statusBarItemDisplay', 'Huge');
 			const invalidKey = await send('repository.commits.initialLoad', '1');
-			assert(invalidValue.error !== null && invalidKey.error !== null && vscode.workspace.getConfiguration('git-map').inspect('repository.commits.initialLoad').globalValue === undefined, 'An invalid setting was updated');
+			assert(invalidValue.error !== null && invalidKey.error !== null && vscode.workspace.getConfiguration('gitnext').inspect('repository.commits.initialLoad').globalValue === undefined, 'An invalid setting was updated');
 			// The settings that freeze the column headers & footer are booleans (a string isn't accepted)
 			const freeze = await send('graph.freezeFooter', false);
 			const freezeString = await send('graph.freezeColumnHeaders', 'false');
@@ -2048,35 +2048,35 @@ async function run() {
 			const cdvActionsBad = await send('commitDetailsView.actions', ['checkout', 'unknownAction']);
 			const hideUnchangedOk = await send('diff.hideUnchangedRegions', true);
 			const prStatusOk = await send('integrations.pullRequestStatus.enabled', false);
-			const config = vscode.workspace.getConfiguration('git-map');
+			const config = vscode.workspace.getConfiguration('gitnext');
 			assert(freeze.error === null && config.inspect('graph.freezeFooter').globalValue === false && freezeString.error !== null && config.inspect('graph.freezeColumnHeaders').globalValue === undefined, 'Unexpected boolean settings: ' + freeze.error + ' / ' + freezeString.error);
 			assert(cdvActionsOk.error === null && JSON.stringify(config.inspect('commitDetailsView.actions').globalValue) === JSON.stringify(['savePatch', 'checkout']) && cdvActionsBad.error !== null, 'Unexpected commitDetailsView.actions setting: ' + cdvActionsOk.error + ' / ' + cdvActionsBad.error);
 			assert(hideUnchangedOk.error === null && config.inspect('diff.hideUnchangedRegions').globalValue === true && vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled') === true, 'diff.hideUnchangedRegions didn\'t sync diffEditor.hideUnchangedRegions.enabled');
 			assert(prStatusOk.error === null && config.inspect('integrations.pullRequestStatus.enabled').globalValue === false, 'integrations.pullRequestStatus.enabled wasn\'t updated');
-			// Diff Editor title bar commands (git-map.diff.showFullFile / git-map.diff.showChangesOnly) toggle both settings and notify the open view
+			// Diff Editor title bar commands (gitnext.diff.showFullFile / gitnext.diff.showChangesOnly) toggle both settings and notify the open view
 			const pkg = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'package.json'), 'utf8'));
 			const editorTitle = pkg.contributes.menus['editor/title'];
-			assert(editorTitle.some((item) => item.command === 'git-map.diff.showChangesOnly' && item.when.includes('isInDiffEditor')) && editorTitle.some((item) => item.command === 'git-map.diff.showFullFile' && item.when.includes('isInDiffEditor')), 'Diff Editor title bar commands are missing');
-			await vscode.commands.executeCommand('git-map.diff.showFullFile');
-			assert(vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled') === false && vscode.workspace.getConfiguration('git-map').get('diff.hideUnchangedRegions') === false, 'git-map.diff.showFullFile didn\'t disable hideUnchangedRegions');
-			await vscode.commands.executeCommand('git-map.diff.showChangesOnly');
-			assert(vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled') === true && vscode.workspace.getConfiguration('git-map').get('diff.hideUnchangedRegions') === true, 'git-map.diff.showChangesOnly didn\'t enable hideUnchangedRegions');
+			assert(editorTitle.some((item) => item.command === 'gitnext.diff.showChangesOnly' && item.when.includes('isInDiffEditor')) && editorTitle.some((item) => item.command === 'gitnext.diff.showFullFile' && item.when.includes('isInDiffEditor')), 'Diff Editor title bar commands are missing');
+			await vscode.commands.executeCommand('gitnext.diff.showFullFile');
+			assert(vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled') === false && vscode.workspace.getConfiguration('gitnext').get('diff.hideUnchangedRegions') === false, 'gitnext.diff.showFullFile didn\'t disable hideUnchangedRegions');
+			await vscode.commands.executeCommand('gitnext.diff.showChangesOnly');
+			assert(vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled') === true && vscode.workspace.getConfiguration('gitnext').get('diff.hideUnchangedRegions') === true, 'gitnext.diff.showChangesOnly didn\'t enable hideUnchangedRegions');
 			return 'Valid: updated; invalid value: "' + invalidValue.error + '"; other setting: "' + invalidKey.error + '"; CDV actions & Diff Editor toolbar showChangesOnly/showFullFile verified';
 		} finally {
-			await vscode.workspace.getConfiguration('git-map').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
-			await vscode.workspace.getConfiguration('git-map').update('commitDetailsView.actions', undefined, vscode.ConfigurationTarget.Global);
-			await vscode.workspace.getConfiguration('git-map').update('diff.hideUnchangedRegions', undefined, vscode.ConfigurationTarget.Global);
-			await vscode.workspace.getConfiguration('git-map').update('integrations.pullRequestStatus.enabled', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('statusBarItemDisplay', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('commitDetailsView.actions', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('diff.hideUnchangedRegions', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('integrations.pullRequestStatus.enabled', undefined, vscode.ConfigurationTarget.Global);
 			await vscode.workspace.getConfiguration('diffEditor').update('hideUnchangedRegions.enabled', undefined, vscode.ConfigurationTarget.Global);
 			// Changing the setting re-renders the open view, which must happen before the next check waits for the view to be re-rendered
 			const renders = record.html.length;
-			await vscode.workspace.getConfiguration('git-map').update('graph.freezeFooter', undefined, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('gitnext').update('graph.freezeFooter', undefined, vscode.ConfigurationTarget.Global);
 			await waitFor('the view to be re-rendered', () => record.html.length > renders, 5000).catch(() => null);
 			await new Promise((resolve) => setTimeout(resolve, 500));
 		}
 	});
 
-	await check('l10n', 'Setting git-map.language to Simplified Chinese re-renders the open Git Map View & Status Bar Item in Simplified Chinese', async () => {
+	await check('l10n', 'Setting gitnext.language to Simplified Chinese re-renders the open GitNext View & Status Bar Item in Simplified Chinese', async () => {
 		const packageJson = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'package.json'), 'utf8'));
 		const nlsKeys = (file) => Object.keys(JSON.parse(fs.readFileSync(path.join(extension.extensionPath, file), 'utf8')));
 		const placeholders = Array.from(new Set(JSON.stringify(packageJson.contributes).match(/"%[^"%]+%"/g).map((key) => key.slice(2, -2))));
@@ -2088,15 +2088,15 @@ async function run() {
 		const { Logger } = require(path.join(extension.extensionPath, 'out', 'logger.js'));
 		const onDidChangeRepos = new EventEmitter(), onDidChangeConfiguration = new EventEmitter(), logger = new Logger();
 		const statusBarItem = new StatusBarItem(1, onDidChangeRepos.subscribe, onDidChangeConfiguration.subscribe, logger);
-		await vscode.commands.executeCommand('git-map.view', { rootUri: vscode.Uri.file(main) });
-		await waitFor('the Git Map View to be visible', () => GitGraphView.currentPanel && GitGraphView.currentPanel.panel.visible);
+		await vscode.commands.executeCommand('gitnext.view', { rootUri: vscode.Uri.file(main) });
+		await waitFor('the GitNext View to be visible', () => GitGraphView.currentPanel && GitGraphView.currentPanel.panel.visible);
 		try {
 			const tooltipBefore = statusBarItem.statusBarItem.tooltip;
 			const renders = record.html.length;
-			await vscode.workspace.getConfiguration('git-map').update('language', 'Simplified Chinese', vscode.ConfigurationTarget.Global);
-			onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'git-map' || section === 'git-map.language' });
+			await vscode.workspace.getConfiguration('gitnext').update('language', 'Simplified Chinese', vscode.ConfigurationTarget.Global);
+			onDidChangeConfiguration.emit({ affectsConfiguration: (section) => section === 'gitnext' || section === 'gitnext.language' });
 			chineseHtml = await waitFor('the view to be re-rendered', () => record.html.slice(renders).find((html) => html.includes('id="view"')));
-			assert(tooltipBefore === 'View Git Map' && statusBarItem.statusBarItem.tooltip === '查看 Git Map', 'Unexpected Status Bar Item tooltips: ' + tooltipBefore + ' → ' + statusBarItem.statusBarItem.tooltip);
+			assert(tooltipBefore === 'View GitNext' && statusBarItem.statusBarItem.tooltip === '查看 GitNext', 'Unexpected Status Bar Item tooltips: ' + tooltipBefore + ' → ' + statusBarItem.statusBarItem.tooltip);
 			assert(chineseHtml.includes('<html lang="zh-CN">'), 'The view isn\'t marked as Simplified Chinese');
 			assert(chineseHtml.includes('仓库：') && chineseHtml.includes('"l10n":{'), 'The view wasn\'t rendered with the Simplified Chinese translations');
 			return placeholders.length + ' contribution descriptions in package.nls.json & package.nls.zh-cn.json, Status Bar Item tooltip: ' + tooltipBefore + ' → ' + statusBarItem.statusBarItem.tooltip;
@@ -2108,10 +2108,10 @@ async function run() {
 	if (chineseHtml !== null) {
 		await runWebviewHarness(chineseHtml, '[Webview UI, 简体中文] ');
 	}
-	await check('l10n-reset', 'Resetting git-map.language re-renders the open Git Map View in the display language of Visual Studio Code (English)', async () => {
+	await check('l10n-reset', 'Resetting gitnext.language re-renders the open GitNext View in the display language of Visual Studio Code (English)', async () => {
 		await getView();
 		const renders = record.html.length;
-		await vscode.workspace.getConfiguration('git-map').update('language', undefined, vscode.ConfigurationTarget.Global);
+		await vscode.workspace.getConfiguration('gitnext').update('language', undefined, vscode.ConfigurationTarget.Global);
 		// The view can also be re-rendered (in the previous language) when it becomes visible again after the harness' Webview is closed
 		const html = await waitFor('the view to be re-rendered in English', () => record.html.slice(renders).find((html) => html.includes('<html lang="en">'))).catch((err) => {
 			throw new Error(err.message + '. Rendered: ' + record.html.slice(renders).map((html) => (html.match(/<html lang="([^"]+)">/) || [])[1]).join(', '));
@@ -2127,10 +2127,10 @@ async function run() {
 		const orphanHash = commitFile(scratch, 'hello.txt', 'orphan line\n', 'Orphaned experiment');
 		git(scratch, 'reset', '--hard', 'HEAD~1');
 
-		await vscode.commands.executeCommand('git-map.fileTimeMachine', vscode.Uri.file(path.join(main, 'file.txt')));
-		await vscode.commands.executeCommand('git-map.reflogExplorer', { repo: scratch });
-		await vscode.commands.executeCommand('git-map.repoInsights', { repo: scratch });
-		await vscode.commands.executeCommand('git-map.multiRepoOverview');
+		await vscode.commands.executeCommand('gitnext.fileTimeMachine', vscode.Uri.file(path.join(main, 'file.txt')));
+		await vscode.commands.executeCommand('gitnext.reflogExplorer', { repo: scratch });
+		await vscode.commands.executeCommand('gitnext.repoInsights', { repo: scratch });
+		await vscode.commands.executeCommand('gitnext.multiRepoOverview');
 
 		// Create a real merge conflict in scratch so Git status reports UU and Conflict Assistant opens it
 		git(scratch, 'checkout', '-q', '-b', 'conflict-topic');
@@ -2139,7 +2139,7 @@ async function run() {
 		commitFile(scratch, 'hello.txt', 'main version\n', 'Main change');
 		try { git(scratch, 'merge', 'conflict-topic'); } catch (_) { /* expected merge conflict */ }
 		await vscode.window.showTextDocument(vscode.Uri.file(path.join(scratch, 'hello.txt')));
-		await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: scratch });
+		await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: scratch });
 
 		const openLabels = await waitFor('all 5 companion tabs to register in tabGroups', () => {
 			const labels = vscode.window.tabGroups.all.flatMap((g) => g.tabs).map((t) => t.label);
@@ -2153,20 +2153,20 @@ async function run() {
 
 	await check('v28-features-e2e', 'v2.8 commands (File Heatmap, File Changes, CodeLens, Editor Mode, Start Work, Launchpad, Auto-Rebase, SCM Tree View) are registered and executable', async () => {
 		const expectedCmds = [
-			'git-map.toggleFileHeatmap',
-			'git-map.toggleFileChanges',
-			'git-map.annotations.nextChange',
-			'git-map.annotations.previousChange',
-			'git-map.toggleCodeLens',
-			'git-map.switchMode',
-			'git-map.startWork',
-			'git-map.openLaunchpad',
-			'git-map.ai.autoRebase',
-			'git-map.ai.autoRebase.continue',
-			'git-map.ai.autoRebase.undo',
-			'git-map.scmView.refresh',
-			'git-map.checkRepoHealth',
-			'git-map.editSshAllowedSigners'
+			'gitnext.toggleFileHeatmap',
+			'gitnext.toggleFileChanges',
+			'gitnext.annotations.nextChange',
+			'gitnext.annotations.previousChange',
+			'gitnext.toggleCodeLens',
+			'gitnext.switchMode',
+			'gitnext.startWork',
+			'gitnext.openLaunchpad',
+			'gitnext.ai.autoRebase',
+			'gitnext.ai.autoRebase.continue',
+			'gitnext.ai.autoRebase.undo',
+			'gitnext.scmView.refresh',
+			'gitnext.checkRepoHealth',
+			'gitnext.editSshAllowedSigners'
 		];
 		const registered = await vscode.commands.getCommands(true);
 		const missing = expectedCmds.filter((c) => !registered.includes(c));
@@ -2182,14 +2182,14 @@ async function run() {
 			timeout: 5000
 		});
 		const mcpLines = mcpOut.trim().split(/\r?\n/).map((l) => JSON.parse(l));
-		assert(mcpLines.length === 2 && mcpLines[0].result.serverInfo.name === 'git-map-mcp' && mcpLines[1].result.tools.length === 4, 'Unexpected MCP server output: ' + mcpOut);
+		assert(mcpLines.length === 2 && mcpLines[0].result.serverInfo.name === 'gitnext-mcp' && mcpLines[1].result.tools.length === 4, 'Unexpected MCP server output: ' + mcpOut);
 
 		await vscode.window.showTextDocument(vscode.Uri.file(path.join(main, 'file.txt')));
-		await vscode.commands.executeCommand('git-map.toggleCodeLens');
-		await vscode.commands.executeCommand('git-map.toggleCodeLens');
-		await vscode.commands.executeCommand('git-map.switchMode', 'zen');
-		await vscode.commands.executeCommand('git-map.switchMode', 'default');
-		await vscode.commands.executeCommand('git-map.scmView.refresh');
+		await vscode.commands.executeCommand('gitnext.toggleCodeLens');
+		await vscode.commands.executeCommand('gitnext.toggleCodeLens');
+		await vscode.commands.executeCommand('gitnext.switchMode', 'zen');
+		await vscode.commands.executeCommand('gitnext.switchMode', 'default');
+		await vscode.commands.executeCommand('gitnext.scmView.refresh');
 		await vscode.commands.executeCommand('workbench.action.closeAllEditors');
 		return 'Verified all ' + expectedCmds.length + ' new v2.8 commands & stdio MCP server (' + mcpLines[1].result.tools.length + ' tools)';
 	});

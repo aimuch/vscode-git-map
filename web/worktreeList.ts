@@ -10,7 +10,7 @@ class WorktreeList {
 
 	/**
 	 * Construct a new WorktreeList instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;
@@ -141,7 +141,7 @@ class WorktreeList {
 					'<span class="stashListActions">' +
 					(dirtyCount > 0 && !worktree.prunable ? '<button type="button" class="stashListAction" data-action="inspectWip" tabindex="-1" title="' + escapeHtml(t('Inspect uncommitted changes in this worktree')) + '">WIP ' + dirtyCount + '</button>' : '') +
 					'<button type="button" class="stashListAction primary' + (worktree.isCurrent || worktree.prunable ? ' ' + CLASS_DISABLED : '') + '" data-action="open" tabindex="-1">' + MENU_ICONS.external + t('Open in New Window') + '</button>' +
-					'<button type="button" class="stashListAction danger' + (canRemove ? '' : ' ' + CLASS_DISABLED) + '" data-action="remove" tabindex="-1" title="' + (canRemove ? '' : worktree.isMain ? t('The main worktree can\'t be removed') : t('The worktree shown in the Git Map View can\'t be removed')) + '">' + MENU_ICONS.trash + t('Remove') + ELLIPSIS + '</button></span>' +
+					'<button type="button" class="stashListAction danger' + (canRemove ? '' : ' ' + CLASS_DISABLED) + '" data-action="remove" tabindex="-1" title="' + (canRemove ? '' : worktree.isMain ? t('The main worktree can\'t be removed') : t('The worktree shown in the GitNext View can\'t be removed')) + '">' + MENU_ICONS.trash + t('Remove') + ELLIPSIS + '</button></span>' +
 					'<span class="stashListMeta"><span class="worktreeListPath" title="' + escapeHtml(worktree.path) + '"><bdi>' + escapeHtml(worktree.path) + '</bdi></span>' +
 					(worktree.branch === null ? '<span>' + t('Detached HEAD') + '</span>' : '') +
 					(worktree.isCurrent ? '<span class="worktreeListBadge">' + t('Current') + '</span>' : '') +

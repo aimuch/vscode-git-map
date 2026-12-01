@@ -1,5 +1,5 @@
 /**
- * Lightweight zero-dependency finite state machine and DOM dataset projector for the Git Map Webview.
+ * Lightweight zero-dependency finite state machine and DOM dataset projector for the GitNext Webview.
  * Mirrors active state machine statuses onto `document.body.dataset` (`data-sm-*`) for deterministic AX & E2E inspection.
  */
 class WebStateMachine<S extends { readonly status: string }, E extends { readonly type: string }> {

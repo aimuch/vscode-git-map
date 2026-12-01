@@ -62,7 +62,7 @@ function createRewriter(version: string = git('--version').replace('git version 
 }
 
 beforeAll(() => {
-	directory = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-history-'));
+	directory = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-history-'));
 });
 
 afterAll(() => {

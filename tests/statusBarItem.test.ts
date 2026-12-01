@@ -32,9 +32,9 @@ describe('StatusBarItem', () => {
 		const statusBarItem = new StatusBarItem(1, onDidChangeRepos.subscribe, onDidChangeConfiguration.subscribe, logger);
 
 		// Assert
-		expect(vscodeStatusBarItem.text).toBe('$(git-map-logo) Git Map');
-		expect(vscodeStatusBarItem.tooltip).toBe('View Git Map');
-		expect(vscodeStatusBarItem.command).toBe('git-map.view');
+		expect(vscodeStatusBarItem.text).toBe('$(gitnext-logo) GitNext');
+		expect(vscodeStatusBarItem.tooltip).toBe('View GitNext');
+		expect(vscodeStatusBarItem.command).toBe('gitnext.view');
 		expect(vscodeStatusBarItem.show).toHaveBeenCalledTimes(1);
 		expect(vscodeStatusBarItem.hide).toHaveBeenCalledTimes(0);
 
@@ -99,7 +99,7 @@ describe('StatusBarItem', () => {
 		statusBarItem.dispose();
 	});
 
-	it('Should hide the Status Bar Item the extension setting git-map.showStatusBarItem becomes disabled', () => {
+	it('Should hide the Status Bar Item the extension setting gitnext.showStatusBarItem becomes disabled', () => {
 		// Setup
 		vscode.mockExtensionSettingReturnValue('showStatusBarItem', true);
 
@@ -124,7 +124,7 @@ describe('StatusBarItem', () => {
 		statusBarItem.dispose();
 	});
 
-	it('Should ignore extension setting changes unrelated to git-map.showStatusBarItem', () => {
+	it('Should ignore extension setting changes unrelated to gitnext.showStatusBarItem', () => {
 		// Setup
 		vscode.mockExtensionSettingReturnValue('showStatusBarItem', true);
 
@@ -148,21 +148,21 @@ describe('StatusBarItem', () => {
 		statusBarItem.dispose();
 	});
 
-	it('Should switch to the multi-colour logo icon without tinting text when git-map.ui.iconColorStyle is colorful', () => {
+	it('Should switch to the multi-colour logo icon without tinting text when gitnext.ui.iconColorStyle is colorful', () => {
 		vscode.mockExtensionSettingReturnValue('showStatusBarItem', true);
 		vscode.mockExtensionSettingReturnValue('ui.iconColorStyle', 'colorful');
 
 		const statusBarItem = new StatusBarItem(1, onDidChangeRepos.subscribe, onDidChangeConfiguration.subscribe, logger);
 
-		expect(vscodeStatusBarItem.text).toBe('$(git-map-logo-color) Git Map');
+		expect(vscodeStatusBarItem.text).toBe('$(gitnext-logo-color) GitNext');
 		expect(vscodeStatusBarItem.color).toBeUndefined();
 		expect(vscodeStatusBarItem.backgroundColor).toBeUndefined();
 
 		vscode.mockExtensionSettingReturnValue('ui.iconColorStyle', 'monochrome');
 		onDidChangeConfiguration.emit({
-			affectsConfiguration: (section: string) => section === 'git-map.ui.iconColorStyle'
+			affectsConfiguration: (section: string) => section === 'gitnext.ui.iconColorStyle'
 		});
-		expect(vscodeStatusBarItem.text).toBe('$(git-map-logo) Git Map');
+		expect(vscodeStatusBarItem.text).toBe('$(gitnext-logo) GitNext');
 
 		statusBarItem.dispose();
 	});

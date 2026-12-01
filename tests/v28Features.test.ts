@@ -20,9 +20,9 @@ import {
 	isSafeAutolinkUrl
 } from '../src/autolinks';
 import {
-	hasGitMapMcpEntry,
+	hasGitNextMcpEntry,
 	upsertAgentHookScript,
-	upsertGitMapMcpJson
+	upsertGitNextMcpJson
 } from '../src/codingAgents';
 import { parseChangedLineRangesFromDiff } from '../src/fileChanges';
 import { computeHeatBucket } from '../src/fileHeatmap';
@@ -199,38 +199,38 @@ describe('v2.8 Feature Helpers & Pure Logic', () => {
 
 	test('codingAgents MCP JSON and Git hook helpers add and remove entries cleanly', () => {
 		const initialCopilot = JSON.stringify({ servers: { existing: { command: 'echo' } } });
-		const addedCopilot = upsertGitMapMcpJson(initialCopilot, 'copilot-chat', '/ext/out/mcpServerCli.js', '/repo', true);
-		expect(hasGitMapMcpEntry(addedCopilot, 'copilot-chat')).toBe(true);
+		const addedCopilot = upsertGitNextMcpJson(initialCopilot, 'copilot-chat', '/ext/out/mcpServerCli.js', '/repo', true);
+		expect(hasGitNextMcpEntry(addedCopilot, 'copilot-chat')).toBe(true);
 		expect(JSON.parse(addedCopilot).servers.existing).toBeDefined();
-		const removedCopilot = upsertGitMapMcpJson(addedCopilot, 'copilot-chat', '/ext/out/mcpServerCli.js', '/repo', false);
-		expect(hasGitMapMcpEntry(removedCopilot, 'copilot-chat')).toBe(false);
+		const removedCopilot = upsertGitNextMcpJson(addedCopilot, 'copilot-chat', '/ext/out/mcpServerCli.js', '/repo', false);
+		expect(hasGitNextMcpEntry(removedCopilot, 'copilot-chat')).toBe(false);
 		expect(JSON.parse(removedCopilot).servers.existing).toBeDefined();
 
-		const addedCli = upsertGitMapMcpJson('', 'claude-code', '/ext/out/mcpServerCli.js', '/repo', true);
-		expect(hasGitMapMcpEntry(addedCli, 'claude-code')).toBe(true);
+		const addedCli = upsertGitNextMcpJson('', 'claude-code', '/ext/out/mcpServerCli.js', '/repo', true);
+		expect(hasGitNextMcpEntry(addedCli, 'claude-code')).toBe(true);
 
 		const hookEnabled = upsertAgentHookScript('#!/bin/sh\necho custom\n', 'codex', true);
 		expect(hookEnabled).toContain('echo custom');
-		expect(hookEnabled).toContain('git-map-agent-hook');
+		expect(hookEnabled).toContain('gitnext-agent-hook');
 		const hookRemoved = upsertAgentHookScript(hookEnabled, 'codex', false);
 		expect(hookRemoved).toContain('echo custom');
-		expect(hookRemoved).not.toContain('git-map-agent-hook');
+		expect(hookRemoved).not.toContain('gitnext-agent-hook');
 	});
 
 	test('MCP server definitions and gitMaintenance parsers validate inputs safely', async () => {
 		expect(MCP_TOOL_DEFINITIONS.map((t) => t.name)).toEqual([
-			'git_map_status',
-			'git_map_recent_commits',
-			'git_map_diff',
-			'git_map_branches'
+			'gitnext_status',
+			'gitnext_recent_commits',
+			'gitnext_diff',
+			'gitnext_branches'
 		]);
-		await expect(handleMcpToolCall(process.cwd(), 'git_map_diff', { commit: 'not-a-hex-sha!' })).rejects.toThrow('Invalid commit hash');
+		await expect(handleMcpToolCall(process.cwd(), 'gitnext_diff', { commit: 'not-a-hex-sha!' })).rejects.toThrow('Invalid commit hash');
 		await expect(handleMcpToolCall(process.cwd(), 'unknown_tool', {})).rejects.toThrow('Unknown tool');
 
 		const parsed = parseCountObjectsOutput('count: 612\nsize: 2048\nin-pack: 5000\n');
 		expect(parsed).toEqual({ looseObjects: 612, sizeKb: 2048 });
 
-		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-signers-'));
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-signers-'));
 		try {
 			fs.mkdirSync(path.join(tmpDir, '.git'), { recursive: true });
 			const res = await ensureSshAllowedSignersFile('git', tmpDir);

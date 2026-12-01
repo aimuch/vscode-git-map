@@ -50,8 +50,8 @@ const AGENT_DEFINITIONS: ReadonlyArray<{
 	}
 ];
 
-const HOOK_START_MARKER = '# BEGIN git-map-agent-hook';
-const HOOK_END_MARKER = '# END git-map-agent-hook';
+const HOOK_START_MARKER = '# BEGIN gitnext-agent-hook';
+const HOOK_END_MARKER = '# END gitnext-agent-hook';
 
 function checkBinaryOnPath(bin: string): Promise<boolean> {
 	return new Promise((resolve) => {
@@ -72,19 +72,19 @@ function getMcpRootKey(agentId: CodingAgentId): 'servers' | 'mcpServers' {
 	return agentId === 'copilot-chat' ? 'servers' : 'mcpServers';
 }
 
-export function hasGitMapMcpEntry(rawJson: string, agentId: CodingAgentId): boolean {
+export function hasGitNextMcpEntry(rawJson: string, agentId: CodingAgentId): boolean {
 	try {
 		const parsed = JSON.parse(rawJson);
 		if (typeof parsed !== 'object' || parsed === null) return false;
 		const key = getMcpRootKey(agentId);
 		const map = parsed[key];
-		return typeof map === 'object' && map !== null && typeof map['git-map'] === 'object' && map['git-map'] !== null;
+		return typeof map === 'object' && map !== null && typeof map['gitnext'] === 'object' && map['gitnext'] !== null;
 	} catch (_) {
 		return false;
 	}
 }
 
-export function upsertGitMapMcpJson(
+export function upsertGitNextMcpJson(
 	existingRaw: string,
 	agentId: CodingAgentId,
 	serverScriptPath: string,
@@ -107,12 +107,12 @@ export function upsertGitMapMcpJson(
 		? Object.assign({}, root[key] as Record<string, unknown>)
 		: {};
 	if (enable) {
-		existingMap['git-map'] = {
+		existingMap['gitnext'] = {
 			command: 'node',
 			args: [serverScriptPath, '--repo', repoRoot]
 		};
 	} else {
-		delete existingMap['git-map'];
+		delete existingMap['gitnext'];
 	}
 	root[key] = existingMap;
 	return JSON.stringify(root, null, '\t') + '\n';
@@ -133,7 +133,7 @@ export function upsertAgentHookScript(existingHook: string, agentId: CodingAgent
 	const shebang = stripped.startsWith('#!') ? '' : '#!/bin/sh\n';
 	const block = [
 		HOOK_START_MARKER + ' (' + agentId + ')',
-		'# Git Map local context trailer hint for coding agents',
+		'# GitNext local context trailer hint for coding agents',
 		'if [ -n "$1" ] && [ -f "$1" ]; then',
 		'\t:',
 		'fi',
@@ -177,7 +177,7 @@ export async function detectCodingAgents(repoRoot: string | null, defaultAgent: 
 		if (repoRoot !== null) {
 			const mcpPath = getMcpConfigPath(repoRoot, def.id);
 			if (fs.existsSync(mcpPath)) {
-				mcpConfigured = hasGitMapMcpEntry(fs.readFileSync(mcpPath, 'utf8'), def.id);
+				mcpConfigured = hasGitNextMcpEntry(fs.readFileSync(mcpPath, 'utf8'), def.id);
 			}
 			hooksConfigured = hookContent.includes(HOOK_START_MARKER + ' (' + def.id + ')') ||
 				(def.kind === 'cli' && hookContent.includes(HOOK_START_MARKER));
@@ -206,7 +206,7 @@ export async function toggleCodingAgentMcp(
 	try {
 		await fs.promises.mkdir(path.dirname(configPath), { recursive: true });
 		const existing = fs.existsSync(configPath) ? await fs.promises.readFile(configPath, 'utf8') : '';
-		const next = upsertGitMapMcpJson(existing, agentId, serverScript, repoRoot, enable);
+		const next = upsertGitNextMcpJson(existing, agentId, serverScript, repoRoot, enable);
 		await fs.promises.writeFile(configPath, next, 'utf8');
 		return { ok: true, configPath: configPath, error: null };
 	} catch (err) {

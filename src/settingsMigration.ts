@@ -3,14 +3,14 @@ import { t } from './l10n';
 import { Logger } from './logger';
 
 /**
- * The section of Git Map's Extension Settings before version 2.1.0, which is shared with the original Git Graph extension (that still uses it).
+ * The section of GitNext's Extension Settings before version 2.1.0, which is shared with the original Git Graph extension (that still uses it).
  */
 const OLD_SECTION = 'git-graph';
 
 /**
- * The section of Git Map's Extension Settings.
+ * The section of GitNext's Extension Settings.
  */
-const NEW_SECTION = 'git-map';
+const NEW_SECTION = 'gitnext';
 
 /**
  * The identifier of the original Git Graph extension.
@@ -21,7 +21,7 @@ const GIT_GRAPH_EXTENSION_ID = 'mhutchie.git-graph';
  * The key of the global & workspace state recording that the settings of the user / workspace have been migrated (so that they're only
  * migrated once, and a setting the user resets later isn't copied again).
  */
-const MIGRATED_STATE_KEY = 'settingsMigratedToGitMap';
+const MIGRATED_STATE_KEY = 'settingsMigratedToGitNext';
 
 /**
  * The names that Extension Settings had before they were renamed, which Config still reads if the current name isn't set (see
@@ -79,20 +79,20 @@ export interface OldSettingValue extends SettingsScope {
  * The result of migrating the Extension Settings.
  */
 export interface SettingsMigrationResult {
-	readonly copied: ReadonlyArray<string>; // The settings that were copied to the new section (e.g. "git-map.graph.style (User)")
+	readonly copied: ReadonlyArray<string>; // The settings that were copied to the new section (e.g. "gitnext.graph.style (User)")
 	readonly oldValues: ReadonlyArray<OldSettingValue>; // The values in the old section, in the scopes that were migrated (which can be removed)
 	readonly errors: ReadonlyArray<string>;
 }
 
 /**
- * Migrate the Extension Settings from the old section (`git-graph.*`) to the new section (`git-map.*`): the values the user has set in the
+ * Migrate the Extension Settings from the old section (`git-graph.*`) to the new section (`gitnext.*`): the values the user has set in the
  * old section (for the current or a legacy name of a setting) are copied to the new section, in the same scope, unless the setting is
  * already set there. The user settings are migrated once, and the settings of each workspace are migrated once. The values in the old
  * section are kept (the original Git Graph extension uses them), and can be removed with `removeOldSettings`.
  * @param globalState The global state of the extension.
  * @param workspaceState The workspace state of the extension.
  * @param packageJson The extension's package.json.
- * @param logger The Git Map Logger instance.
+ * @param logger The GitNext Logger instance.
  * @returns The result of the migration.
  */
 export async function migrateSettings(globalState: vscode.Memento, workspaceState: vscode.Memento, packageJson: any, logger: Logger): Promise<SettingsMigrationResult> {
@@ -141,7 +141,7 @@ export async function migrateSettings(globalState: vscode.Memento, workspaceStat
 				}
 			}
 		}
-		// If a setting couldn't be copied (e.g. the settings file contains errors), the migration is tried again the next time Git Map starts
+		// If a setting couldn't be copied (e.g. the settings file contains errors), the migration is tried again the next time GitNext starts
 		if (!failed) await state.update(MIGRATED_STATE_KEY, true);
 	}
 	return { copied: copied, oldValues: oldValues, errors: errors };
@@ -150,7 +150,7 @@ export async function migrateSettings(globalState: vscode.Memento, workspaceStat
 /**
  * Remove values of Extension Settings in the old section (`git-graph.*`).
  * @param oldValues The values to remove.
- * @param logger The Git Map Logger instance.
+ * @param logger The GitNext Logger instance.
  * @returns The errors that occurred.
  */
 export async function removeOldSettings(oldValues: ReadonlyArray<OldSettingValue>, logger: Logger) {
@@ -172,15 +172,15 @@ export async function removeOldSettings(oldValues: ReadonlyArray<OldSettingValue
  * Tell the user that their Extension Settings were copied to the new section (if any were). Unless the original Git Graph extension is
  * installed (which uses them), the settings in the old section can be removed.
  * @param result The result of the migration.
- * @param logger The Git Map Logger instance.
+ * @param logger The GitNext Logger instance.
  */
 export function showSettingsMigrationMessage(result: SettingsMigrationResult, logger: Logger) {
 	if (result.errors.length > 0) {
-		vscode.window.showErrorMessage(t('Unable to copy some of your "git-graph.*" Extension Settings to their new names ("git-map.*"): {0}', result.errors.join(', ')));
+		vscode.window.showErrorMessage(t('Unable to copy some of your "git-graph.*" Extension Settings to their new names ("gitnext.*"): {0}', result.errors.join(', ')));
 	}
 	if (result.copied.length === 0) return;
 
-	const message = t('Git Map\'s Extension Settings are now named "git-map.*" instead of "git-graph.*". Your settings were copied to their new names ({0}).', result.copied.length);
+	const message = t('GitNext\'s Extension Settings are now named "gitnext.*" instead of "git-graph.*". Your settings were copied to their new names ({0}).', result.copied.length);
 	if (vscode.extensions.getExtension(GIT_GRAPH_EXTENSION_ID) !== undefined) {
 		vscode.window.showInformationMessage(message + ' ' + t('The "git-graph.*" settings are kept, as the Git Graph extension uses them.'));
 		return;

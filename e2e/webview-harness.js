@@ -1,5 +1,5 @@
 /**
- * Webview UI Harness - Injected (by ./suite.js) into a copy of the Git Map View's HTML, and run in a real Visual
+ * Webview UI Harness - Injected (by ./suite.js) into a copy of the GitNext View's HTML, and run in a real Visual
  * Studio Code Webview. It replaces the Webview's messaging API with a fake back-end serving fixture data, drives the
  * UI with DOM events (as a user would), and posts the result of each check back to the Extension Host.
  */
@@ -330,7 +330,7 @@
 
 	/* Checks */
 
-	// Run when the Git Map View is displayed in Simplified Chinese (git-map.language)
+	// Run when the GitNext View is displayed in Simplified Chinese (gitnext.language)
 	const runL10n = async () => {
 		await waitFor('the commits to be rendered', () => document.querySelectorAll('#commitTable tr.commit').length === 10, 10000);
 
@@ -435,10 +435,10 @@
 		await check('#892', 'The second keypress of a keybinding chord (e.g. Ctrl+K Ctrl+H) is left to Visual Studio Code', async () => {
 			key(document.body, 'k', ctrl);
 			const chordEvent = key(document.body, keybindings.find, ctrl);
-			assert(!chordEvent.defaultPrevented, 'Git Map handled the second keypress of the chord');
+			assert(!chordEvent.defaultPrevented, 'GitNext handled the second keypress of the chord');
 			assert(!document.querySelector('.findWidget').classList.contains('active'), 'The Find Widget was opened by the second keypress of the chord');
 			const event = key(document.body, keybindings.find, ctrl);
-			assert(event.defaultPrevented, 'Git Map didn\'t handle its own keybinding outside of a chord');
+			assert(event.defaultPrevented, 'GitNext didn\'t handle its own keybinding outside of a chord');
 			await waitFor('the Find Widget to open', () => document.querySelector('.findWidget').classList.contains('active'));
 			key(document.getElementById('findInput'), 'Escape');
 			await waitFor('the Find Widget to close', () => !document.querySelector('.findWidget').classList.contains('active'));
@@ -479,7 +479,7 @@
 
 		await check('#792', 'Issue links using a custom URL scheme are opened (via the extension)', async () => {
 			const link = await waitFor('the issue link', () => Array.from(document.querySelectorAll('#cdv a.externalUrl')).find((elem) => elem.getAttribute('href').startsWith('gitgraph-e2e:')));
-			// If Git Map doesn't handle the click, prevent the Webview from navigating to the link (which would unload this harness)
+			// If GitNext doesn't handle the click, prevent the Webview from navigating to the link (which would unload this harness)
 			let reachedSafetyNet = false, preventedBeforeSafetyNet = false;
 			const safetyNet = (e) => {
 				reachedSafetyNet = true;
@@ -1111,7 +1111,7 @@
 			const sent = await waitFor('the settings to be sent to the extension', () => updates().length >= before + 8 ? updates().slice(before) : null);
 			assert(JSON.stringify(sent) === JSON.stringify(['graph.colourPreset=Tokyo Subway', 'graph.style=angular', 'statusBarItemDisplay=Icon', 'graph.density=Compact', 'graph.nodeStyle=Avatar', 'graph.freezeColumnHeaders=false', 'graph.freezeFooter=false', 'language=English']), 'Unexpected updates: ' + JSON.stringify(sent));
 			assert(typeof requestsOf('updateExtensionSetting').find((msg) => msg.key === 'graph.freezeFooter').value === 'boolean', 'The freeze settings should be sent as booleans');
-			assert(document.querySelector('.settingsStatusBarPreview svg') !== null && !document.querySelector('.settingsStatusBarPreview').textContent.includes('Git Map'), 'The Status Bar Item preview wasn\'t updated');
+			assert(document.querySelector('.settingsStatusBarPreview svg') !== null && !document.querySelector('.settingsStatusBarPreview').textContent.includes('GitNext'), 'The Status Bar Item preview wasn\'t updated');
 
 			// AI · All Repositories section: toggles, provider selector, model & baseUrl inputs, and Set API Key… button
 			const aiSection = document.getElementById('settingsCategory-ai');
@@ -1644,7 +1644,7 @@
 
 		await check('ui-virtual-rows', '[Performance] When thousands of commits are loaded, only the rows near the view are rendered (the others are replaced by spacers of the same height), and scrolling, finding, the scrollbar markers & the Commit Details View work on all of the commits', async () => {
 			const COUNT = 5000, FAR = COUNT - 3, view = document.getElementById('view');
-			const config = initialState.config, initialLocation = config.commitDetailsView.location; // The config of the Git Map View
+			const config = initialState.config, initialLocation = config.commitDetailsView.location; // The config of the GitNext View
 			const rendered = () => document.querySelectorAll('#commitTable tr.commit').length;
 			const spacers = () => document.querySelectorAll('#commitTable tr.virtualSpacer').length;
 			const inView = (elem) => {
@@ -1883,8 +1883,8 @@
 		};
 		const fileRecord = (name) => Array.from(document.querySelectorAll('#cdvFileView .fileTreeFileRecord')).find((elem) => elem.textContent.includes(name));
 
-		await check('ui-explain-tab', '[AI] The Explain tab (git-map.ai.explainCommit.enabled) asks which language model the commit is sent to before sending it, then shows the explanation as it\'s received (rendered from Markdown, without rendering HTML), which can be copied', async () => {
-			initialState.config.explainCommit = true; // The config of the Git Map View
+		await check('ui-explain-tab', '[AI] The Explain tab (gitnext.ai.explainCommit.enabled) asks which language model the commit is sent to before sending it, then shows the explanation as it\'s received (rendered from Markdown, without rendering HTML), which can be copied', async () => {
+			initialState.config.explainCommit = true; // The config of the GitNext View
 			try {
 				await openDetails(commitRow(2));
 				const tab = await waitFor('the Explain tab', () => document.querySelector('.cdvTab[data-tab="explain"]'));
@@ -1923,7 +1923,7 @@
 				assert(requestsOf('explainCommit').length === explainedBeforeDirect, 'Copilot consent leaked to direct provider without re-confirming');
 
 				// Missing API key shows "Set API Key…", and once set shows the destination host
-				window.dispatchEvent(new MessageEvent('message', { data: { command: 'loadLanguageModels', models: [], needsApiKey: true, error: 'Set the API key of DeepSeek with the "Git Map: Set AI API Key..." command.' } }));
+				window.dispatchEvent(new MessageEvent('message', { data: { command: 'loadLanguageModels', models: [], needsApiKey: true, error: 'Set the API key of DeepSeek with the "GitNext: Set AI API Key..." command.' } }));
 				const setKeyBtn = await waitFor('the Set API Key button', () => document.querySelector('#cdvExplainView [data-explain="setApiKey"]'));
 				assert(setKeyBtn.textContent === 'Set API Key\u2026', 'Unexpected button text: ' + setKeyBtn.textContent);
 				const setKeyCount = requestsOf('setAiApiKey').length;
@@ -2471,10 +2471,10 @@
 				const dateExamples = ['blame.currentLine.dateFormat', 'blame.statusBar.dateFormat', 'codeLens.dateFormat', 'defaultDateFormat', 'defaultDateShortFormat', 'defaultTimeFormat'].map((k) => [k, (widget.querySelector('.settingsExample[data-example-for="' + k + '"]') || { textContent: '' }).textContent]);
 				const badDates = dateExamples.filter((example) => example[1] === '' || /defa|value|locale|\{0\}/.test(example[1]));
 				assert(badDates.length === 0, 'The examples of empty date formats should be dates: ' + JSON.stringify(badDates));
-				// The Status Bar category has a live preview of all Git Map Status Bar items plus an inline preview pill beside each switch, kept in sync with the switch of its own category
+				// The Status Bar category has a live preview of all GitNext Status Bar items plus an inline preview pill beside each switch, kept in sync with the switch of its own category
 				const statusBarSec = document.getElementById('settingsCategory-status-bar-item');
 				const sbLivePreview = document.getElementById('settingsPreview-statusBarItems');
-				assert(sbLivePreview !== null && sbLivePreview.querySelector('[data-sb-item="gitMap"]') !== null, 'Status Bar category is missing its live preview strip');
+				assert(sbLivePreview !== null && sbLivePreview.querySelector('[data-sb-item="gitNext"]') !== null, 'Status Bar category is missing its live preview strip');
 				assert(statusBarSec.querySelectorAll('.settingsStatusBarItemPreview[data-sb-badge]').length === 3, 'Expected inline Status Bar preview pills for Blame, Launchpad & Editor Mode');
 				assert(document.getElementById('settingsPreview-launchpad') !== null && document.getElementById('settingsPreview-editorModes') !== null, 'Launchpad & Editor Modes categories should have live Status Bar previews');
 				['cdvFileView', 'terminalLinks', 'startWork', 'scmViews', 'commitsView', 'stashesView', 'dates', 'menus'].forEach((pid) => {
@@ -2547,12 +2547,12 @@
 				const launchpadPill = document.querySelector('#settingsPreview-launchpad .settingsSbItem');
 				const blockedChecked = !!document.querySelector('input[data-kind="checkgroup"][data-skey="launchpad.indicator.groups"][data-value="blocked"]:checked');
 				const sbStrip = document.querySelector('#settingsPreview-statusBarItems .settingsStatusBarPreviewStrip');
-				const gitMapSbItem = sbStrip && sbStrip.querySelector('.settingsSbItem[data-sb-item="gitMap"]');
-				const gitMapSbLogo = gitMapSbItem && gitMapSbItem.querySelector('svg');
+				const gitNextSbItem = sbStrip && sbStrip.querySelector('.settingsSbItem[data-sb-item="gitNext"]');
+				const gitNextSbLogo = gitNextSbItem && gitNextSbItem.querySelector('svg');
 				assert(launchpadPill !== null && launchpadPill.classList.contains(blockedChecked ? 'sbPillError' : 'sbPillWarning'), 'Expected native semantic pill styling on Launchpad Status Bar preview');
 				const launchpadBadgeSvg = statusBarSec.querySelector('.settingsStatusBarItemPreview[data-sb-badge="statusBarLaunchpad"] svg');
-				assert(sbStrip !== null && gitMapSbItem !== null && gitMapSbLogo !== null && gitMapSbLogo.classList.contains('gmColorSvg') && launchpadBadgeSvg !== null && launchpadBadgeSvg.classList.contains('gmColorSvg'), 'Expected multi-color SVGs for Git Map logo and Launchpad rocket in colorful mode');
-				assert(getComputedStyle(gitMapSbItem).color === getComputedStyle(sbStrip).color, 'Expected idle Git Map Status Bar text to follow high-contrast native status bar foreground');
+				assert(sbStrip !== null && gitNextSbItem !== null && gitNextSbLogo !== null && gitNextSbLogo.classList.contains('gnColorSvg') && launchpadBadgeSvg !== null && launchpadBadgeSvg.classList.contains('gnColorSvg'), 'Expected multi-color SVGs for GitNext logo and Launchpad rocket in colorful mode');
+				assert(getComputedStyle(gitNextSbItem).color === getComputedStyle(sbStrip).color, 'Expected idle GitNext Status Bar text to follow high-contrast native status bar foreground');
 				statusBarSec.scrollIntoView({ block: 'start' });
 				await sleep(250);
 				await shot('settings-status-bar-colorful');

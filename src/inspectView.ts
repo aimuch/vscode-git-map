@@ -25,15 +25,15 @@ type InspectContent =
  */
 type InspectMessage =
 	{ readonly command: 'openDiff' | 'openFile', readonly index: number } |
-	{ readonly command: 'viewInGitMap' | 'copyHash' | 'copyMessage' | 'togglePin' | 'explain' | 'openWorkingChanges' };
+	{ readonly command: 'viewInGitNext' | 'copyHash' | 'copyMessage' | 'togglePin' | 'explain' | 'openWorkingChanges' };
 
 /**
- * The Inspect view (in Git Map's Secondary Side Bar container): the details of the commit that last changed the line the cursor is on
- * (following the cursor), or of the commit chosen to be inspected (e.g. from the Git Map View) — its author, date, message & changed files,
- * with actions to open its changes, view it in Git Map, and explain it with AI.
+ * The Inspect view (in GitNext's Secondary Side Bar container): the details of the commit that last changed the line the cursor is on
+ * (following the cursor), or of the commit chosen to be inspected (e.g. from the GitNext View) — its author, date, message & changed files,
+ * with actions to open its changes, view it in GitNext, and explain it with AI.
  */
 export class InspectView extends Disposable implements vscode.WebviewViewProvider {
-	public static readonly viewId = 'git-map.inspect';
+	public static readonly viewId = 'gitnext.inspect';
 
 	private readonly dataSource: DataSource;
 	private readonly repoManager: RepoManager;
@@ -58,7 +58,7 @@ export class InspectView extends Disposable implements vscode.WebviewViewProvide
 		this.content = { kind: 'empty', message: t('Move the cursor to a line in a file of a repository to inspect the commit that last changed it.') };
 		this.registerDisposables(
 			vscode.window.registerWebviewViewProvider(InspectView.viewId, this),
-			vscode.commands.registerCommand('git-map.inspect', (arg1?: unknown, arg2?: unknown) => this.inspect(arg1, arg2)),
+			vscode.commands.registerCommand('gitnext.inspect', (arg1?: unknown, arg2?: unknown) => this.inspect(arg1, arg2)),
 			vscode.window.onDidChangeTextEditorSelection((event) => this.scheduleFollow(event.textEditor)),
 			vscode.window.onDidChangeActiveTextEditor((editor) => this.scheduleFollow(editor)),
 			{
@@ -92,7 +92,7 @@ export class InspectView extends Disposable implements vscode.WebviewViewProvide
 	}
 
 	/**
-	 * The method run when the `git-map.inspect` command is invoked: inspect a commit (`{ repo, commitHash }`, or `(repo, hash)`), or the
+	 * The method run when the `gitnext.inspect` command is invoked: inspect a commit (`{ repo, commitHash }`, or `(repo, hash)`), or the
 	 * commit of the line the cursor is on.
 	 */
 	public async inspect(arg1?: unknown, arg2?: unknown) {
@@ -146,7 +146,7 @@ export class InspectView extends Disposable implements vscode.WebviewViewProvide
 		const file = await this.repoManager.getRepoAndPathOfFile(getPathFromUri(document.uri));
 		if (requestId !== this.requestId) return;
 		if (file === null) {
-			this.render({ kind: 'empty', message: t('This file isn\'t in a Git repository known to Git Map.') });
+			this.render({ kind: 'empty', message: t('This file isn\'t in a Git repository known to GitNext.') });
 			return;
 		}
 		const blame = await this.dataSource.getLineBlame(file.repo, file.path, line + 1, document.isDirty ? document.getText() : null);
@@ -210,8 +210,8 @@ export class InspectView extends Disposable implements vscode.WebviewViewProvide
 				if (error !== null) showErrorMessage(error);
 				break;
 			}
-			case 'viewInGitMap':
-				await vscode.commands.executeCommand('git-map.viewCommitInGitMap', content.repo, details.hash);
+			case 'viewInGitNext':
+				await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', content.repo, details.hash);
 				break;
 			case 'copyHash':
 				await copyToClipboard(details.hash);
@@ -223,7 +223,7 @@ export class InspectView extends Disposable implements vscode.WebviewViewProvide
 				break;
 			case 'explain':
 				if (parent !== null) {
-					await vscode.commands.executeCommand('git-map.ai.explainChanges', { repo: content.repo, mode: 'range', fromRef: parent, toRef: details.hash, label: abbrevCommit(details.hash) + ' ' + details.body.split('\n')[0] });
+					await vscode.commands.executeCommand('gitnext.ai.explainChanges', { repo: content.repo, mode: 'range', fromRef: parent, toRef: details.hash, label: abbrevCommit(details.hash) + ' ' + details.body.split('\n')[0] });
 				}
 				break;
 		}
@@ -267,7 +267,7 @@ function renderInspectContent(content: InspectContent, pinned: boolean) {
 	return '<div class="toolbar">' +
 		'<button type="button" class="act hash" data-act="copyHash" title="' + escapeHtml(t('Copy Commit Hash to Clipboard')) + '">' + ICONS.copy + escapeHtml(abbrevCommit(d.hash)) + '</button>' +
 		'<span class="grow"></span>' +
-		'<button type="button" class="act" data-act="viewInGitMap" title="' + escapeHtml(t('View Commit in Git Map')) + '">' + ICONS.graph + '</button>' +
+		'<button type="button" class="act" data-act="viewInGitNext" title="' + escapeHtml(t('View Commit in GitNext')) + '">' + ICONS.graph + '</button>' +
 		(d.parents.length > 0 ? '<button type="button" class="act" data-act="explain" title="' + escapeHtml(t('Explain with AI')) + '">' + ICONS.sparkle + '</button>' : '') +
 		'<button type="button" class="act" data-act="copyMessage" title="' + escapeHtml(t('Copy Commit Message to Clipboard')) + '">' + ICONS.copy + '</button>' +
 		pinButton + '</div>' +

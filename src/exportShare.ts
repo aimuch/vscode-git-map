@@ -112,7 +112,7 @@ export async function exportChangelogCommand(
 
 export async function exportGraphSvgToFile(repo: string, svgMarkup: string) {
 	if (typeof vscode.window.showSaveDialog !== 'function') return;
-	const defaultUri = vscode.Uri.file(repo + '/' + getRepoName(repo) + '-git-map.svg');
+	const defaultUri = vscode.Uri.file(repo + '/' + getRepoName(repo) + '-gitnext.svg');
 	const uri = await vscode.window.showSaveDialog({
 		defaultUri: defaultUri,
 		filters: { 'SVG Image': ['svg'] },
@@ -121,7 +121,7 @@ export async function exportGraphSvgToFile(repo: string, svgMarkup: string) {
 	if (typeof uri === 'undefined') return;
 	try {
 		await fs.promises.writeFile(getPathFromUri(uri), svgMarkup, 'utf8');
-		showInformationMessage(t('Exported Git Map graph to "{0}".', uri.fsPath));
+		showInformationMessage(t('Exported GitNext graph to "{0}".', uri.fsPath));
 	} catch (e) {
 		showErrorMessage(String(e));
 	}

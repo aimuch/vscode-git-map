@@ -7,28 +7,28 @@
 	"results": [
 		{
 			"id": "activation",
-			"title": "Git Map activates in this version of Visual Studio Code (onStartupFinished)",
+			"title": "GitNext activates in this version of Visual Studio Code (onStartupFinished)",
 			"pass": true,
 			"details": "Visual Studio Code 1.146.0, engines.vscode ^1.85.0",
 			"durationMs": 1
 		},
 		{
 			"id": "#903",
-			"title": "\"View Git Map\" is contributed to the scm/repository menu (Source Control Repositories view)",
+			"title": "\"View GitNext\" is contributed to the scm/repository menu (Source Control Repositories view)",
 			"pass": true,
 			"details": "",
 			"durationMs": 0
 		},
 		{
 			"id": "status-bar",
-			"title": "The Status Bar Item displays the Git Map icon and / or text, as configured by git-map.statusBarItemDisplay",
+			"title": "The Status Bar Item displays the GitNext icon and / or text, as configured by gitnext.statusBarItemDisplay",
 			"pass": true,
-			"details": "{\"Icon\":\"$(git-map-logo)\",\"Text\":\"Git Map\",\"Icon & Text\":\"$(git-map-logo) Git Map\"}",
+			"details": "{\"Icon\":\"$(gitnext-logo)\",\"Text\":\"GitNext\",\"Icon & Text\":\"$(gitnext-logo) GitNext\"}",
 			"durationMs": 84
 		},
 		{
 			"id": "#794",
-			"title": "The \"View Git Map\" command opens the view when invoked with a null argument",
+			"title": "The \"View GitNext\" command opens the view when invoked with a null argument",
 			"pass": true,
 			"details": "Webview requests: loadRepoInfo, loadFileIconTheme, loadCommits, loadWorktrees, loadOperationInProgress, loadBisectState",
 			"durationMs": 203
@@ -37,7 +37,7 @@
 			"id": "webview-csp",
 			"title": "The Webview HTML loads its script & stylesheet through the Webview resource URIs and CSP of this version",
 			"pass": true,
-			"details": "script src: https://file%2B.vscode-resource.vscode-cdn.net<HOME>/DevSpace/vscode-git-map/media/out.min.js",
+			"details": "script src: https://file%2B.vscode-resource.vscode-cdn.net<HOME>/DevSpace/vscode-gitnext/media/out.min.js",
 			"durationMs": 0
 		},
 		{
@@ -63,7 +63,7 @@
 		},
 		{
 			"id": "settings-migration",
-			"title": "[Rename] The git-graph.* Extension Settings are copied to git-map.* when Git Map starts (once for the user & the workspace), and can then be removed",
+			"title": "[Rename] The git-graph.* Extension Settings are copied to gitnext.* when GitNext starts (once for the user & the workspace), and can then be removed",
 			"pass": true,
 			"details": "Copied at startup (user: maxDepthOfRepoSearch, integratedTerminalShell, muteMergeCommits → repository.commits.mute.mergeCommits, customEmojiShortcodeMappings; workspace: fileEncoding, commitOrdering → repository.commits.order; tabIconColourTheme kept); not migrated again; removed commitOrdering (Workspace), customEmojiShortcodeMappings (User), fileEncoding (Workspace), integratedTerminalShell (User), maxDepthOfRepoSearch (User), muteMergeCommits (User), tabIconColourTheme (User)",
 			"durationMs": 170
@@ -112,7 +112,7 @@
 		},
 		{
 			"id": "ui-file-history-command",
-			"title": "[Redesign] The \"View File History in Git Map\" command opens the view showing the history of the file (relative to its repository)",
+			"title": "[Redesign] The \"View File History in GitNext\" command opens the view showing the history of the file (relative to its repository)",
 			"pass": true,
 			"details": "file.txt: 4 commits, the latest selected",
 			"durationMs": 215
@@ -203,9 +203,9 @@
 		},
 		{
 			"id": "visual-file-history",
-			"title": "[GitLens] \"Visual File History\" shows the commits that changed a file (following renames) on a timeline by author, from the Explorer / an editor (a URI) or the Git Map View (a repository & path)",
+			"title": "[GitLens] \"Visual File History\" shows the commits that changed a file (following renames) on a timeline by author, from the Explorer / an editor (a URI) or the GitNext View (a repository & path)",
 			"pass": true,
-			"details": "Showed 4 commits of new.txt (including those before it was renamed), from a URI and from the Git Map View",
+			"details": "Showed 4 commits of new.txt (including those before it was renamed), from a URI and from the GitNext View",
 			"durationMs": 850
 		},
 		{
@@ -224,21 +224,21 @@
 		},
 		{
 			"id": "blame-options",
-			"title": "[GitLens] The blame of the current line is shown in the Status Bar (git-map.blame.statusBar), and blame can ignore whitespace changes (git-map.blame.ignoreWhitespace) and the commits listed in .git-blame-ignore-revs",
+			"title": "[GitLens] The blame of the current line is shown in the Status Bar (gitnext.blame.statusBar), and blame can ignore whitespace changes (gitnext.blame.ignoreWhitespace) and the commits listed in .git-blame-ignore-revs",
 			"pass": true,
-			"details": "Status Bar: $(git-commit) E2E Author, 1 second ago; hidden by git-map.blame.statusBar; whitespace change ignored; .git-blame-ignore-revs used (and not when the setting is empty)",
+			"details": "Status Bar: $(git-commit) E2E Author, 1 second ago; hidden by gitnext.blame.statusBar; whitespace change ignored; .git-blame-ignore-revs used (and not when the setting is empty)",
 			"durationMs": 557
 		},
 		{
 			"id": "explain-commit",
-			"title": "[AI] Explaining a commit is refused unless git-map.ai.explainCommit.enabled is on, and otherwise uses a language model provided in Visual Studio Code (an error explains what's needed when there isn't one)",
+			"title": "[AI] Explaining a commit is refused unless gitnext.ai.explainCommit.enabled is on, and otherwise uses a language model provided in Visual Studio Code (an error explains what's needed when there isn't one)",
 			"pass": true,
 			"details": "Refused while turned off; without a language model: \"Explaining commits requires a language model provided in Visual Studio Code (e.g. by GitHub Copilot Chat), and Visual Studio Code 1.90 or later.\"",
 			"durationMs": 176
 		},
 		{
 			"id": "explain-commit-direct",
-			"title": "[AI] Explaining a commit can call an OpenAI-compatible API directly (git-map.ai.provider), storing the API key in Secret Storage and streaming the explanation",
+			"title": "[AI] Explaining a commit can call an OpenAI-compatible API directly (gitnext.ai.provider), storing the API key in Secret Storage and streaming the explanation",
 			"pass": true,
 			"details": "needsApiKey → stored in Secret Storage → explained & generated commit message from 127.0.0.1:55492 → cleared",
 			"durationMs": 466
@@ -247,7 +247,7 @@
 			"id": "worktrees",
 			"title": "[GitLens] The worktrees of a repository are listed, and can be added (for a branch, or at a commit), removed (only forced if they have changes) & pruned",
 			"pass": true,
-			"details": "Workspace: main, wt-branch; refused a checked out branch: \"Preparing worktree (checking out 'main')\"; removal refused without force: \"fatal: '<HOME>/DevSpace/vscode-git-map/e2e/.artifacts/scratch/worktrees-feature' contains modified or untracked files, use --force to delete it\"; pruned",
+			"details": "Workspace: main, wt-branch; refused a checked out branch: \"Preparing worktree (checking out 'main')\"; removal refused without force: \"fatal: '<HOME>/DevSpace/vscode-gitnext/e2e/.artifacts/scratch/worktrees-feature' contains modified or untracked files, use --force to delete it\"; pruned",
 			"durationMs": 187
 		},
 		{
@@ -259,14 +259,14 @@
 		},
 		{
 			"id": "line-blame",
-			"title": "[GitLens] The line the cursor is on is blamed using the contents of the editor (so lines of files with uncommitted changes match), and the blame links to the commit in Git Map",
+			"title": "[GitLens] The line the cursor is on is blamed using the contents of the editor (so lines of files with uncommitted changes match), and the blame links to the commit in GitNext",
 			"pass": true,
 			"details": "Blame: E2E Author, 0 seconds ago • Change line two; the link requested the details of 7a01ae33",
 			"durationMs": 338
 		},
 		{
 			"id": "line-history-drawer",
-			"title": "[GitLens] The history of lines (right-click > Git Map > View Line History) is shown in a drawer on the right, or an inline window below the lines: the uncommitted changes & each commit that changed them, with its author, date & avatar",
+			"title": "[GitLens] The history of lines (right-click > GitNext > View Line History) is shown in a drawer on the right, or an inline window below the lines: the uncommitted changes & each commit that changed them, with its author, date & avatar",
 			"pass": true,
 			"details": "Lines 6-7 of the editor = lines 4-5 in HEAD: uncommitted ← Change line 4 again (E2E Author) ← Change line 4 (Second Author) ← Initial commit (E2E Author); inline window: 4 comments; link: https://github.com/e2e-owner/e2e-repo/blob/e70d21083d2cf7287cf504ad5fbf963baba1e169/src.ts#L4-L5",
 			"durationMs": 8149
@@ -275,7 +275,7 @@
 			"id": "blame-hover-and-links",
 			"title": "[GitLens] The hover of the blame of a line shows how the commit changed it, with links to the history of the line, its changes, the commit & a link to it on the remote; the selected lines can be copied as a link to the remote",
 			"pass": true,
-			"details": "Hover of line 3 (line 2 at 6bd8bea2): -two / +two (changed); links: git-map.viewLineHistory, git-map.openLineChanges, git-map.viewCommitInGitMap, git-map.copyRemoteLink; remote links: https://gitlab.com/e2e-group/e2e-repo/-/blob/6bd8bea2d7ce6d105cfa68cd496a7a0a24bb6f5d/code.txt#L2, https://gitlab.com/e2e-group/e2e-repo/-/blob/6bd8bea2d7ce6d105cfa68cd496a7a0a24bb6f5d/code.txt#L2-3",
+			"details": "Hover of line 3 (line 2 at 6bd8bea2): -two / +two (changed); links: gitnext.viewLineHistory, gitnext.openLineChanges, gitnext.viewCommitInGitNext, gitnext.copyRemoteLink; remote links: https://gitlab.com/e2e-group/e2e-repo/-/blob/6bd8bea2d7ce6d105cfa68cd496a7a0a24bb6f5d/code.txt#L2, https://gitlab.com/e2e-group/e2e-repo/-/blob/6bd8bea2d7ce6d105cfa68cd496a7a0a24bb6f5d/code.txt#L2-3",
 			"durationMs": 2542
 		},
 		{
@@ -287,14 +287,14 @@
 		},
 		{
 			"id": "revision-navigation",
-			"title": "[GitLens] Show Previous / Next Revision step through the commits that changed a file (following it through renames), from its editor or the changes opened by Git Map",
+			"title": "[GitLens] Show Previous / Next Revision step through the commits that changed a file (following it through renames), from its editor or the changes opened by GitNext",
 			"pass": true,
 			"details": "Previous: 51b69377 moved.txt ← 655847d6 nav.txt → moved.txt ← 747667c7 nav.txt ← bd255479 nav.txt; next: 747667c7 → 655847d6 → 51b69377 → uncommitted",
 			"durationMs": 1538
 		},
 		{
 			"id": "code-lens",
-			"title": "[GitLens] The Git CodeLens (git-map.codeLens.enabled) shows who changed functions & classes most recently, and how many authors changed them",
+			"title": "[GitLens] The Git CodeLens (gitnext.codeLens.enabled) shows who changed functions & classes most recently, and how many authors changed them",
 			"pass": true,
 			"details": "CodeLenses: Second Author, 7 years ago · 1 author | E2E Author, 2 years ago · 2 authors; clicking the second showed the history of lines 5-7 (2 changes)",
 			"durationMs": 580
@@ -308,14 +308,14 @@
 		},
 		{
 			"id": "escape",
-			"title": "[GitLens] Escape closes what Git Map showed most recently (the File Blame, the Line History inline window or drawer), returning to how it was before",
+			"title": "[GitLens] Escape closes what GitNext showed most recently (the File Blame, the Line History inline window or drawer), returning to how it was before",
 			"pass": true,
 			"details": "Escape closed: inline window, then drawer (in b.txt, keeping the File Blame of a.txt), then File Blame of a.txt",
 			"durationMs": 378
 		},
 		{
 			"id": "editor-context-menu",
-			"title": "[GitLens] The Git Map actions of the context menu of editors are in a \"Git Map\" submenu, or directly in the context menu, or hidden, as set by git-map.editorContextMenu",
+			"title": "[GitLens] The GitNext actions of the context menu of editors are in a \"GitNext\" submenu, or directly in the context menu, or hidden, as set by gitnext.editorContextMenu",
 			"pass": true,
 			"details": "9 actions, each in the submenu or directly in the context menu (exclusively); a partial setting keeps the defaults of the other actions",
 			"durationMs": 44
@@ -343,7 +343,7 @@
 		},
 		{
 			"id": "#932",
-			"title": "An externally configured GIT_ASKPASS is used for authentication instead of Git Map's",
+			"title": "An externally configured GIT_ASKPASS is used for authentication instead of GitNext's",
 			"pass": true,
 			"details": "External Askpass prompts: Username for 'http://127.0.0.1:55465':  | Password for 'http://e2e-user@127.0.0.1:55465':",
 			"durationMs": 134
@@ -364,7 +364,7 @@
 		},
 		{
 			"id": "#775",
-			"title": "Selecting a graph colour preset re-renders the open Git Map View with the preset's colours",
+			"title": "Selecting a graph colour preset re-renders the open GitNext View with the preset's colours",
 			"pass": true,
 			"details": "Tokyo Subway → --git-graph-color0: #f62e36, Default → #0085d9",
 			"durationMs": 69
@@ -644,7 +644,7 @@
 		},
 		{
 			"id": "ui-explain-tab",
-			"title": "[Webview UI] [AI] The Explain tab (git-map.ai.explainCommit.enabled) asks which language model the commit is sent to before sending it, then shows the explanation as it's received (rendered from Markdown, without rendering HTML), which can be copied",
+			"title": "[Webview UI] [AI] The Explain tab (gitnext.ai.explainCommit.enabled) asks which language model the commit is sent to before sending it, then shows the explanation as it's received (rendered from Markdown, without rendering HTML), which can be copied",
 			"pass": true,
 			"details": "Asked first (2 models), target-scoped consent, explained by Model Two: Summary / Changes / Worth checking; code/fences & HTML escaped; copied; Set API Key… & direct endpoint",
 			"durationMs": 15228
@@ -702,14 +702,14 @@
 			"id": "ui-settings-update",
 			"title": "[Redesign] The Repository Settings panel can only update its whitelisted Extension Settings, for all repositories",
 			"pass": true,
-			"details": "Valid: updated; invalid value: \"The Extension Setting \"git-map.statusBarItemDisplay\" can't be set to \"Huge\".\"; other setting: \"The Extension Setting \"git-map.repository.commits.initialLoad\" can't be set to \"1\".\"; CDV actions & Diff Editor toolbar showChangesOnly/showFullFile verified",
+			"details": "Valid: updated; invalid value: \"The Extension Setting \"gitnext.statusBarItemDisplay\" can't be set to \"Huge\".\"; other setting: \"The Extension Setting \"gitnext.repository.commits.initialLoad\" can't be set to \"1\".\"; CDV actions & Diff Editor toolbar showChangesOnly/showFullFile verified",
 			"durationMs": 843
 		},
 		{
 			"id": "l10n",
-			"title": "Setting git-map.language to Simplified Chinese re-renders the open Git Map View & Status Bar Item in Simplified Chinese",
+			"title": "Setting gitnext.language to Simplified Chinese re-renders the open GitNext View & Status Bar Item in Simplified Chinese",
 			"pass": true,
-			"details": "458 contribution descriptions in package.nls.json & package.nls.zh-cn.json, Status Bar Item tooltip: View Git Map → 查看 Git Map",
+			"details": "458 contribution descriptions in package.nls.json & package.nls.zh-cn.json, Status Bar Item tooltip: View GitNext → 查看 GitNext",
 			"durationMs": 189
 		},
 		{
@@ -742,7 +742,7 @@
 		},
 		{
 			"id": "l10n-reset",
-			"title": "Resetting git-map.language re-renders the open Git Map View in the display language of Visual Studio Code (English)",
+			"title": "Resetting gitnext.language re-renders the open GitNext View in the display language of Visual Studio Code (English)",
 			"pass": true,
 			"details": "vscode.env.language: en",
 			"durationMs": 39

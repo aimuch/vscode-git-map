@@ -64,7 +64,7 @@ export function extractTerminalLinks(line: string, knownRefs: ReadonlySet<string
 				text: full,
 				fromRef: left,
 				toRef: right,
-				tooltip: t('Open comparison {0} in Git Map', full)
+				tooltip: t('Open comparison {0} in GitNext', full)
 			});
 		}
 		if (match.index === RANGE_REGEX.lastIndex) RANGE_REGEX.lastIndex++;
@@ -84,7 +84,7 @@ export function extractTerminalLinks(line: string, knownRefs: ReadonlySet<string
 				length: hash.length,
 				kind: 'commit',
 				text: hash,
-				tooltip: t('Open commit {0} in Git Map', hash)
+				tooltip: t('Open commit {0} in GitNext', hash)
 			});
 		}
 		if (match.index === HASH_REGEX.lastIndex) HASH_REGEX.lastIndex++;
@@ -105,7 +105,7 @@ export function extractTerminalLinks(line: string, knownRefs: ReadonlySet<string
 					length: ref.length,
 					kind: 'ref',
 					text: ref,
-					tooltip: t('Open ref "{0}" in Git Map', ref)
+					tooltip: t('Open ref "{0}" in GitNext', ref)
 				});
 				if (match.index === refPattern.lastIndex) refPattern.lastIndex++;
 			}
@@ -125,12 +125,12 @@ export function extractTerminalLinks(line: string, knownRefs: ReadonlySet<string
 	return out;
 }
 
-interface GitMapTerminalLink extends vscode.TerminalLink {
+interface GitNextTerminalLink extends vscode.TerminalLink {
 	readonly match: TerminalLinkMatch;
 	readonly repo: string | null;
 }
 
-export class GitTerminalLinkProvider extends Disposable implements vscode.TerminalLinkProvider<GitMapTerminalLink> {
+export class GitTerminalLinkProvider extends Disposable implements vscode.TerminalLinkProvider<GitNextTerminalLink> {
 	private readonly extensionPath: string;
 	private readonly dataSource: DataSource;
 	private readonly extensionState: ExtensionState;
@@ -175,7 +175,7 @@ export class GitTerminalLinkProvider extends Disposable implements vscode.Termin
 		this.registerDisposables(...disposables);
 	}
 
-	public async provideTerminalLinks(context: vscode.TerminalLinkContext): Promise<GitMapTerminalLink[]> {
+	public async provideTerminalLinks(context: vscode.TerminalLinkContext): Promise<GitNextTerminalLink[]> {
 		if (!getConfig().terminalLinks.enabled) return [];
 		const repo = this.resolveTerminalRepo(context.terminal);
 		const knownRefs = repo !== null ? await this.getKnownRefs(repo) : new Set<string>();
@@ -189,22 +189,22 @@ export class GitTerminalLinkProvider extends Disposable implements vscode.Termin
 		}));
 	}
 
-	public async handleTerminalLink(link: GitMapTerminalLink): Promise<void> {
+	public async handleTerminalLink(link: GitNextTerminalLink): Promise<void> {
 		const repo = link.repo || this.extensionState.getLastActiveRepo() || Object.keys(this.repoManager.getRepos())[0] || null;
 		if (repo === null) return;
 		const showDetails = getConfig().terminalLinks.showDetailsView, showIn = getConfig().terminalLinks.showIn;
 		const m = link.match;
 
-		// A commit or ref can also be opened in the Inspect view, or in a Quick Pick of its actions (`git-map.terminalLinks.showIn`)
+		// A commit or ref can also be opened in the Inspect view, or in a Quick Pick of its actions (`gitnext.terminalLinks.showIn`)
 		if ((m.kind === 'commit' || m.kind === 'ref') && showIn !== 'graph') {
 			const hash = await this.gitFeatures.resolveCommit(repo, m.text);
 			if (hash !== null) {
 				if (showIn === 'inspect') {
-					await vscode.commands.executeCommand('git-map.inspect', repo, hash);
+					await vscode.commands.executeCommand('gitnext.inspect', repo, hash);
 					return;
 				}
 				const picked = typeof vscode.window.showQuickPick === 'function' ? await vscode.window.showQuickPick([
-					{ label: '$(git-merge) ' + t('View Commit in Git Map'), action: 'graph' },
+					{ label: '$(git-merge) ' + t('View Commit in GitNext'), action: 'graph' },
 					{ label: '$(inspect) ' + t('Inspect Commit Details'), action: 'inspect' },
 					{ label: '$(files) ' + t('Browse Files at this Commit'), action: 'browse' },
 					{ label: '$(sparkle) ' + t('Explain with AI'), action: 'explain' },
@@ -212,11 +212,11 @@ export class GitTerminalLinkProvider extends Disposable implements vscode.Termin
 				], { placeHolder: m.text + ' · ' + hash.substring(0, 8) }) : undefined;
 				if (typeof picked === 'undefined') return;
 				if (picked.action === 'inspect') {
-					await vscode.commands.executeCommand('git-map.inspect', repo, hash);
+					await vscode.commands.executeCommand('gitnext.inspect', repo, hash);
 				} else if (picked.action === 'browse') {
-					await vscode.commands.executeCommand('git-map.browseRevision', { repo: repo, commitHash: hash });
+					await vscode.commands.executeCommand('gitnext.browseRevision', { repo: repo, commitHash: hash });
 				} else if (picked.action === 'explain') {
-					await vscode.commands.executeCommand('git-map.ai.explainChanges', { repo: repo, mode: 'range', fromRef: hash + '~1', toRef: hash, label: m.text });
+					await vscode.commands.executeCommand('gitnext.ai.explainChanges', { repo: repo, mode: 'range', fromRef: hash + '~1', toRef: hash, label: m.text });
 				} else if (picked.action === 'copy') {
 					await vscode.env.clipboard.writeText(hash);
 				} else {

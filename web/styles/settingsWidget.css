@@ -5,7 +5,7 @@
 	top:0;
 	right:0;
 	bottom:0;
-	width:min(var(--git-map-settingsWidth, 860px), calc(100vw - 32px));
+	width:min(var(--gitnext-settingsWidth, 860px), calc(100vw - 32px));
 	min-width:min(480px, calc(100vw - 32px));
 	z-index:31;
 	box-sizing:border-box;
@@ -173,7 +173,7 @@
 	overflow:hidden;
 }
 #settingsNavRail{
-	flex:0 0 var(--git-map-settingsNavWidth, 232px);
+	flex:0 0 var(--gitnext-settingsNavWidth, 232px);
 	min-width:156px;
 	max-width:45%;
 	box-sizing:border-box;
@@ -398,7 +398,7 @@
 	height:22px;
 	padding:0 8px;
 	box-sizing:border-box;
-	border:1px solid var(--vscode-statusBar-border, var(--gm-border-strong));
+	border:1px solid var(--vscode-statusBar-border, var(--gn-border-strong));
 	border-radius:4px;
 	background-color:var(--vscode-statusBar-background, #007acc);
 	color:var(--vscode-statusBar-foreground, #ffffff);

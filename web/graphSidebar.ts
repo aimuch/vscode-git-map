@@ -1,5 +1,5 @@
 /**
- * Collapsible left workbench sidebar inside the Git Map View:
+ * Collapsible left workbench sidebar inside the GitNext View:
  * displays Pinned Branches, Local Branches, Remotes, Tags, Stashes, and Worktrees (with live WIP badges)
  * with instant filtering, pinning, jump-to-ref, and worktree WIP inspection.
  */

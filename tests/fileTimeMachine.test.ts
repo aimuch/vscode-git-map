@@ -83,7 +83,7 @@ describe('FileTimeMachine', () => {
 		let tmpRepo: string;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-ftm-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-ftm-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 			fs.mkdirSync(path.join(tmpRepo, 'src'), { recursive: true });
 		});
@@ -139,7 +139,7 @@ describe('FileTimeMachine', () => {
 			const ftm = new FileTimeMachine(dataSource, repoManager, logger);
 			try {
 				const diffUri = encodeDiffDocUri(tmpRepo, 'src/hello.ts', commit1, GitFileStatus.Added, DiffSide.New);
-				await vscode.commands.executeCommand('git-map.fileTimeMachine', diffUri);
+				await vscode.commands.executeCommand('gitnext.fileTimeMachine', diffUri);
 
 				const shown = ftm.getShown();
 				expect(shown).not.toBeNull();

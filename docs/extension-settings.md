@@ -1,15 +1,15 @@
 # Extension Settings
 
-Every Git Map setting is described in the Visual Studio Code Settings Editor (search for `@ext:aimdev.git-map`), and summarised in the [README](../README.md#extension-settings). This page documents the settings that need more explanation than fits in a description.
+Every GitNext setting is described in the Visual Studio Code Settings Editor (search for `@ext:aimdev.gitnext`), and summarised in the [README](../README.md#extension-settings). This page documents the settings that need more explanation than fits in a description.
 
 ## Context Menu Actions Visibility
 
-`git-map.contextMenuActionsVisibility` customises which actions are displayed on Git Map's context menus. It's an object keyed by context menu, each containing the actions to show (`true`) or hide (`false`). Actions that aren't specified are visible.
+`gitnext.contextMenuActionsVisibility` customises which actions are displayed on GitNext's context menus. It's an object keyed by context menu, each containing the actions to show (`true`) or hide (`false`). Actions that aren't specified are visible.
 
 For example, to hide "Rebase current branch on Branch..." from the branch context menu, and "Drop..." from the commit context menu:
 
 ```json
-"git-map.contextMenuActionsVisibility": {
+"gitnext.contextMenuActionsVisibility": {
 	"branch": {
 		"rebase": false
 	},
@@ -99,60 +99,60 @@ The context menus, and the key of each of their actions:
 
 ## Commit Details Action Bar & Diff View
 
-* `git-map.commitDetailsView.actions` (default: `["checkout", "createBranch", "cherrypick"]`) chooses which commit actions are shown as buttons in the Commit Details View action bar and in what order. You can also customise and reorder them interactively via **"Customize Action Buttons…"** at the bottom of the Commit Details View's `···` menu or in **Appearance · All Repositories** in Git Map's Settings panel. Supported action IDs: `checkout`, `createBranch`, `cherrypick`, `addTag`, `createWorktree`, `revert`, `drop`, `editMessage`, `undoCommit`, `fixup`, `merge`, `rebase`, `reset`, `bisectBad`, `bisectGood`, `bisectSkip`, `aiReview`, `copyHash`, `copySubject`, `savePatch`, `copyPatch`.
-* `git-map.diff.hideUnchangedRegions` (default: `false`) collapses unchanged context lines so only changed regions are shown when opening the Visual Studio Code Diff Editor (`diffEditor.hideUnchangedRegions.enabled`) and in Git Map's inline diff preview. It can also be toggled directly from the Diff Editor's top-right toolbar (`Diff View: Show Changes Only` / `Diff View: Show Full File`), the Commit Details View tab bar, per-file via **"View Diff (Changes Only)"** / **"View Diff (Full File)"** in the file context menu, or in Git Map's Settings panel.
+* `gitnext.commitDetailsView.actions` (default: `["checkout", "createBranch", "cherrypick"]`) chooses which commit actions are shown as buttons in the Commit Details View action bar and in what order. You can also customise and reorder them interactively via **"Customize Action Buttons…"** at the bottom of the Commit Details View's `···` menu or in **Appearance · All Repositories** in GitNext's Settings panel. Supported action IDs: `checkout`, `createBranch`, `cherrypick`, `addTag`, `createWorktree`, `revert`, `drop`, `editMessage`, `undoCommit`, `fixup`, `merge`, `rebase`, `reset`, `bisectBad`, `bisectGood`, `bisectSkip`, `aiReview`, `copyHash`, `copySubject`, `savePatch`, `copyPatch`.
+* `gitnext.diff.hideUnchangedRegions` (default: `false`) collapses unchanged context lines so only changed regions are shown when opening the Visual Studio Code Diff Editor (`diffEditor.hideUnchangedRegions.enabled`) and in GitNext's inline diff preview. It can also be toggled directly from the Diff Editor's top-right toolbar (`Diff View: Show Changes Only` / `Diff View: Show Full File`), the Commit Details View tab bar, per-file via **"View Diff (Changes Only)"** / **"View Diff (Full File)"** in the file context menu, or in GitNext's Settings panel.
 
 ## Blame
 
-* `git-map.blame.currentLine` (default: `true`) shows the blame of the line the cursor is on at its end, and `git-map.blame.statusBar` (default: `true`) in the Status Bar. `git-map.blame.statusBar.command` chooses what clicking it does: `viewLineHistory` (default), `inspect` (the Inspect view), `viewCommitInGitMap`, `openLineChanges` or `toggleFileBlame`.
-* The annotations are templates (`git-map.blame.currentLine.format`, `git-map.blame.statusBar.format` & `git-map.fileBlame.format`) of the tokens `${author}`, `${ago}`, `${date}`, `${agoOrDate}`, `${message}`, `${sha}` & `${pullRequest}`. `${' via 'pullRequest}` adds the text only when there's a value, and `${message|50?}` truncates it to 50 characters.
-* `git-map.defaultDateStyle` (default: `relative`) chooses whether `${agoOrDate}` is relative ("2 hours ago") or absolute. Absolute dates use the date format of each annotation (`git-map.blame.currentLine.dateFormat`, `git-map.blame.statusBar.dateFormat`, `git-map.codeLens.dateFormat` & `git-map.fileBlame.dateFormat`), otherwise `git-map.defaultDateFormat`, then `git-map.defaultDateShortFormat`, in the locale of `git-map.defaultDateLocale`. Formats are made of Moment.js-style tokens `YYYY` `YY` `MMMM` `MMM` `MM` `M` `DD` `Do` `D` `dddd` `ddd` `HH` `H` `hh` `h` `mm` `ss` `A` `a`, with text in `[brackets]` kept as it is (e.g. `MMMM Do, YYYY h:mma`). An empty format is the short date of the locale.
-* The pull request that introduced a commit (when it's known, from the PR & CI badges) is shown in the inline blame (`git-map.blame.currentLine.pullRequests.enabled`), the Status Bar (`git-map.blame.statusBar.pullRequests.enabled`) and hovers (`git-map.hovers.pullRequests.enabled`).
-* Hovers (`git-map.hovers.enabled`) show the details of the commit: over the current line (`git-map.hovers.currentLine.enabled`, over the line or only its annotation with `git-map.hovers.currentLine.over`, with the details and the changes with `git-map.hovers.currentLine.details` & `git-map.hovers.currentLine.changes`), and over the File Blame annotations (`git-map.hovers.annotations.enabled`).
-* The File Blame, File Changes & File Heatmap are toggled for each file, or for all files in the window (`git-map.fileBlame.toggleMode`, `git-map.fileChanges.toggleMode` & `git-map.fileHeatmap.toggleMode`), and marked in the gutter, on the whole line and alongside the scrollbar (`git-map.fileBlame.highlight.locations`, `git-map.fileChanges.locations` & `git-map.fileHeatmap.locations`). Every one of these settings is also in the "Editor Annotations" section of Git Map's Settings panel, with a live preview of each feature.
-* `git-map.blame.ignoreWhitespace` (default: `false`) ignores changes to whitespace (`git blame -w`), in the blame of the current line, the Status Bar and the File Blame.
-* `git-map.blame.ignoreRevsFile` (default: `.git-blame-ignore-revs`) is the file, relative to the root of the repository, listing the commits that blame ignores (`git blame --ignore-revs-file`, Git 2.23 or later), e.g. commits that only reformat code. It's only used when it exists, so repositories without it are blamed as usual. An empty value doesn't ignore any commits. The file has a commit hash on each line (lines starting with `#` are comments), the same format as GitHub's.
+* `gitnext.blame.currentLine` (default: `true`) shows the blame of the line the cursor is on at its end, and `gitnext.blame.statusBar` (default: `true`) in the Status Bar. `gitnext.blame.statusBar.command` chooses what clicking it does: `viewLineHistory` (default), `inspect` (the Inspect view), `viewCommitInGitNext`, `openLineChanges` or `toggleFileBlame`.
+* The annotations are templates (`gitnext.blame.currentLine.format`, `gitnext.blame.statusBar.format` & `gitnext.fileBlame.format`) of the tokens `${author}`, `${ago}`, `${date}`, `${agoOrDate}`, `${message}`, `${sha}` & `${pullRequest}`. `${' via 'pullRequest}` adds the text only when there's a value, and `${message|50?}` truncates it to 50 characters.
+* `gitnext.defaultDateStyle` (default: `relative`) chooses whether `${agoOrDate}` is relative ("2 hours ago") or absolute. Absolute dates use the date format of each annotation (`gitnext.blame.currentLine.dateFormat`, `gitnext.blame.statusBar.dateFormat`, `gitnext.codeLens.dateFormat` & `gitnext.fileBlame.dateFormat`), otherwise `gitnext.defaultDateFormat`, then `gitnext.defaultDateShortFormat`, in the locale of `gitnext.defaultDateLocale`. Formats are made of Moment.js-style tokens `YYYY` `YY` `MMMM` `MMM` `MM` `M` `DD` `Do` `D` `dddd` `ddd` `HH` `H` `hh` `h` `mm` `ss` `A` `a`, with text in `[brackets]` kept as it is (e.g. `MMMM Do, YYYY h:mma`). An empty format is the short date of the locale.
+* The pull request that introduced a commit (when it's known, from the PR & CI badges) is shown in the inline blame (`gitnext.blame.currentLine.pullRequests.enabled`), the Status Bar (`gitnext.blame.statusBar.pullRequests.enabled`) and hovers (`gitnext.hovers.pullRequests.enabled`).
+* Hovers (`gitnext.hovers.enabled`) show the details of the commit: over the current line (`gitnext.hovers.currentLine.enabled`, over the line or only its annotation with `gitnext.hovers.currentLine.over`, with the details and the changes with `gitnext.hovers.currentLine.details` & `gitnext.hovers.currentLine.changes`), and over the File Blame annotations (`gitnext.hovers.annotations.enabled`).
+* The File Blame, File Changes & File Heatmap are toggled for each file, or for all files in the window (`gitnext.fileBlame.toggleMode`, `gitnext.fileChanges.toggleMode` & `gitnext.fileHeatmap.toggleMode`), and marked in the gutter, on the whole line and alongside the scrollbar (`gitnext.fileBlame.highlight.locations`, `gitnext.fileChanges.locations` & `gitnext.fileHeatmap.locations`). Every one of these settings is also in the "Editor Annotations" section of GitNext's Settings panel, with a live preview of each feature.
+* `gitnext.blame.ignoreWhitespace` (default: `false`) ignores changes to whitespace (`git blame -w`), in the blame of the current line, the Status Bar and the File Blame.
+* `gitnext.blame.ignoreRevsFile` (default: `.git-blame-ignore-revs`) is the file, relative to the root of the repository, listing the commits that blame ignores (`git blame --ignore-revs-file`, Git 2.23 or later), e.g. commits that only reformat code. It's only used when it exists, so repositories without it are blamed as usual. An empty value doesn't ignore any commits. The file has a commit hash on each line (lines starting with `#` are comments), the same format as GitHub's.
 
 ## AI (Explain Commit & Generate Commit Message)
 
-All `git-map.ai.*` settings can also be configured directly in the **AI · All Repositories** section of the Settings panel in the Git Map View.
+All `gitnext.ai.*` settings can also be configured directly in the **AI · All Repositories** section of the Settings panel in the GitNext View.
 
-* `git-map.ai.commitMessage.enabled` (default: `true`) adds an action to the Source Control view (`git-map.ai.generateCommitMessage`) and a `"Generate Commit Message with AI…"` action on Uncommitted Changes in the Git Map View, drafting a commit message from your staged changes (or unstaged & untracked changes when nothing is staged).
-* `git-map.ai.explainCommit.enabled` (default: `false`) shows an `"Explain"` tab in the Commit Details View, where a language model explains the commit: a summary, its main changes, and what's worth checking.
+* `gitnext.ai.commitMessage.enabled` (default: `true`) adds an action to the Source Control view (`gitnext.ai.generateCommitMessage`) and a `"Generate Commit Message with AI…"` action on Uncommitted Changes in the GitNext View, drafting a commit message from your staged changes (or unstaged & untracked changes when nothing is staged).
+* `gitnext.ai.explainCommit.enabled` (default: `false`) shows an `"Explain"` tab in the Commit Details View, where a language model explains the commit: a summary, its main changes, and what's worth checking.
 
-`git-map.ai.provider` (default: `"VS Code"`) chooses how the model is called for both features:
+`gitnext.ai.provider` (default: `"VS Code"`) chooses how the model is called for both features:
 
 | Provider | Default Base URL | Default Model | API Key Required |
 |---|---|---|---|
 | `VS Code` | *(Language Model API in Visual Studio Code 1.90+, e.g. GitHub Copilot Chat)* | — | No |
 | `DeepSeek` | `https://api.deepseek.com` | `deepseek-chat` | Yes |
-| `Kimi` | `https://api.moonshot.cn/v1` | *(set `git-map.ai.model`)* | Yes |
-| `Doubao` | `https://ark.cn-beijing.volces.com/api/v3` | *(set `git-map.ai.model`)* | Yes |
+| `Kimi` | `https://api.moonshot.cn/v1` | *(set `gitnext.ai.model`)* | Yes |
+| `Doubao` | `https://ark.cn-beijing.volces.com/api/v3` | *(set `gitnext.ai.model`)* | Yes |
 | `Qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | Yes |
-| `OpenAI` | `https://api.openai.com/v1` | *(set `git-map.ai.model`)* | Yes |
-| `Ollama` | `http://localhost:11434/v1` | *(auto-discovered via `/models`, or set `git-map.ai.model`)* | No |
-| `Magpie` | The address of Magpie's local gateway in `~/.config/magpie/gateway.json` (otherwise `http://127.0.0.1:3425/v1`) | *(auto-discovered via `/models`, or set `git-map.ai.model`)* | No |
-| `CC Switch` | `http://127.0.0.1:15721/v1` (CC Switch's local routing; requests go to the provider selected for Codex) | *(auto-discovered via `/models` or active route, or set `git-map.ai.model`)* | No |
-| `OpenAI Compatible` | *(set `git-map.ai.baseUrl`)* | *(set `git-map.ai.model`)* | Optional |
+| `OpenAI` | `https://api.openai.com/v1` | *(set `gitnext.ai.model`)* | Yes |
+| `Ollama` | `http://localhost:11434/v1` | *(auto-discovered via `/models`, or set `gitnext.ai.model`)* | No |
+| `Magpie` | The address of Magpie's local gateway in `~/.config/magpie/gateway.json` (otherwise `http://127.0.0.1:3425/v1`) | *(auto-discovered via `/models`, or set `gitnext.ai.model`)* | No |
+| `CC Switch` | `http://127.0.0.1:15721/v1` (CC Switch's local routing; requests go to the provider selected for Codex) | *(auto-discovered via `/models` or active route, or set `gitnext.ai.model`)* | No |
+| `OpenAI Compatible` | *(set `gitnext.ai.baseUrl`)* | *(set `gitnext.ai.model`)* | Optional |
 
-* `git-map.ai.baseUrl` overrides the provider's default API base URL (`/chat/completions` is appended), and `git-map.ai.model` sets or overrides the model (or endpoint ID). In Git Map's Settings panel, clicking **Detect Models** queries `<baseUrl>/models` and lists available models as one-click chips. The same language model configuration is shared by **Explain Commit**, **Generate Commit Message**, **AI Code Review** (`Git Map: AI Review Uncommitted Changes...`), **AI PR Summary / Release Notes** (`Git Map: AI Generate PR Summary / Release Notes...`), and **Conflict Assistant** merge suggestions. All `git-map.ai.*` settings (`commitMessage.enabled`, `explainCommit.enabled`, `provider`, `baseUrl` & `model`) are machine-scoped, so workspace `.vscode/settings.json` files can't enable AI requests or redirect endpoints.
-* API keys are set per provider in Git Map's Settings panel (`"Set API Key…"`), with `"Git Map: Set AI API Key..."`, or from the prompt when a key hasn't been set, and deleted with `"Clear API Key"` / `"Git Map: Clear AI API Key"`. Keys are stored in Visual Studio Code's Secret Storage, never in settings.
+* `gitnext.ai.baseUrl` overrides the provider's default API base URL (`/chat/completions` is appended), and `gitnext.ai.model` sets or overrides the model (or endpoint ID). In GitNext's Settings panel, clicking **Detect Models** queries `<baseUrl>/models` and lists available models as one-click chips. The same language model configuration is shared by **Explain Commit**, **Generate Commit Message**, **AI Code Review** (`GitNext: AI Review Uncommitted Changes...`), **AI PR Summary / Release Notes** (`GitNext: AI Generate PR Summary / Release Notes...`), and **Conflict Assistant** merge suggestions. All `gitnext.ai.*` settings (`commitMessage.enabled`, `explainCommit.enabled`, `provider`, `baseUrl` & `model`) are machine-scoped, so workspace `.vscode/settings.json` files can't enable AI requests or redirect endpoints.
+* API keys are set per provider in GitNext's Settings panel (`"Set API Key…"`), with `"GitNext: Set AI API Key..."`, or from the prompt when a key hasn't been set, and deleted with `"Clear API Key"` / `"GitNext: Clear AI API Key"`. Keys are stored in Visual Studio Code's Secret Storage, never in settings.
 * Nothing is sent until you ask to explain a commit or generate a commit message. The first time (and whenever the provider or destination host changes), it says what's sent (up to 3,000 lines of changes) and names the model, provider & destination host. While streaming, a "Stop" button cancels the request; afterwards, "Model…" reopens model selection and resets saved consent.
-* The explanation is written in the language Git Map is displayed in (`git-map.language`), and may be inaccurate.
+* The explanation is written in the language GitNext is displayed in (`gitnext.language`), and may be inaccurate.
 
 ## Max Depth of Repo Search
 
-`git-map.maxDepthOfRepoSearch` (default: `0`) is how many levels of subfolders Git Map searches when it discovers the repositories in the workspace:
+`gitnext.maxDepthOfRepoSearch` (default: `0`) is how many levels of subfolders GitNext searches when it discovers the repositories in the workspace:
 
 * `0`: Only the workspace folders themselves (and the repository that contains each of them).
 * `1`: The workspace folders, and their immediate subfolders.
 * `2` or more: Each further level of subfolders.
 
-Searching stops at the first repository found on each path, so repositories nested inside another repository (other than submodules) aren't discovered. They can be added with the command "Git Map: Add Git Repository...". Larger values make the search slower in workspaces with many folders. Changing the setting triggers a new search.
+Searching stops at the first repository found on each path, so repositories nested inside another repository (other than submodules) aren't discovered. They can be added with the command "GitNext: Add Git Repository...". Larger values make the search slower in workspaces with many folders. Changing the setting triggers a new search.
 
 ## Custom Pull Request Providers
 
-The "Pull Request Creation" integration (configured in the Repository Settings of the Git Map View) opens a pre-filled Pull Request form from a branch's context menu. Bitbucket, GitHub & GitLab are built-in. Other providers (e.g. a self-hosted Gitea or Azure DevOps Server) are added with `git-map.customPullRequestProviders`, an array of providers, each with:
+The "Pull Request Creation" integration (configured in the Repository Settings of the GitNext View) opens a pre-filled Pull Request form from a branch's context menu. Bitbucket, GitHub & GitLab are built-in. Other providers (e.g. a self-hosted Gitea or Azure DevOps Server) are added with `gitnext.customPullRequestProviders`, an array of providers, each with:
 
 * `name`: A unique display name, which is listed as a provider in the Repository Settings.
 * `templateUrl`: The URL that creates a Pull Request, containing the variables below.
@@ -173,7 +173,7 @@ The values are prefilled from the repository's remotes when the integration is c
 For example, a self-hosted Gitea server (which uses the same compare URL as GitHub):
 
 ```json
-"git-map.customPullRequestProviders": [
+"gitnext.customPullRequestProviders": [
 	{
 		"name": "Gitea",
 		"templateUrl": "$1/$5/$6/compare/$8...$2:$4"
@@ -191,6 +191,6 @@ For reference, the built-in providers use these template URLs:
 
 ## Pull Request & CI Status Badges
 
-* `git-map.integrations.pullRequestStatus.enabled` (default: `true`) displays open Pull Request / Merge Request numbers (`#123`) and CI check statuses (`✓` success, `✕` failure, `●` pending) beside local branch pills on the graph, and powers `Git Map: Checkout Pull Request...`.
+* `gitnext.integrations.pullRequestStatus.enabled` (default: `true`) displays open Pull Request / Merge Request numbers (`#123`) and CI check statuses (`✓` success, `✕` failure, `●` pending) beside local branch pills on the graph, and powers `GitNext: Checkout Pull Request...`.
 * Supported hosting providers (detected automatically from your repository's `origin` or first remote URL): **GitHub** (including GitHub Enterprise), **GitLab** (including self-hosted instances), **Gitea / Forgejo / Codeberg**, **Bitbucket Cloud** (`bitbucket.org`), and **Azure DevOps** (`dev.azure.com` / `*.visualstudio.com`).
-* For private repositories or higher API rate limits, store a Personal Access Token per domain via **"Set Token…"** in Git Map's Settings panel or `"Git Map: Set Git Hosting Token for PR & CI Badges..."` (stored in Visual Studio Code's Secret Storage, never in settings; Bitbucket App Passwords can be entered as `username:app_password`). Clear a stored token at any time with **"Clear Token"** or `"Git Map: Clear Git Hosting Token"`.
+* For private repositories or higher API rate limits, store a Personal Access Token per domain via **"Set Token…"** in GitNext's Settings panel or `"GitNext: Set Git Hosting Token for PR & CI Badges..."` (stored in Visual Studio Code's Secret Storage, never in settings; Bitbucket App Passwords can be entered as `username:app_password`). Clear a stored token at any time with **"Clear Token"** or `"GitNext: Clear Git Hosting Token"`.

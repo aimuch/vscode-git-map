@@ -18,11 +18,11 @@ interface CompactCommitRow {
 }
 
 /**
- * Compact dockable Git Map WebviewView (registered in the bottom Panel and movable by users to any Sidebar).
+ * Compact dockable GitNext WebviewView (registered in the bottom Panel and movable by users to any Sidebar).
  * Displays live recent commits, branch switcher, and quick sync / jump-to-full-graph actions alongside the editor.
  */
 export class CompactPanelView extends Disposable implements vscode.WebviewViewProvider {
-	public static readonly viewType = 'git-map.compactGraph';
+	public static readonly viewType = 'gitnext.compactGraph';
 
 	private readonly dataSource: DataSource;
 	private readonly repoManager: RepoManager;
@@ -112,7 +112,7 @@ export class CompactPanelView extends Disposable implements vscode.WebviewViewPr
 		}
 		const branch = branchRes.code === 0 ? branchRes.stdout.toString().trim() : 'HEAD';
 		this.view.webview.postMessage({ command: 'compactState', repos: repos, activeRepo: repo, branch: branch, commits: commits });
-		this.logger.log('Refreshed Compact Git Map panel (' + commits.length + ' commits)');
+		this.logger.log('Refreshed Compact GitNext panel (' + commits.length + ' commits)');
 	}
 
 	private async onMessage(raw: unknown) {
@@ -125,10 +125,10 @@ export class CompactPanelView extends Disposable implements vscode.WebviewViewPr
 			await this.refresh();
 		} else if (msg.command === 'openFull') {
 			const repo = this.resolveRepo();
-			await vscode.commands.executeCommand('git-map.view', repo !== null ? vscode.Uri.file(repo) : undefined);
+			await vscode.commands.executeCommand('gitnext.view', repo !== null ? vscode.Uri.file(repo) : undefined);
 		} else if (msg.command === 'viewCommit' && typeof msg.hash === 'string') {
 			const repo = this.resolveRepo();
-			if (repo !== null) await vscode.commands.executeCommand('git-map.viewCommitInGitMap', repo, msg.hash);
+			if (repo !== null) await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', repo, msg.hash);
 		} else if (msg.command === 'fetch') {
 			const repo = this.resolveRepo();
 			if (repo !== null) {
@@ -145,7 +145,7 @@ function getCompactViewHtml(cspSource: string) {
 	const nonce = getNonce();
 	const locale = getLanguage() === 'zh-cn' ? 'zh-CN' : 'en';
 	const strings = {
-		openFull: t('Open Full Git Map'),
+		openFull: t('Open Full GitNext'),
 		fetch: t('Fetch'),
 		refresh: t('Refresh'),
 		empty: t('No commits to display.')

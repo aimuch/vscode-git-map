@@ -22,7 +22,7 @@ class RebaseEditor {
 
 	/**
 	 * Construct a new RebaseEditor instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;
@@ -317,7 +317,7 @@ class OperationBar {
 
 	/**
 	 * Construct a new OperationBar instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;

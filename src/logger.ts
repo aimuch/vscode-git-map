@@ -4,17 +4,17 @@ import { Disposable } from './utils/disposable';
 const DOUBLE_QUOTE_REGEXP = /"/g;
 
 /**
- * Manages the Git Map Logger, which writes log information to the Git Map Output Channel.
+ * Manages the GitNext Logger, which writes log information to the GitNext Output Channel.
  */
 export class Logger extends Disposable {
 	private readonly channel: vscode.OutputChannel;
 
 	/**
-	 * Creates the Git Map Logger.
+	 * Creates the GitNext Logger.
 	 */
 	constructor() {
 		super();
-		this.channel = vscode.window.createOutputChannel('Git Map');
+		this.channel = vscode.window.createOutputChannel('GitNext');
 		this.registerDisposable(this.channel);
 	}
 

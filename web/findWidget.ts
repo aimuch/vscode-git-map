@@ -36,7 +36,7 @@ const FIND_OPERATORS: { readonly [operator: string]: 'author' | 'message' | 'com
 };
 
 /**
- * Implements the Git Map View's Find Widget: the search box in the control bar (whose conditions are shown as chips), and the bar of
+ * Implements the GitNext View's Find Widget: the search box in the control bar (whose conditions are shown as chips), and the bar of
  * its results (the number of matches, the previous / next match, whether matches are highlighted or only the matches are shown, and the
  * search operators).
  */
@@ -69,7 +69,7 @@ class FindWidget {
 
 	/**
 	 * Construct a new FindWidget instance.
-	 * @param view The Git Map View that the FindWidget is for.
+	 * @param view The GitNext View that the FindWidget is for.
 	 * @returns The FindWidget instance.
 	 */
 	constructor(view: GitGraphView) {
@@ -751,7 +751,7 @@ class FindWidget {
 	public openAiSearchDialog() {
 		this.show(false);
 		dialog.showForm(
-			t('Describe the commits you want to find in natural language. AI translates it into transparent Git Map search chips (<code>author:</code>, <code>file:</code>, <code>change:</code>, <code>after:</code>, <code>before:</code>):'),
+			t('Describe the commits you want to find in natural language. AI translates it into transparent GitNext search chips (<code>author:</code>, <code>file:</code>, <code>change:</code>, <code>after:</code>, <code>before:</code>):'),
 			[{
 				type: DialogInputType.Text,
 				name: t('Natural Language Query'),

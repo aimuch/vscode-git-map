@@ -15,7 +15,7 @@ interface QueuedTask {
 }
 
 /**
- * Bounds the number of concurrent Git child processes spawned by Git Map.
+ * Bounds the number of concurrent Git child processes spawned by GitNext.
  * Prevents process storms and `.git/index.lock` contention during multi-repo or
  * multi-worktree refreshes while preserving FIFO fairness and cancellation.
  */

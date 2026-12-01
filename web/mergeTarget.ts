@@ -9,7 +9,7 @@ class MergeTarget {
 
 	/**
 	 * Construct a new MergeTarget instance.
-	 * @param view The Git Map View.
+	 * @param view The GitNext View.
 	 */
 	constructor(view: GitGraphView) {
 		this.view = view;

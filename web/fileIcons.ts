@@ -37,8 +37,8 @@ class FileIcons {
 		this.theme = theme;
 		this.styleElem.textContent = theme !== null
 			? theme.fonts.map((font, index) =>
-				'@font-face{font-family:"git-map-file-icons-' + index + '";src:url("' + cssEscape(font.src) + '")' + (font.format !== null ? ' format("' + cssEscape(font.format) + '")' : '') + ';font-weight:' + (font.weight !== null ? cssEscape(font.weight) : 'normal') + ';font-style:' + (font.style !== null ? cssEscape(font.style) : 'normal') + ';}' +
-				'.fileTypeIcon.font' + index + '{font-family:"git-map-file-icons-' + index + '";' + (font.size !== null ? 'font-size:' + cssEscape(font.size) + ';' : '') + '}'
+				'@font-face{font-family:"gitnext-file-icons-' + index + '";src:url("' + cssEscape(font.src) + '")' + (font.format !== null ? ' format("' + cssEscape(font.format) + '")' : '') + ';font-weight:' + (font.weight !== null ? cssEscape(font.weight) : 'normal') + ';font-style:' + (font.style !== null ? cssEscape(font.style) : 'normal') + ';}' +
+				'.fileTypeIcon.font' + index + '{font-family:"gitnext-file-icons-' + index + '";' + (font.size !== null ? 'font-size:' + cssEscape(font.size) + ';' : '') + '}'
 			).join('')
 			: '';
 	}

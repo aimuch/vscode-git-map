@@ -24,29 +24,29 @@ export interface CompanionRouterContext {
 }
 
 const COMPANION_COMMAND_MAP: { readonly [key: string]: string } = {
-	aiReview: 'git-map.ai.reviewChanges',
-	aiReleaseNotes: 'git-map.ai.generateReleaseNotes',
-	aiExplainRegression: 'git-map.ai.explainRegression',
-	aiExplainChanges: 'git-map.ai.explainChanges',
-	inspectCommit: 'git-map.inspect',
-	aiSwitchModel: 'git-map.ai.switchModel',
-	browseRevision: 'git-map.browseRevision',
-	filesTreemap: 'git-map.filesTreemap',
-	conflictAssistant: 'git-map.conflictAssistant',
-	reflogExplorer: 'git-map.reflogExplorer',
-	repoInsights: 'git-map.repoInsights',
-	checkoutPullRequest: 'git-map.checkoutPullRequest',
-	preCommitCheck: 'git-map.preCommitCheck',
-	aiSmartCommitSplit: 'git-map.aiSmartCommitSplit',
-	submoduleManager: 'git-map.submoduleManager',
-	branchDashboard: 'git-map.branchDashboard',
-	exportChangelog: 'git-map.exportChangelog',
-	startWork: 'git-map.startWork',
-	openLaunchpad: 'git-map.openLaunchpad',
-	switchMode: 'git-map.switchMode',
-	aiAutoRebase: 'git-map.ai.autoRebase',
-	checkRepoHealth: 'git-map.checkRepoHealth',
-	editSshAllowedSigners: 'git-map.editSshAllowedSigners'
+	aiReview: 'gitnext.ai.reviewChanges',
+	aiReleaseNotes: 'gitnext.ai.generateReleaseNotes',
+	aiExplainRegression: 'gitnext.ai.explainRegression',
+	aiExplainChanges: 'gitnext.ai.explainChanges',
+	inspectCommit: 'gitnext.inspect',
+	aiSwitchModel: 'gitnext.ai.switchModel',
+	browseRevision: 'gitnext.browseRevision',
+	filesTreemap: 'gitnext.filesTreemap',
+	conflictAssistant: 'gitnext.conflictAssistant',
+	reflogExplorer: 'gitnext.reflogExplorer',
+	repoInsights: 'gitnext.repoInsights',
+	checkoutPullRequest: 'gitnext.checkoutPullRequest',
+	preCommitCheck: 'gitnext.preCommitCheck',
+	aiSmartCommitSplit: 'gitnext.aiSmartCommitSplit',
+	submoduleManager: 'gitnext.submoduleManager',
+	branchDashboard: 'gitnext.branchDashboard',
+	exportChangelog: 'gitnext.exportChangelog',
+	startWork: 'gitnext.startWork',
+	openLaunchpad: 'gitnext.openLaunchpad',
+	switchMode: 'gitnext.switchMode',
+	aiAutoRebase: 'gitnext.ai.autoRebase',
+	checkRepoHealth: 'gitnext.checkRepoHealth',
+	editSshAllowedSigners: 'gitnext.editSshAllowedSigners'
 };
 
 /**
@@ -370,7 +370,7 @@ export async function handleCompanionMessage(msg: RequestMessage, ctx: Companion
 			return true;
 		}
 		case 'aiChangelogFromCommits': {
-			await vscode.commands.executeCommand('git-map.ai.generateReleaseNotes', {
+			await vscode.commands.executeCommand('gitnext.ai.generateReleaseNotes', {
 				repo: msg.repo,
 				fromRef: msg.fromRef,
 				toRef: msg.toRef,
@@ -389,7 +389,7 @@ export async function handleCompanionMessage(msg: RequestMessage, ctx: Companion
 			return true;
 		}
 		case 'startWorkBranch': {
-			await vscode.commands.executeCommand('git-map.startWork', { repo: msg.repo, id: msg.id, title: msg.title });
+			await vscode.commands.executeCommand('gitnext.startWork', { repo: msg.repo, id: msg.id, title: msg.title });
 			return true;
 		}
 		case 'loadCodingAgents': {
@@ -415,7 +415,7 @@ export async function handleCompanionMessage(msg: RequestMessage, ctx: Companion
 			return true;
 		}
 		case 'saveExtendedSettings': {
-			const cfg = vscode.workspace.getConfiguration('git-map');
+			const cfg = vscode.workspace.getConfiguration('gitnext');
 			const keys = Object.keys(msg.settings || {});
 			const updatedKeys: string[] = [];
 			try {
@@ -433,11 +433,11 @@ export async function handleCompanionMessage(msg: RequestMessage, ctx: Companion
 			return true;
 		}
 		case 'runSettingsCommand':
-			// Only the commands of Git Map can be run from the Settings panel
-			if (/^git-map\.[A-Za-z.]+$/.test(msg.settingsCommand)) vscode.commands.executeCommand(msg.settingsCommand).then(() => { }, () => { });
+			// Only the commands of GitNext can be run from the Settings panel
+			if (/^gitnext\.[A-Za-z.]+$/.test(msg.settingsCommand)) vscode.commands.executeCommand(msg.settingsCommand).then(() => { }, () => { });
 			return true;
 		case 'openSettingsSearch':
-			if (/^git-map(\.[A-Za-z]+)*$/.test(msg.query)) vscode.commands.executeCommand('workbench.action.openSettings', msg.query).then(() => { }, () => { });
+			if (/^gitnext(\.[A-Za-z]+)*$/.test(msg.query)) vscode.commands.executeCommand('workbench.action.openSettings', msg.query).then(() => { }, () => { });
 			return true;
 		case 'loadHostingIntegrations':
 			ctx.sendMessage({ command: 'loadHostingIntegrations', integrations: await getHostingIntegrationStatuses() });
@@ -445,12 +445,12 @@ export async function handleCompanionMessage(msg: RequestMessage, ctx: Companion
 		case 'openCompanionFeature': {
 			const payload = { repo: msg.repo, mode: msg.mode, ref: msg.ref, commitHash: msg.commitHash, fromRef: msg.fromRef, toRef: msg.toRef, label: msg.label };
 			if (msg.feature === 'multiRepoOverview') {
-				vscode.commands.executeCommand('git-map.multiRepoOverview').then(() => { }, () => { });
+				vscode.commands.executeCommand('gitnext.multiRepoOverview').then(() => { }, () => { });
 			} else if (msg.feature === 'connectIntegration' || msg.feature === 'disconnectIntegration') {
-				await vscode.commands.executeCommand(msg.feature === 'connectIntegration' ? 'git-map.setHostingToken' : 'git-map.clearHostingToken', msg.ref);
+				await vscode.commands.executeCommand(msg.feature === 'connectIntegration' ? 'gitnext.setHostingToken' : 'gitnext.clearHostingToken', msg.ref);
 				ctx.sendMessage({ command: 'loadHostingIntegrations', integrations: await getHostingIntegrationStatuses() });
 			} else if (msg.feature === 'setHostingToken' || msg.feature === 'clearHostingToken') {
-				await vscode.commands.executeCommand(msg.feature === 'setHostingToken' ? 'git-map.setHostingToken' : 'git-map.clearHostingToken');
+				await vscode.commands.executeCommand(msg.feature === 'setHostingToken' ? 'gitnext.setHostingToken' : 'gitnext.clearHostingToken');
 				if (typeof msg.repo === 'string' && msg.repo !== '') {
 					ctx.sendMessage({ command: 'loadPullRequestBadges', repo: msg.repo, badges: await fetchRepoPullRequestBadges(ctx.dataSource, msg.repo, true) });
 				}

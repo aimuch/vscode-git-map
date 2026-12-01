@@ -172,8 +172,8 @@ export class GitMaintenanceController extends Disposable {
 		this.extensionState = extensionState;
 
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.checkRepoHealth', (arg?: unknown) => this.runHealthCheckInteractive(arg)),
-			vscode.commands.registerCommand('git-map.editSshAllowedSigners', (arg?: unknown) => this.openSshAllowedSignersInteractive(arg))
+			vscode.commands.registerCommand('gitnext.checkRepoHealth', (arg?: unknown) => this.runHealthCheckInteractive(arg)),
+			vscode.commands.registerCommand('gitnext.editSshAllowedSigners', (arg?: unknown) => this.openSshAllowedSignersInteractive(arg))
 		);
 	}
 
@@ -215,7 +215,7 @@ export class GitMaintenanceController extends Disposable {
 			}
 		];
 		const picked = await vscode.window.showQuickPick(items, {
-			title: t('Git Map: Repository Health & Optimization ({0})', repoName),
+			title: t('GitNext: Repository Health & Optimization ({0})', repoName),
 			placeHolder: report.recommendations.length > 0
 				? report.recommendations[0]
 				: t('Repository is healthy — select an optimization or signer tool to run')

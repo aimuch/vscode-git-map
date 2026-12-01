@@ -162,7 +162,7 @@ describe('v2.4.0 Features & Improvements', () => {
 		let features: GitFeatures;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-v24-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-v24-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 			features = new GitFeatures({
 				spawnGitProcess: (args: string[], cwd: string, env?: NodeJS.ProcessEnv) =>
@@ -287,7 +287,7 @@ describe('v2.4.0 Features & Improvements', () => {
 		let features: GitFeatures;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-v25-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-v25-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 			features = new GitFeatures({
 				spawnGitProcess: (args: string[], cwd: string, env?: NodeJS.ProcessEnv) =>

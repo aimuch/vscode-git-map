@@ -19,7 +19,7 @@ import { AiTaskKey, LanguageModelInfo } from './types';
 
 /**
  * The parts of the Language Model API of Visual Studio Code (1.90 or later) that are used. The API isn't in the version of the types
- * that Git Map is built with (it supports older versions of Visual Studio Code), so it's accessed when it exists.
+ * that GitNext is built with (it supports older versions of Visual Studio Code), so it's accessed when it exists.
  */
 interface LanguageModelChat {
 	readonly id: string;
@@ -32,7 +32,7 @@ interface LanguageModelApi {
 }
 
 const UNAVAILABLE = 'Explaining commits requires a language model provided in Visual Studio Code (e.g. by GitHub Copilot Chat), and Visual Studio Code 1.90 or later.';
-const UNAVAILABLE_COMMIT_MESSAGE = 'Generating commit messages requires a language model provided in Visual Studio Code (e.g. by GitHub Copilot Chat), or a provider configured in "git-map.ai.provider".';
+const UNAVAILABLE_COMMIT_MESSAGE = 'Generating commit messages requires a language model provided in Visual Studio Code (e.g. by GitHub Copilot Chat), or a provider configured in "gitnext.ai.provider".';
 
 /**
  * Get the Language Model API, if this version of Visual Studio Code has it.
@@ -104,7 +104,7 @@ export function wrapUntrustedBlock(tag: string, content: string) {
 /**
  * Get the instructions given to the language model to explain a commit.
  * @param commit The message & changes of the commit.
- * @param language The language Git Map displays messages in (the explanation is written in it).
+ * @param language The language GitNext displays messages in (the explanation is written in it).
  */
 export function getExplainPrompt(commit: string, language: Language) {
 	return [
@@ -124,7 +124,7 @@ export function getExplainPrompt(commit: string, language: Language) {
  * @param changes The diff / summary of uncommitted changes.
  * @param recentSubjects Recent commit subjects in the repository, for matching style conventions.
  * @param draft Existing draft text in the commit input box (optional user hint).
- * @param language The language Git Map displays messages in.
+ * @param language The language GitNext displays messages in.
  */
 export function getCommitMessagePrompt(changes: string, recentSubjects: ReadonlyArray<string>, draft: string, language: Language) {
 	const parts = [
@@ -220,7 +220,7 @@ async function runLanguageModel(prompt: string, modelId: string | null, unavaila
  * Explain a commit with a language model.
  * @param commit The message & changes of the commit.
  * @param modelId The id of the model to use (NULL => the first one available).
- * @param language The language Git Map displays messages in.
+ * @param language The language GitNext displays messages in.
  * @param onProgress Called with the explanation so far, as it's received.
  * @param token Cancels the request.
  * @returns The explanation, the name of the model, and the error.
@@ -253,7 +253,7 @@ export async function runCustomAiPrompt(prompt: string, modelId: string | null, 
 }
 
 /**
- * Clean a language model response into a single-line Git Map Find Widget query.
+ * Clean a language model response into a single-line GitNext Find Widget query.
  */
 export function sanitizeAiSearchQuery(raw: string): string {
 	let cleaned = cleanGeneratedCommitMessage(raw).trim();
@@ -267,7 +267,7 @@ export function sanitizeAiSearchQuery(raw: string): string {
 }
 
 /**
- * Translate a natural language query into Git Map search operators (author:, message:, file:, change:, after:, before:, commit:).
+ * Translate a natural language query into GitNext search operators (author:, message:, file:, change:, after:, before:, commit:).
  */
 export async function translateNaturalLanguageToSearchQuery(
 	naturalQuery: string,
@@ -280,7 +280,7 @@ export async function translateNaturalLanguageToSearchQuery(
 	const authorSample = authors.slice(0, 25).join(', ');
 	const branchSample = branches.slice(0, 20).join(', ');
 	const prompt = [
-		'Translate the user\'s natural-language Git history search into a SINGLE LINE of Git Map search operators.',
+		'Translate the user\'s natural-language Git history search into a SINGLE LINE of GitNext search operators.',
 		'Supported operators (enclose multi-word values in double quotes):',
 		'- author:<name or email>   (e.g. author:"Jane Doe" or author:andy)',
 		'- message:<word or phrase> (e.g. message:timeout or message:"rate limit")',

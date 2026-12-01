@@ -27,7 +27,7 @@ interface ShownFile {
 /**
  * Shows the visual history of a file ("Visual File History"): each commit that changed it is a circle on a timeline, in a row for its
  * author, sized by the number of lines it changed, with a bar chart of the lines added & deleted by each commit below it. Selecting a
- * commit shows it, with actions to open its changes, open the file at the commit, and view the commit in the Git Map View.
+ * commit shows it, with actions to open its changes, open the file at the commit, and view the commit in the GitNext View.
  */
 export class VisualFileHistory extends Disposable {
 	private static instance: VisualFileHistory | null = null;
@@ -40,9 +40,9 @@ export class VisualFileHistory extends Disposable {
 
 	/**
 	 * Creates the Visual File History.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param logger The Git Map Logger instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(dataSource: DataSource, repoManager: RepoManager, logger: Logger) {
 		super();
@@ -51,8 +51,8 @@ export class VisualFileHistory extends Disposable {
 		this.gitFeatures = new GitFeatures(dataSource);
 		VisualFileHistory.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.visualFileHistory', (arg: any) => this.show(arg)),
-			vscode.commands.registerCommand('git-map.visualFolderHistory', (arg: any) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.visualFileHistory', (arg: any) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.visualFolderHistory', (arg: any) => this.show(arg)),
 			{
 				dispose: () => {
 					if (this.panel !== null) this.panel.dispose();
@@ -77,8 +77,8 @@ export class VisualFileHistory extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.visualFileHistory` command is invoked.
-	 * @param arg The file: a URI (from the Explorer or an editor), or the repository & path (from the Git Map View); otherwise the file
+	 * The method run when the `gitnext.visualFileHistory` command is invoked.
+	 * @param arg The file: a URI (from the Explorer or an editor), or the repository & path (from the GitNext View); otherwise the file
 	 * in the active text editor.
 	 */
 	private async show(arg: any) {
@@ -96,7 +96,7 @@ export class VisualFileHistory extends Disposable {
 			file = await this.repoManager.getRepoAndPathOfFile(getPathFromUri(uri));
 			if (file !== null && file.path === '') file = { repo: file.repo, path: '.' }; // The root folder of a repository: the history of all of its files
 			if (file === null) {
-				showErrorMessage(t('Unable to show the Visual File History: {0}', t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(uri))));
+				showErrorMessage(t('Unable to show the Visual File History: {0}', t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(uri))));
 				return;
 			}
 		}
@@ -113,7 +113,7 @@ export class VisualFileHistory extends Disposable {
 		this.shown = { repo: file.repo, filePath: file.path, commits: result.commits };
 		const title = t('History: {0}', file.path === '.' ? getRepoName(file.repo) : file.path.substring(file.path.lastIndexOf('/') + 1));
 		if (this.panel === null) {
-			this.panel = vscode.window.createWebviewPanel('git-map.visualFileHistory', title, getConfig().openNewTabEditorGroup, { enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true });
+			this.panel = vscode.window.createWebviewPanel('gitnext.visualFileHistory', title, getConfig().openNewTabEditorGroup, { enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true });
 			const panel = this.panel;
 			const messageDisposable = panel.webview.onDidReceiveMessage((message) => this.onMessage(message));
 			const disposeDisposable = panel.onDidDispose(() => {
@@ -153,13 +153,13 @@ export class VisualFileHistory extends Disposable {
 				error = await viewFileAtRevision(shown.repo, commit.hash, commit.filePath);
 				break;
 			case 'viewCommit':
-				await vscode.commands.executeCommand('git-map.viewCommitInGitMap', shown.repo, commit.hash);
+				await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', shown.repo, commit.hash);
 				break;
 			case 'viewFileHistory':
-				await vscode.commands.executeCommand('git-map.viewFileHistory', vscode.Uri.file(path.join(shown.repo, shown.filePath)));
+				await vscode.commands.executeCommand('gitnext.viewFileHistory', vscode.Uri.file(path.join(shown.repo, shown.filePath)));
 				break;
 			case 'fileTimeMachine':
-				await vscode.commands.executeCommand('git-map.fileTimeMachine', { repo: shown.repo, filePath: shown.filePath, commitHash: commit.hash });
+				await vscode.commands.executeCommand('gitnext.fileTimeMachine', { repo: shown.repo, filePath: shown.filePath, commitHash: commit.hash });
 				break;
 		}
 		if (error !== null) showErrorMessage(error);
@@ -188,8 +188,8 @@ export function getVisualFileHistoryPage(filePath: string, commits: ReadonlyArra
 		selected: t('Selected commit'),
 		openChanges: t('Open Changes'),
 		openFile: t('Open File at this Commit'),
-		viewCommit: t('View Commit in Git Map'),
-		viewFileHistory: t('View File History in Git Map'),
+		viewCommit: t('View Commit in GitNext'),
+		viewFileHistory: t('View File History in GitNext'),
 		fileTimeMachine: t('File Time Machine'),
 		sizeLegend: t('Circle size: lines changed'),
 		barsLegend: t('Lines added & deleted by each commit'),

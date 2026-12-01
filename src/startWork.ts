@@ -17,7 +17,7 @@ export interface StartWorkInput {
 }
 
 /**
- * Start Work on an issue/ticket by creating and checking out a formatted Git branch (`git-map.startWork.branchNameFormat`).
+ * Start Work on an issue/ticket by creating and checking out a formatted Git branch (`gitnext.startWork.branchNameFormat`).
  */
 export async function startWorkCommand(
 	dataSource: DataSource,

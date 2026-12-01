@@ -95,7 +95,7 @@ export function buildAiRegressionPrompt(commitLabel: string, payload: string, la
  * @param label The name of the changes (e.g. the branch, or the range).
  * @param commitsText The commits that make up the changes (empty for the working changes or a stash).
  * @param diffText The changes.
- * @param language The language Git Map displays messages in (the explanation is written in it).
+ * @param language The language GitNext displays messages in (the explanation is written in it).
  */
 export function buildAiExplainChangesPrompt(scope: ExplainChangesScope, label: string, commitsText: string, diffText: string, language: Language): string {
 	const what = scope === 'uncommitted' ? 'the uncommitted (working) changes of a repository'
@@ -166,10 +166,10 @@ export class AiAssistantPanel extends Disposable {
 		this.gitFeatures = new GitFeatures(dataSource);
 		AiAssistantPanel.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.ai.reviewChanges', (arg?: unknown) => this.runReviewCommand(arg)),
-			vscode.commands.registerCommand('git-map.ai.generateReleaseNotes', (arg?: unknown) => this.runReleaseNotesCommand(arg)),
-			vscode.commands.registerCommand('git-map.ai.explainRegression', (arg?: unknown) => this.runRegressionExplainCommand(arg)),
-			vscode.commands.registerCommand('git-map.ai.explainChanges', (arg?: unknown) => this.runExplainChangesCommand(arg)),
+			vscode.commands.registerCommand('gitnext.ai.reviewChanges', (arg?: unknown) => this.runReviewCommand(arg)),
+			vscode.commands.registerCommand('gitnext.ai.generateReleaseNotes', (arg?: unknown) => this.runReleaseNotesCommand(arg)),
+			vscode.commands.registerCommand('gitnext.ai.explainRegression', (arg?: unknown) => this.runRegressionExplainCommand(arg)),
+			vscode.commands.registerCommand('gitnext.ai.explainChanges', (arg?: unknown) => this.runExplainChangesCommand(arg)),
 			{
 				dispose: () => {
 					this.cancelActive();
@@ -321,7 +321,7 @@ export class AiAssistantPanel extends Disposable {
 						{ label: t('Always Allow for {0}', targetLabel), remember: true }
 					],
 					{
-						title: t('Git Map: AI Assistant'),
+						title: t('GitNext: AI Assistant'),
 						placeHolder: t('Send Git changes from "{0}" to {1} ({2})?', getRepoName(repo), selected.name, targetLabel),
 						ignoreFocusOut: true
 					}
@@ -339,9 +339,9 @@ export class AiAssistantPanel extends Disposable {
 	}
 
 	/**
-	 * The method run when the `git-map.ai.explainChanges` command is invoked: explain the working changes, a stash, a branch, the
+	 * The method run when the `gitnext.ai.explainChanges` command is invoked: explain the working changes, a stash, a branch, the
 	 * unpushed commits, or a range (chosen in a Quick Pick when it isn't given).
-	 * @param arg `{ repo, mode, ref, commitHash, fromRef, toRef, label }` (from the Git Map View), or a Source Control provider.
+	 * @param arg `{ repo, mode, ref, commitHash, fromRef, toRef, label }` (from the GitNext View), or a Source Control provider.
 	 */
 	public async runExplainChangesCommand(arg?: any) {
 		const repo = await this.resolveRepo(arg);
@@ -355,7 +355,7 @@ export class AiAssistantPanel extends Disposable {
 				{ label: t('Unpushed Changes'), description: t('The commits of the current branch that haven\'t been pushed'), mode: 'unpushed' },
 				{ label: t('Branch Changes...'), description: t('The changes of a branch since it diverged from its merge target'), mode: 'branch' },
 				{ label: t('Stash...'), description: t('The changes of a stash'), mode: 'stash' }
-			], { title: t('Git Map: Explain Changes with AI'), placeHolder: t('Select the changes to explain'), ignoreFocusOut: true });
+			], { title: t('GitNext: Explain Changes with AI'), placeHolder: t('Select the changes to explain'), ignoreFocusOut: true });
 			if (typeof picked === 'undefined') return;
 			mode = picked.mode;
 		}
@@ -375,7 +375,7 @@ export class AiAssistantPanel extends Disposable {
 				const refs = await this.dataSource.getRepoInfo(repo, true, false, []);
 				const choices = refs.branches.filter((b) => !b.endsWith('/HEAD'));
 				const picked = typeof vscode.window.showQuickPick === 'function' && choices.length > 0
-					? await vscode.window.showQuickPick(choices.map((b) => ({ label: b.replace(/^remotes\//, '') })), { title: t('Git Map: Explain Branch Changes with AI'), placeHolder: t('Select the branch to explain'), ignoreFocusOut: true })
+					? await vscode.window.showQuickPick(choices.map((b) => ({ label: b.replace(/^remotes\//, '') })), { title: t('GitNext: Explain Branch Changes with AI'), placeHolder: t('Select the branch to explain'), ignoreFocusOut: true })
 					: undefined;
 				if (typeof picked === 'undefined') return;
 				branch = picked.label;
@@ -399,7 +399,7 @@ export class AiAssistantPanel extends Disposable {
 					return;
 				}
 				const picked = typeof vscode.window.showQuickPick === 'function'
-					? await vscode.window.showQuickPick(items, { title: t('Git Map: Explain Stash with AI'), placeHolder: t('Select the stash to explain'), ignoreFocusOut: true })
+					? await vscode.window.showQuickPick(items, { title: t('GitNext: Explain Stash with AI'), placeHolder: t('Select the stash to explain'), ignoreFocusOut: true })
 					: undefined;
 				if (typeof picked === 'undefined') return;
 				hash = picked.hash;
@@ -529,7 +529,7 @@ export class AiAssistantPanel extends Disposable {
 				: (isReview ? t('AI Code Review') : t('AI PR / Release Notes'));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.aiAssistant',
+				'gitnext.aiAssistant',
 				panelTitle,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }

@@ -39,7 +39,7 @@ jobs:
       run: npm run package
     - uses: actions/upload-artifact@v4
       with:
-        name: git-map-vsix
+        name: gitnext-vsix
         path: '*.vsix'
         if-no-files-found: error
 
@@ -56,7 +56,7 @@ jobs:
     steps:
     - uses: actions/download-artifact@v4
       with:
-        name: git-map-vsix
+        name: gitnext-vsix
     - name: Replace the dev pre-release with this build
       env:
         GH_TOKEN: ${{ github.token }}
@@ -76,7 +76,7 @@ jobs:
     steps:
     - uses: actions/download-artifact@v4
       with:
-        name: git-map-vsix
+        name: gitnext-vsix
     - name: Create or update the release with the VSIX attached
       env:
         GH_TOKEN: ${{ github.token }}

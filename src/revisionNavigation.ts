@@ -8,7 +8,7 @@ import { UNCOMMITTED, abbrevCommit, getPathFromUri, showErrorMessage, showInform
 import { Disposable } from './utils/disposable';
 
 /**
- * The revision of a file shown in the active editor: a commit (in a diff or a file opened by Git Map), or the working tree.
+ * The revision of a file shown in the active editor: a commit (in a diff or a file opened by GitNext), or the working tree.
  */
 interface ShownRevision {
 	readonly repo: string;
@@ -18,7 +18,7 @@ interface ShownRevision {
 
 /**
  * Navigates through the revisions of a file: "Show Previous Revision" & "Show Next Revision" (the buttons of the editors of diffs & files
- * opened by Git Map) show the changes made to the file by the commit before or after the one shown. In a file's editor, the previous
+ * opened by GitNext) show the changes made to the file by the commit before or after the one shown. In a file's editor, the previous
  * revision is the latest commit that changed the file.
  */
 export class RevisionNavigation extends Disposable {
@@ -27,16 +27,16 @@ export class RevisionNavigation extends Disposable {
 
 	/**
 	 * Creates the Revision Navigation.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
 	 */
 	constructor(dataSource: DataSource, repoManager: RepoManager) {
 		super();
 		this.dataSource = dataSource;
 		this.repoManager = repoManager;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.openPreviousRevision', () => this.navigate(false)),
-			vscode.commands.registerCommand('git-map.openNextRevision', () => this.navigate(true))
+			vscode.commands.registerCommand('gitnext.openPreviousRevision', () => this.navigate(false)),
+			vscode.commands.registerCommand('gitnext.openNextRevision', () => this.navigate(true))
 		);
 	}
 
@@ -48,7 +48,7 @@ export class RevisionNavigation extends Disposable {
 		// The messages aren't awaited, as they're only resolved when they're closed
 		const shown = await this.getShownRevision();
 		if (shown === null) {
-			const reason = t('Open a file in an editor, or the changes of a file opened by Git Map.');
+			const reason = t('Open a file in an editor, or the changes of a file opened by GitNext.');
 			showErrorMessage(next ? t('Unable to Show the Next Revision: {0}', reason) : t('Unable to Show the Previous Revision: {0}', reason));
 			return;
 		}
@@ -95,7 +95,7 @@ export class RevisionNavigation extends Disposable {
 
 	/**
 	 * Get the revision of the file shown in the active editor.
-	 * @returns The revision, or NULL if the active editor doesn't show a file in a repository known by Git Map.
+	 * @returns The revision, or NULL if the active editor doesn't show a file in a repository known by GitNext.
 	 */
 	private async getShownRevision(): Promise<ShownRevision | null> {
 		const tab = vscode.window.tabGroups.activeTabGroup.activeTab;

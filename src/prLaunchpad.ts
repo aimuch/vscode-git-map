@@ -62,15 +62,15 @@ export class PrLaunchpad extends Disposable {
 		this.repoManager = repoManager;
 		this.onOpenPrInGraph = onOpenPrInGraph;
 		this.onReviewPr = onReviewPr;
-		this.statusBarItem = vscode.window.createStatusBarItem('git-map.launchpad', vscode.StatusBarAlignment.Left, -5);
-		this.statusBarItem.name = t('Git Map: Pull Request Launchpad');
-		this.statusBarItem.command = 'git-map.openLaunchpad';
+		this.statusBarItem = vscode.window.createStatusBarItem('gitnext.launchpad', vscode.StatusBarAlignment.Left, -5);
+		this.statusBarItem.name = t('GitNext: Pull Request Launchpad');
+		this.statusBarItem.command = 'gitnext.openLaunchpad';
 
 		this.registerDisposables(
 			this.statusBarItem,
-			vscode.commands.registerCommand('git-map.openLaunchpad', () => this.openLaunchpad()),
+			vscode.commands.registerCommand('gitnext.openLaunchpad', () => this.openLaunchpad()),
 			vscode.workspace.onDidChangeConfiguration((e) => {
-				if (e.affectsConfiguration('git-map.launchpad') || e.affectsConfiguration('git-map.integrations.pullRequestStatus') || e.affectsConfiguration('git-map.ui.iconColorStyle')) {
+				if (e.affectsConfiguration('gitnext.launchpad') || e.affectsConfiguration('gitnext.integrations.pullRequestStatus') || e.affectsConfiguration('gitnext.ui.iconColorStyle')) {
 					this.configurePolling();
 					void this.refresh(false);
 				}
@@ -147,7 +147,7 @@ export class PrLaunchpad extends Disposable {
 		const followUp = visible.filter((i) => i.bucket === 'followUp').length;
 
 		const colorfulIcons = getConfig().iconColorStyle === 'colorful';
-		const rocketIcon = colorfulIcons ? '$(git-map-rocket-color)' : '$(rocket)';
+		const rocketIcon = colorfulIcons ? '$(gitnext-rocket-color)' : '$(rocket)';
 		// The highest priority group that has pull requests: blocked, then needs review, then mergeable, then follow-up
 		const top: { group: LaunchpadBucket, count: number, icon: string, label: string } | null =
 			blocked > 0 && enabledSet.has('blocked') ? { group: 'blocked', count: blocked, icon: '$(error)', label: t('{0} Blocked PR(s)', blocked) }
@@ -171,7 +171,7 @@ export class PrLaunchpad extends Disposable {
 			this.statusBarItem.backgroundColor = undefined;
 			this.statusBarItem.color = undefined;
 		}
-		if (visible.length === 0) this.statusBarItem.tooltip = t('Git Map Launchpad: Click to inspect Pull Requests needing attention');
+		if (visible.length === 0) this.statusBarItem.tooltip = t('GitNext Launchpad: Click to inspect Pull Requests needing attention');
 		this.statusBarItem.tooltip = [
 			t('Mergeable: {0}', mergeable),
 			t('Blocked: {0}', blocked),
@@ -202,7 +202,7 @@ export class PrLaunchpad extends Disposable {
 			item: item
 		}));
 		const selected = await vscode.window.showQuickPick(picks, {
-			title: t('Git Map Launchpad: Pull Request Triage'),
+			title: t('GitNext Launchpad: Pull Request Triage'),
 			placeHolder: t('Select a Pull Request to inspect, review, or check out'),
 			ignoreFocusOut: true
 		});
@@ -210,7 +210,7 @@ export class PrLaunchpad extends Disposable {
 		const pr = selected.item;
 		const action = await vscode.window.showQuickPick(
 			[
-				{ label: t('View Branch in Git Map'), id: 'graph' },
+				{ label: t('View Branch in GitNext'), id: 'graph' },
 				{ label: t('Start Review Session for Pull Request'), id: 'review' },
 				{ label: t('Open Pull Request in Browser'), id: 'openUrl' }
 			],

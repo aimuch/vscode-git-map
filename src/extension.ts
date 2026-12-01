@@ -51,20 +51,20 @@ import { EventEmitter } from './utils/event';
 import { t } from './l10n';
 
 /**
- * Activate Git Map.
+ * Activate GitNext.
  * @param context The context of the extension.
  */
 export async function activate(context: vscode.ExtensionContext) {
 	const logger = new Logger();
-	logger.log('Starting Git Map ...');
+	logger.log('Starting GitNext ...');
 
 	const gitExecutableEmitter = new EventEmitter<GitExecutable>();
 	const onDidChangeGitExecutable = gitExecutableEmitter.subscribe;
 
 	const extensionState = new ExtensionState(context, onDidChangeGitExecutable);
 
-	// The Extension Settings are copied from git-graph.* to git-map.* before anything reads them. Git is found at the same time (it's
-	// configured by the "git.path" setting of Visual Studio Code, not by Git Map's settings).
+	// The Extension Settings are copied from git-graph.* to gitnext.* before anything reads them. Git is found at the same time (it's
+	// configured by the "git.path" setting of Visual Studio Code, not by GitNext's settings).
 	const [settingsMigration, foundGit] = await Promise.all([
 		migrateSettings(context.globalState, context.workspaceState, context.extension.packageJSON, logger),
 		findGit(extensionState).then((executable) => executable, () => null)
@@ -151,7 +151,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		repoManager,
 		(repo, branch) => GitGraphView.createOrShow(context.extensionPath, dataSource, extensionState, avatarManager, repoManager, logger, { repo: repo, ref: branch }),
 		(repo, branch, badge) => {
-			void vscode.commands.executeCommand('git-map.ai.reviewChanges', {
+			void vscode.commands.executeCommand('gitnext.ai.reviewChanges', {
 				repo: repo,
 				mode: 'range',
 				fromRef: badge.baseBranch || 'HEAD~1',
@@ -174,22 +174,22 @@ export async function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(
 		inspectView,
 		repoBrowser,
-		vscode.commands.registerCommand('git-map.ai.generateCommitMessage', (arg?: unknown) => generateScmCommitMessage(dataSource, repoManager, extensionState, arg)),
-		vscode.commands.registerCommand('git-map.ai.setApiKey', (key?: unknown) => setApiKey(key)),
-		vscode.commands.registerCommand('git-map.ai.switchModel', (arg?: unknown) => switchAiModel(arg)),
-		vscode.commands.registerCommand('git-map.ai.clearApiKey', () => clearApiKey()),
-		vscode.commands.registerCommand('git-map.setHostingToken', (host?: unknown) => setHostingTokenCommand(host)),
-		vscode.commands.registerCommand('git-map.clearHostingToken', (host?: unknown) => clearHostingTokenCommand(host)),
-		vscode.commands.registerCommand('git-map.checkoutPullRequest', (arg?: unknown) => checkoutPullRequestCommand(dataSource, repoManager, extensionState, arg)),
-		vscode.commands.registerCommand('git-map.exportChangelog', (arg?: unknown) => exportChangelogCommand(dataSource, repoManager, extensionState, arg)),
-		vscode.commands.registerCommand('git-map.startWork', (arg?: unknown) => startWorkCommand(dataSource, repoManager, extensionState, arg)),
+		vscode.commands.registerCommand('gitnext.ai.generateCommitMessage', (arg?: unknown) => generateScmCommitMessage(dataSource, repoManager, extensionState, arg)),
+		vscode.commands.registerCommand('gitnext.ai.setApiKey', (key?: unknown) => setApiKey(key)),
+		vscode.commands.registerCommand('gitnext.ai.switchModel', (arg?: unknown) => switchAiModel(arg)),
+		vscode.commands.registerCommand('gitnext.ai.clearApiKey', () => clearApiKey()),
+		vscode.commands.registerCommand('gitnext.setHostingToken', (host?: unknown) => setHostingTokenCommand(host)),
+		vscode.commands.registerCommand('gitnext.clearHostingToken', (host?: unknown) => clearHostingTokenCommand(host)),
+		vscode.commands.registerCommand('gitnext.checkoutPullRequest', (arg?: unknown) => checkoutPullRequestCommand(dataSource, repoManager, extensionState, arg)),
+		vscode.commands.registerCommand('gitnext.exportChangelog', (arg?: unknown) => exportChangelogCommand(dataSource, repoManager, extensionState, arg)),
+		vscode.commands.registerCommand('gitnext.startWork', (arg?: unknown) => startWorkCommand(dataSource, repoManager, extensionState, arg)),
 		...(typeof vscode.window.registerTerminalLinkProvider === 'function'
 			? [vscode.window.registerTerminalLinkProvider(terminalLinkProvider)]
 			: []),
 		...(typeof vscode.window.registerCustomEditorProvider === 'function'
 			? [vscode.window.registerCustomEditorProvider(RebaseTodoCustomEditorProvider.viewType, rebaseTodoProvider, { webviewOptions: { retainContextWhenHidden: true } })]
 			: []),
-		vscode.commands.registerCommand('git-map.exportContextForAgent', async (arg?: unknown) => {
+		vscode.commands.registerCommand('gitnext.exportContextForAgent', async (arg?: unknown) => {
 			const explicitRepo = typeof arg === 'object' && arg !== null && typeof (arg as { repo?: unknown }).repo === 'string'
 				? (arg as { repo: string }).repo
 				: null;
@@ -203,23 +203,23 @@ export async function activate(context: vscode.ExtensionContext) {
 			await vscode.env.clipboard.writeText(md);
 			showInformationMessage(t('Copied repository context for coding agent to clipboard.'));
 		}),
-		vscode.commands.registerCommand('git-map.diff.showChangesOnly', () => applyDiffViewMode(true)),
-		vscode.commands.registerCommand('git-map.diff.showFullFile', () => applyDiffViewMode(false)),
+		vscode.commands.registerCommand('gitnext.diff.showChangesOnly', () => applyDiffViewMode(true)),
+		vscode.commands.registerCommand('gitnext.diff.showFullFile', () => applyDiffViewMode(false)),
 		vscode.workspace.registerTextDocumentContentProvider(DiffDocProvider.scheme, diffDocProvider),
 		vscode.workspace.onDidChangeConfiguration((event) => {
-			if (event.affectsConfiguration('git-map.commitDetailsView.actions')) {
+			if (event.affectsConfiguration('gitnext.commitDetailsView.actions')) {
 				void saveSettingFallback('commitDetailsView.actions', undefined);
 			}
-			if (event.affectsConfiguration('git-map.commitRow.actions')) {
+			if (event.affectsConfiguration('gitnext.commitRow.actions')) {
 				void saveSettingFallback('commitRow.actions', undefined);
 			}
-			if (event.affectsConfiguration('git-map.commitRow.actionsPosition')) {
+			if (event.affectsConfiguration('gitnext.commitRow.actionsPosition')) {
 				void saveSettingFallback('commitRow.actionsPosition', undefined);
 			}
 			if (!isInternalHideUnchangedWrite()) {
-				if (event.affectsConfiguration('git-map.diff.hideUnchangedRegions')) {
+				if (event.affectsConfiguration('gitnext.diff.hideUnchangedRegions')) {
 					void saveSettingFallback('diff.hideUnchangedRegions', undefined);
-					const enabled = !!vscode.workspace.getConfiguration('git-map').get('diff.hideUnchangedRegions', false);
+					const enabled = !!vscode.workspace.getConfiguration('gitnext').get('diff.hideUnchangedRegions', false);
 					void setDiffHideUnchangedRegions(enabled);
 				} else if (event.affectsConfiguration('diffEditor.hideUnchangedRegions.enabled')) {
 					const enabled = !!vscode.workspace.getConfiguration('diffEditor').get('hideUnchangedRegions.enabled', false);
@@ -229,7 +229,7 @@ export async function activate(context: vscode.ExtensionContext) {
 				}
 			}
 			// Skip emitting configurationEmitter when only UI-only CDV/diff settings changed so DataSource/Blame don't respawn git processes
-			if (event.affectsConfiguration('git-map') && !isInternalHideUnchangedWrite()) {
+			if (event.affectsConfiguration('gitnext') && !isInternalHideUnchangedWrite()) {
 				configurationEmitter.emit(event);
 			} else if (event.affectsConfiguration('git.path')) {
 				const paths = getConfig().gitPaths;
@@ -237,8 +237,8 @@ export async function activate(context: vscode.ExtensionContext) {
 
 				getGitExecutableFromPaths(paths).then((gitExecutable) => {
 					gitExecutableEmitter.emit(gitExecutable);
-					showInformationMessage(t('Git Map is now using {0} (version: {1})', gitExecutable.path, gitExecutable.version));
-					logger.log('Git Map is now using ' + gitExecutable.path + ' (version: ' + gitExecutable.version + ')');
+					showInformationMessage(t('GitNext is now using {0} (version: {1})', gitExecutable.path, gitExecutable.version));
+					logger.log('GitNext is now using ' + gitExecutable.path + ' (version: ' + gitExecutable.version + ')');
 					repoManager.searchWorkspaceForRepos();
 				}, () => {
 					const msg = 'The new value of "git.path" ("' + paths.join('", "') + '") does not ' + (paths.length > 1 ? 'contain a string that matches' : 'match') + ' the path and filename of a valid Git executable.';
@@ -295,13 +295,13 @@ export async function activate(context: vscode.ExtensionContext) {
 		gitExecutableEmitter,
 		logger
 	);
-	logger.log('Started Git Map - Ready to use!');
+	logger.log('Started GitNext - Ready to use!');
 	showSettingsMigrationMessage(settingsMigration, logger);
 
 	extensionState.expireOldCodeReviews();
 }
 
 /**
- * Deactivate Git Map.
+ * Deactivate GitNext.
  */
 export function deactivate() { }

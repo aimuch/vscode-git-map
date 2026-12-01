@@ -6,10 +6,10 @@ import { FileChanges } from './fileChanges';
 import { FileHeatmap } from './fileHeatmap';
 import { t } from './l10n';
 import { LineBlame } from './lineBlame';
-import { EditorModeId, GitMapModeConfig } from './types';
+import { EditorModeId, GitNextModeConfig } from './types';
 import { Disposable } from './utils/disposable';
 
-export function getBuiltInModes(): GitMapModeConfig[] {
+export function getBuiltInModes(): GitNextModeConfig[] {
 	return [
 		{ name: 'default', description: t('Use configured editor annotation settings') },
 		{ name: 'zen', description: t('Hide all editor Git annotations for distraction-free coding'), annotations: 'off', codeLens: false, currentLine: false, statusBar: false, hovers: false },
@@ -46,18 +46,18 @@ export class EditorModeManager extends Disposable {
 		const cfg = getConfig().modeConfig;
 		this.statusBarAlignment = cfg.statusBarAlignment;
 		this.statusBarItem = vscode.window.createStatusBarItem(
-			'git-map.mode',
+			'gitnext.mode',
 			this.statusBarAlignment === 'right' ? vscode.StatusBarAlignment.Right : vscode.StatusBarAlignment.Left,
 			-10
 		);
-		this.statusBarItem.name = t('Git Map: Editor Mode');
-		this.statusBarItem.command = 'git-map.switchMode';
+		this.statusBarItem.name = t('GitNext: Editor Mode');
+		this.statusBarItem.command = 'gitnext.switchMode';
 
 		this.registerDisposables(
 			{ dispose: () => this.statusBarItem.dispose() },
-			vscode.commands.registerCommand('git-map.switchMode', (modeArg?: unknown) => this.switchModeCommand(modeArg)),
+			vscode.commands.registerCommand('gitnext.switchMode', (modeArg?: unknown) => this.switchModeCommand(modeArg)),
 			vscode.workspace.onDidChangeConfiguration((e) => {
-				if (e.affectsConfiguration('git-map.mode') || e.affectsConfiguration('git-map.modes') || e.affectsConfiguration('git-map.ui.iconColorStyle')) {
+				if (e.affectsConfiguration('gitnext.mode') || e.affectsConfiguration('gitnext.modes') || e.affectsConfiguration('gitnext.ui.iconColorStyle')) {
 					this.syncFromConfig();
 				}
 			})
@@ -69,10 +69,10 @@ export class EditorModeManager extends Disposable {
 		return this.activeMode;
 	}
 
-	public getAllModes(): GitMapModeConfig[] {
+	public getAllModes(): GitNextModeConfig[] {
 		const builtIn = getBuiltInModes();
 		const custom = getConfig().modeConfig.customModes;
-		const merged = new Map<string, GitMapModeConfig>();
+		const merged = new Map<string, GitNextModeConfig>();
 		builtIn.forEach((m) => merged.set(m.name, m));
 		custom.forEach((m) => merged.set(m.name, m));
 		return Array.from(merged.values());
@@ -127,12 +127,12 @@ export class EditorModeManager extends Disposable {
 			this.statusBarAlignment = cfg.statusBarAlignment;
 			this.statusBarItem.dispose();
 			this.statusBarItem = vscode.window.createStatusBarItem(
-				'git-map.mode',
+				'gitnext.mode',
 				this.statusBarAlignment === 'right' ? vscode.StatusBarAlignment.Right : vscode.StatusBarAlignment.Left,
 				-10
 			);
-			this.statusBarItem.name = t('Git Map: Editor Mode');
-			this.statusBarItem.command = 'git-map.switchMode';
+			this.statusBarItem.name = t('GitNext: Editor Mode');
+			this.statusBarItem.command = 'gitnext.switchMode';
 		}
 		this.applyMode(cfg.active);
 	}
@@ -145,12 +145,12 @@ export class EditorModeManager extends Disposable {
 		}
 		const colorfulIcons = getConfig().iconColorStyle === 'colorful';
 		const icon = this.activeMode === 'zen'
-			? (colorfulIcons ? '$(git-map-zen-color)' : '$(eye-closed)')
+			? (colorfulIcons ? '$(gitnext-zen-color)' : '$(eye-closed)')
 			: this.activeMode === 'default'
-				? (colorfulIcons ? '$(git-map-eye-color)' : '$(eye)')
+				? (colorfulIcons ? '$(gitnext-eye-color)' : '$(eye)')
 				: '$(comment-discussion)';
 		this.statusBarItem.text = icon + ' ' + t('Mode: {0}', this.activeMode);
-		this.statusBarItem.tooltip = t('Active Git Map editor mode (click to switch)');
+		this.statusBarItem.tooltip = t('Active GitNext editor mode (click to switch)');
 		const highlightActiveMode = colorfulIcons && this.activeMode !== 'default' && this.activeMode !== 'zen';
 		this.statusBarItem.backgroundColor = highlightActiveMode ? new vscode.ThemeColor('statusBarItem.warningBackground') : undefined;
 		this.statusBarItem.color = highlightActiveMode ? new vscode.ThemeColor('statusBarItem.warningForeground') : undefined;
@@ -171,7 +171,7 @@ export class EditorModeManager extends Disposable {
 				modeName: m.name
 			})),
 			{
-				title: t('Git Map: Switch Editor Mode'),
+				title: t('GitNext: Switch Editor Mode'),
 				placeHolder: t('Select an annotation mode preset'),
 				ignoreFocusOut: true
 			}

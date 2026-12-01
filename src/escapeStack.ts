@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { Disposable } from './utils/disposable';
 
 /**
- * Something shown by Git Map that Escape closes: the Line History drawer or inline window, or the File Blame of a file.
+ * Something shown by GitNext that Escape closes: the Line History drawer or inline window, or the File Blame of a file.
  */
 interface EscapeEntry {
 	readonly id: string;
@@ -11,8 +11,8 @@ interface EscapeEntry {
 }
 
 /**
- * Closes what Git Map showed most recently when Escape is pressed in an editor (or the Line History drawer), returning to how it was
- * before: the Line History drawer or inline window, or the File Blame of the file. The `git-map:escapable` context key is set while there's
+ * Closes what GitNext showed most recently when Escape is pressed in an editor (or the Line History drawer), returning to how it was
+ * before: the Line History drawer or inline window, or the File Blame of the file. The `gitnext:escapable` context key is set while there's
  * something to close, so Escape keeps its other uses in the editor (the keybinding also excludes selections, widgets & suggestions).
  */
 export class EscapeStack extends Disposable {
@@ -26,7 +26,7 @@ export class EscapeStack extends Disposable {
 		super();
 		EscapeStack.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.escape', () => this.escape()),
+			vscode.commands.registerCommand('gitnext.escape', () => this.escape()),
 			vscode.window.onDidChangeActiveTextEditor(() => this.updateContext()),
 			{
 				dispose: () => {
@@ -87,6 +87,6 @@ export class EscapeStack extends Disposable {
 	 * Set the context key used by the keybinding of Escape.
 	 */
 	private updateContext() {
-		vscode.commands.executeCommand('setContext', 'git-map:escapable', this.entries.some((entry) => entry.isOpen()));
+		vscode.commands.executeCommand('setContext', 'gitnext:escapable', this.entries.some((entry) => entry.isOpen()));
 	}
 }

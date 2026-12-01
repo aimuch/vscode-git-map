@@ -1,7 +1,7 @@
 /**
  * End-to-End Test Runner
  *
- * Builds fixture Git repositories, launches a real instance of Visual Studio Code with Git Map loaded from this
+ * Builds fixture Git repositories, launches a real instance of Visual Studio Code with GitNext loaded from this
  * folder, and runs ./suite.js inside its Extension Host. Visual Studio Code runs with an isolated user data directory
  * & extensions directory, so the user's own profile is never touched.
  *
@@ -56,7 +56,7 @@ function createFixtures(httpPort) {
 	fs.mkdirSync(WORKSPACE, { recursive: true });
 	const fixtures = { workspace: WORKSPACE };
 
-	// Workspace settings under their names before version 2.1.0 (a resource setting, and a legacy name), copied to git-map.* in the workspace
+	// Workspace settings under their names before version 2.1.0 (a resource setting, and a legacy name), copied to gitnext.* in the workspace
 	fs.mkdirSync(path.join(WORKSPACE, '.vscode'));
 	fs.writeFileSync(path.join(WORKSPACE, '.vscode', 'settings.json'), JSON.stringify({ 'git-graph.fileEncoding': 'utf8', 'git-graph.commitOrdering': 'date' }, null, '\t'));
 
@@ -138,7 +138,7 @@ function createFixtures(httpPort) {
 /**
  * Create an extension contributing a file icon theme of SVG images (like vscode-icons), whose definition is in a subfolder with paths
  * relative to it. Its definition is invalid until the file-icon-theme-svg check writes it (as when an extension like vscode-icons is
- * writing it while Git Map reads it).
+ * writing it while GitNext reads it).
  * @returns The folder of the extension.
  */
 function createIconThemeExtension() {
@@ -161,14 +161,14 @@ function writeUserSettings(userDataDir) {
 	const settingsDir = path.join(userDataDir, 'User');
 	fs.mkdirSync(settingsDir, { recursive: true });
 	fs.writeFileSync(path.join(settingsDir, 'settings.json'), JSON.stringify({
-		// Git Map's settings under their names before version 2.1.0 (git-graph.*), which are copied to git-map.* when it starts (the
+		// GitNext's settings under their names before version 2.1.0 (git-graph.*), which are copied to gitnext.* when it starts (the
 		// settings-migration check): a legacy name, an array, and a setting that's already set under its new name (which is kept)
 		'git-graph.integratedTerminalShell': '/bin/sh',
 		'git-graph.maxDepthOfRepoSearch': 2,
 		'git-graph.muteMergeCommits': true,
 		'git-graph.customEmojiShortcodeMappings': [{ shortcode: ':e2e-migrated:', emoji: '✅' }],
 		'git-graph.tabIconColourTheme': 'grey',
-		'git-map.tabIconColourTheme': 'colour',
+		'gitnext.tabIconColourTheme': 'colour',
 		'git.autofetch': false,
 		'git.openRepositoryInParentFolders': 'never',
 		'security.workspace.trust.enabled': false,

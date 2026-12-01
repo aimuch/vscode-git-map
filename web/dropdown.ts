@@ -7,7 +7,7 @@ interface DropdownOption {
 }
 
 /**
- * Implements the dropdown inputs used in the Git Map View's top control bar.
+ * Implements the dropdown inputs used in the GitNext View's top control bar.
  */
 class Dropdown {
 	private readonly showInfo: boolean;

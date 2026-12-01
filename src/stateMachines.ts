@@ -1,5 +1,5 @@
 /**
- * Typed finite state machine and async request sequencing primitives used across the Git Map Extension Host.
+ * Typed finite state machine and async request sequencing primitives used across the GitNext Extension Host.
  * Designed to eliminate implicit boolean/nullable state drift (UX), centralize invariants (DX), and expose deterministic statuses (AX).
  */
 

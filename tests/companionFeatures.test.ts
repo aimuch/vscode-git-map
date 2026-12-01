@@ -191,10 +191,10 @@ describe('Companion Features & GitFeatures Workflows', () => {
 
 	describe('PR & CI Status remote URL parser', () => {
 		it('Should parse GitHub, GitLab, Gitea / Codeberg, Bitbucket, and Azure DevOps HTTPS and SSH remote URLs', () => {
-			expect(parseHostingRemoteUrl('origin', 'https://github.com/aimuch/vscode-git-map.git')).toEqual({
+			expect(parseHostingRemoteUrl('origin', 'https://github.com/aimuch/vscode-gitnext.git')).toEqual({
 				provider: 'github',
 				host: 'github.com',
-				ownerRepo: 'aimuch/vscode-git-map',
+				ownerRepo: 'aimuch/vscode-gitnext',
 				remoteName: 'origin'
 			});
 			expect(parseHostingRemoteUrl('upstream', 'git@gitlab.company.io:platform/subgroup/service.git')).toEqual({
@@ -236,7 +236,7 @@ describe('Companion Features & GitFeatures Workflows', () => {
 		let features: GitFeatures;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-feat-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-feat-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 			features = new GitFeatures({
 				spawnGitProcess: (args: string[], cwd: string, env?: NodeJS.ProcessEnv) =>

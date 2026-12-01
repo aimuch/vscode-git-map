@@ -12,9 +12,9 @@ const MAX_EXPLAIN_DIFF_LINES = 3000;
 const MAX_EXPLAIN_LINE_CHARS = 500;
 const MAX_EXPLAIN_CHARS = 80000;
 const MAX_EXPLAIN_BYTES = 256 * 1024;
-const MERGE_TARGET_CONFIG_KEY = 'gitMapMergeTarget';
+const MERGE_TARGET_CONFIG_KEY = 'gitNextMergeTarget';
 // The identity of the temporary commits made while predicting the conflicts of a rebase (never referenced, so Git removes them eventually)
-const CONFLICT_CHECK_IDENTITY = { GIT_AUTHOR_NAME: 'Git Map', GIT_AUTHOR_EMAIL: 'git-map@localhost', GIT_COMMITTER_NAME: 'Git Map', GIT_COMMITTER_EMAIL: 'git-map@localhost' };
+const CONFLICT_CHECK_IDENTITY = { GIT_AUTHOR_NAME: 'GitNext', GIT_AUTHOR_EMAIL: 'gitnext@localhost', GIT_COMMITTER_NAME: 'GitNext', GIT_COMMITTER_EMAIL: 'gitnext@localhost' };
 const MAX_LANDED_CHECK_COMMITS = 200; // Branches with more commits of their own aren't checked for having been rebased or squashed
 const MAX_LANDED_TARGET_COMMITS = 300; // How many of the latest commits on the target are compared with a squashed branch
 const MAX_LANDED_DIFF_BYTES = 8 * 1024 * 1024;
@@ -27,7 +27,7 @@ const MAX_PATCH_BYTES = 25 * 1024 * 1024;
 export type GitFeatureError = string | null;
 
 /**
- * Git operations used by the features of the Git Map View that aren't part of the original Git Graph: comparing branches, cleaning up
+ * Git operations used by the features of the GitNext View that aren't part of the original Git Graph: comparing branches, cleaning up
  * branches, rewriting the latest commits, bisecting, patches, stashing parts of the uncommitted changes, the visual history of a file,
  * and the changes of a commit that are explained by a language model. Everything is done by running Git itself (never a shell).
  */
@@ -254,7 +254,7 @@ export class GitFeatures {
 			todoLines.push('pick ' + c);
 			if (c === hash) todoLines.push('fixup ' + fixupHash);
 		});
-		const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'git-map-fixup-')), todoFile = path.join(directory, 'git-rebase-todo').replace(/\\/g, '/');
+		const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-fixup-')), todoFile = path.join(directory, 'git-rebase-todo').replace(/\\/g, '/');
 		fs.writeFileSync(todoFile, todoLines.join('\n') + '\n');
 		const args = ['rebase', '--interactive', '--autostash'].concat(sign ? ['-S'] : [], isRoot ? ['--root'] : [hash + '^']);
 		const rebase = await runGit(this.git, repo, args, null, null, { GIT_SEQUENCE_EDITOR: 'cp \'' + todoFile.replace(/'/g, '\'\\\'\'') + '\'', GIT_EDITOR: ':' });
@@ -620,7 +620,7 @@ export class GitFeatures {
 			const merge = await this.run(repo, ['merge-tree', '--write-tree', '--name-only', '--no-messages', '--merge-base=' + parent, current, item.hash]);
 			const lines = splitLines(merge.stdout);
 			if (merge.code === 0 && lines.length > 0 && HASH_REGEXP.test(lines[0])) {
-				const commit = await runGit(this.git, repo, ['commit-tree', lines[0], '-p', current, '-m', 'Git Map: rebase conflict check'], null, null, CONFLICT_CHECK_IDENTITY);
+				const commit = await runGit(this.git, repo, ['commit-tree', lines[0], '-p', current, '-m', 'GitNext: rebase conflict check'], null, null, CONFLICT_CHECK_IDENTITY);
 				const hash = commit.stdout.toString().trim();
 				if (commit.code !== 0 || !HASH_REGEXP.test(hash)) return { results: [], unsupported: false, error: errorOf(commit) };
 				current = hash;
@@ -688,7 +688,7 @@ export class GitFeatures {
 
 	/**
 	 * Get the merge target of a branch: the branch its work is meant to be merged into. It's the branch chosen for it (stored in the
-	 * Git config as `branch.<name>.gitMapMergeTarget`), otherwise the default branch of the repository.
+	 * Git config as `branch.<name>.gitNextMergeTarget`), otherwise the default branch of the repository.
 	 * @param repo The path of the repository.
 	 * @param branch The local branch.
 	 * @returns The merge target (NULL if there's none), and whether it was chosen for the branch.
@@ -920,7 +920,7 @@ export class GitFeatures {
 	 * Write a message to a temporary file (read by Git with -F, so that it's never in a command line), and run a command with it.
 	 */
 	private async withMessageFile(message: string, fn: (file: string) => Promise<GitFeatureError>) {
-		const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'git-map-message-')), file = path.join(directory, 'message.txt');
+		const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-message-')), file = path.join(directory, 'message.txt');
 		try {
 			fs.writeFileSync(file, message);
 			return await fn(file);
@@ -1222,7 +1222,7 @@ export class GitFeatures {
 			const wt = await this.getWorkingTreeStatus(repo);
 			const hasDirty = wt.files.length > 0;
 			if (hasDirty) {
-				const stashErr = await this.change(repo, ['stash', 'push', '-u', '-m', 'git-map-macro-autostash']);
+				const stashErr = await this.change(repo, ['stash', 'push', '-u', '-m', 'gitnext-macro-autostash']);
 				if (stashErr !== null) return { summary: '', error: stashErr };
 			}
 			const pullErr = await this.change(repo, ['pull', '--rebase']);

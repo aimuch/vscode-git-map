@@ -11,7 +11,7 @@ import { getPathFromUri, getRepoName, showErrorMessage, showInformationMessage }
 import { Disposable } from './utils/disposable';
 
 /**
- * A removal of files from the history of a repository that was run by Git Map (remembered to clean up after it, and to restore its backup).
+ * A removal of files from the history of a repository that was run by GitNext (remembered to clean up after it, and to restore its backup).
  */
 interface HistoryRemovalRecord {
 	readonly repo: string;
@@ -48,9 +48,9 @@ export class RemoveFromHistory extends Disposable {
 	/**
 	 * Creates the Remove From History commands.
 	 * @param context The context of the extension.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
-	 * @param logger The Git Map Logger instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
+	 * @param logger The GitNext Logger instance.
 	 */
 	constructor(context: vscode.ExtensionContext, dataSource: DataSource, repoManager: RepoManager, logger: Logger) {
 		super();
@@ -60,9 +60,9 @@ export class RemoveFromHistory extends Disposable {
 		this.logger = logger;
 		this.rewriter = new HistoryRewriter(dataSource);
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.removeFilesFromHistory', (...args: any[]) => this.exclusively(() => this.remove(args), t('Unable to Remove Files from History: {0}'))),
-			vscode.commands.registerCommand('git-map.cleanUpRemovedFiles', () => this.exclusively(() => this.cleanUp(), t('Unable to Clean Up after Removing Files from History: {0}'))),
-			vscode.commands.registerCommand('git-map.restoreHistoryBackup', () => this.exclusively(() => this.restore(), t('Unable to Restore History from Backup: {0}')))
+			vscode.commands.registerCommand('gitnext.removeFilesFromHistory', (...args: any[]) => this.exclusively(() => this.remove(args), t('Unable to Remove Files from History: {0}'))),
+			vscode.commands.registerCommand('gitnext.cleanUpRemovedFiles', () => this.exclusively(() => this.cleanUp(), t('Unable to Clean Up after Removing Files from History: {0}'))),
+			vscode.commands.registerCommand('gitnext.restoreHistoryBackup', () => this.exclusively(() => this.restore(), t('Unable to Restore History from Backup: {0}')))
 		);
 	}
 
@@ -73,7 +73,7 @@ export class RemoveFromHistory extends Disposable {
 	 */
 	private async exclusively(command: () => Promise<void>, errorMessage: string) {
 		if (this.running) {
-			showErrorMessage(t('Git Map is already removing files from the history, cleaning up after it, or restoring a backup.'));
+			showErrorMessage(t('GitNext is already removing files from the history, cleaning up after it, or restoring a backup.'));
 			return;
 		}
 		this.running = true;
@@ -97,9 +97,9 @@ export class RemoveFromHistory extends Disposable {
 	/* Remove Files from History */
 
 	/**
-	 * The method run when the `git-map.removeFilesFromHistory` command is invoked.
+	 * The method run when the `gitnext.removeFilesFromHistory` command is invoked.
 	 * @param args The files selected in the Explorer (the file that was clicked on, and all of the selected files), the repository &
-	 * paths chosen in the Git Map View, or nothing (the repository & files are then asked for).
+	 * paths chosen in the GitNext View, or nothing (the repository & files are then asked for).
 	 */
 	private async remove(args: any[]) {
 		const target = await this.getTarget(args);
@@ -181,7 +181,7 @@ export class RemoveFromHistory extends Disposable {
 	}
 
 	/**
-	 * Get the repository & paths that the `git-map.removeFilesFromHistory` command was invoked for.
+	 * Get the repository & paths that the `gitnext.removeFilesFromHistory` command was invoked for.
 	 * @param args The arguments of the command.
 	 * @returns The repository & paths (relative to the repository), or NULL if the command was cancelled.
 	 */
@@ -194,7 +194,7 @@ export class RemoveFromHistory extends Disposable {
 			const paths: string[] = [];
 			for (const uri of uris) {
 				const file = uri.scheme === 'file' ? await this.getRepoOfFile(uri) : null;
-				if (file === null) throw new Error(t('The file {0} isn\'t in a repository known by Git Map.', getPathFromUri(uri)));
+				if (file === null) throw new Error(t('The file {0} isn\'t in a repository known by GitNext.', getPathFromUri(uri)));
 				if (file.path === '') throw new Error(t('Select files or folders in the repository, not the repository itself.'));
 				if (repo !== null && repo !== file.repo) throw new Error(t('The selected files are in more than one repository.'));
 				repo = file.repo;
@@ -203,8 +203,8 @@ export class RemoveFromHistory extends Disposable {
 			return repo !== null ? { repo: repo, paths: paths } : null;
 		}
 		if (typeof first === 'object' && first !== null && typeof first.repo === 'string' && Array.isArray(first.paths) && first.paths.length > 0 && first.paths.every((filePath: any) => typeof filePath === 'string')) {
-			// The files chosen in the Git Map View
-			if (typeof this.repoManager.getRepos()[first.repo] === 'undefined') throw new Error(t('The repository "{0}" is not known to Git Map.', first.repo));
+			// The files chosen in the GitNext View
+			if (typeof this.repoManager.getRepos()[first.repo] === 'undefined') throw new Error(t('The repository "{0}" is not known to GitNext.', first.repo));
 			return { repo: first.repo, paths: first.paths };
 		}
 
@@ -229,12 +229,12 @@ export class RemoveFromHistory extends Disposable {
 	/* Clean Up after Removing Files from History */
 
 	/**
-	 * The method run when the `git-map.cleanUpRemovedFiles` command is invoked: delete the previous history (which still contains the
+	 * The method run when the `gitnext.cleanUpRemovedFiles` command is invoked: delete the previous history (which still contains the
 	 * removed files) from a repository, and optionally the backups.
 	 */
 	private async cleanUp() {
 		const records = this.getRecords().filter((record) => typeof this.repoManager.getRepos()[record.repo] !== 'undefined');
-		if (records.length === 0) throw new Error(t('Git Map hasn\'t removed files from the history of a repository in this workspace.'));
+		if (records.length === 0) throw new Error(t('GitNext hasn\'t removed files from the history of a repository in this workspace.'));
 		const repo = await this.pickRepo(t('Select the repository to clean up:'), Array.from(new Set(records.map((record) => record.repo))));
 		if (repo === null) return;
 		const name = this.getName(repo), repoRecords = records.filter((record) => record.repo === repo);
@@ -277,7 +277,7 @@ export class RemoveFromHistory extends Disposable {
 	/* Restore History from Backup */
 
 	/**
-	 * The method run when the `git-map.restoreHistoryBackup` command is invoked: restore the branches & tags of a repository from a
+	 * The method run when the `gitnext.restoreHistoryBackup` command is invoked: restore the branches & tags of a repository from a
 	 * backup created before files were removed from its history.
 	 */
 	private async restore() {
@@ -307,14 +307,14 @@ export class RemoveFromHistory extends Disposable {
 	/* Helpers */
 
 	/**
-	 * Get the removals of files from the history that Git Map remembers.
+	 * Get the removals of files from the history that GitNext remembers.
 	 */
 	private getRecords() {
 		return this.context.globalState.get<HistoryRemovalRecord[]>(RECORDS_KEY, []);
 	}
 
 	/**
-	 * Save the removals of files from the history that Git Map remembers.
+	 * Save the removals of files from the history that GitNext remembers.
 	 */
 	private saveRecords(records: HistoryRemovalRecord[]) {
 		return this.context.globalState.update(RECORDS_KEY, records).then(() => { }, () => { });
@@ -340,7 +340,7 @@ export class RemoveFromHistory extends Disposable {
 	/**
 	 * Ask which repository a command is run in (the repository is used if there's only one).
 	 * @param placeHolder The question.
-	 * @param repos The repositories to choose from (all repositories known by Git Map if omitted).
+	 * @param repos The repositories to choose from (all repositories known by GitNext if omitted).
 	 * @returns The path of the repository, or NULL if none was chosen.
 	 */
 	private async pickRepo(placeHolder: string, repos: string[] = Object.keys(this.repoManager.getRepos())) {
@@ -351,9 +351,9 @@ export class RemoveFromHistory extends Disposable {
 	}
 
 	/**
-	 * Get the repository (known by Git Map) containing a file, and the path of the file within it.
+	 * Get the repository (known by GitNext) containing a file, and the path of the file within it.
 	 * @param uri The URI of the file.
-	 * @returns The repository & path, or NULL if the file isn't in a repository known by Git Map.
+	 * @returns The repository & path, or NULL if the file isn't in a repository known by GitNext.
 	 */
 	private async getRepoOfFile(uri: vscode.Uri): Promise<{ repo: string, path: string } | null> {
 		// A folder that's a repository itself is in that repository (not in a repository containing it)
@@ -403,7 +403,7 @@ function describePreview(preview: HistoryRemovalPreview, keepWorkingFiles: boole
 	if (preview.tags !== null && preview.tags.length > 0) lines.push(t('Tags: {0}', listNames(preview.tags)));
 	if (preview.size !== null && preview.size > 0) lines.push(t('About {0} is freed once the previous history has been cleaned up.', formatSize(preview.size)));
 	if (preview.remoteBranches !== null && preview.remoteBranches.length > 0) {
-		lines.push(t('They\'re already on a remote ({0}). The rewritten branches & tags must be force-pushed afterwards (Git Map never pushes them itself), and every other clone must be cloned again.', listNames(preview.remoteBranches)));
+		lines.push(t('They\'re already on a remote ({0}). The rewritten branches & tags must be force-pushed afterwards (GitNext never pushes them itself), and every other clone must be cloned again.', listNames(preview.remoteBranches)));
 	}
 	if (preview.remoteOnlyBranches.length > 0) lines.push(t('These remote branches don\'t have a local branch, so they aren\'t rewritten: {0}. Check them out first to include them.', listNames(preview.remoteOnlyBranches)));
 	if (preview.pathsNotInHistory.length > 0) lines.push(t('Not in the history (ignored): {0}', listNames(preview.pathsNotInHistory)));
@@ -411,7 +411,7 @@ function describePreview(preview: HistoryRemovalPreview, keepWorkingFiles: boole
 		? t('The signatures of the rewritten commits & tags are removed, and Code Reviews of the rewritten commits are no longer found.')
 		: t('This version of Git removes the signatures of all commits (a newer version only removes them from the rewritten commits), so every commit after the first signed commit gets a new hash. Code Reviews of those commits are no longer found.'));
 	lines.push(t('If the files contain passwords or keys, revoke those as well: removing them from the history doesn\'t make them secret again.'));
-	lines.push(t('A backup is a Git bundle of the whole repository as it is now. "Git Map: Restore History from Backup" restores it.'));
+	lines.push(t('A backup is a Git bundle of the whole repository as it is now. "GitNext: Restore History from Backup" restores it.'));
 	return lines.join('\n\n');
 }
 
@@ -431,9 +431,9 @@ function describeResult(name: string, preview: HistoryRemovalPreview, result: Hi
 	if (result.rewrittenTags.length > 0) lines.push('', t('Rewritten tags: {0}', code(result.rewrittenTags)));
 	if (result.deletedRefs.length > 0) lines.push('', t('Deleted (none of their commits were left): {0}', code(result.deletedRefs.map(shortenRef))));
 
-	lines.push('', '## 1. ' + t('Check the result'), '', t('Look at the rewritten branches in the Git Map View. The previous history is still in this repository (in its reflogs) and on its remotes: the steps below remove it from them.'), '');
+	lines.push('', '## 1. ' + t('Check the result'), '', t('Look at the rewritten branches in the GitNext View. The previous history is still in this repository (in its reflogs) and on its remotes: the steps below remove it from them.'), '');
 	lines.push(result.backupPath !== null
-		? t('To undo everything, run "Git Map: Restore History from Backup". The backup is {0}', '`' + result.backupPath + '`')
+		? t('To undo everything, run "GitNext: Restore History from Backup". The backup is {0}', '`' + result.backupPath + '`')
 		: t('A backup wasn\'t created, so this can only be undone with the reflogs of the repository (until step 3).'));
 
 	lines.push('', '## 2. ' + t('Update the remotes'), '');
@@ -454,7 +454,7 @@ function describeResult(name: string, preview: HistoryRemovalPreview, result: Hi
 		lines.push('', t('These remote branches weren\'t rewritten, and still contain the files: {0}. Delete them on the remote, or check them out and remove the files again.', code(preview.remoteOnlyBranches)));
 	}
 
-	lines.push('', '## 3. ' + t('Clean up this repository'), '', t('Once the remotes are updated, run "Git Map: Clean Up after Removing Files from History". It deletes the previous history from this repository, reports what still contains the files, and can delete the backup (which still contains the files).'));
+	lines.push('', '## 3. ' + t('Clean up this repository'), '', t('Once the remotes are updated, run "GitNext: Clean Up after Removing Files from History". It deletes the previous history from this repository, reports what still contains the files, and can delete the backup (which still contains the files).'));
 
 	lines.push('', '## 4. ' + t('Everywhere else'), '',
 		'- ' + t('Every other clone must be cloned again (or its branches reset to the rewritten ones). Otherwise the files come back with its next push.'),

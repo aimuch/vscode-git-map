@@ -62,7 +62,7 @@ export interface CodeReviewData {
 export type CodeReviews = { [repo: string]: { [id: string]: CodeReviewData } };
 
 /**
- * Manages the Git Map Extension State, which stores data in both the Visual Studio Code Global & Workspace State.
+ * Manages the GitNext Extension State, which stores data in both the Visual Studio Code Global & Workspace State.
  */
 export class ExtensionState extends Disposable {
 	private readonly globalState: vscode.Memento;
@@ -72,9 +72,9 @@ export class ExtensionState extends Disposable {
 	public readonly metadataStore: RepoMetadataStore;
 
 	/**
-	 * Creates the Git Map Extension State.
+	 * Creates the GitNext Extension State.
 	 * @param context The context of the extension.
-	 * @param onDidChangeGitExecutable The Event emitting the Git executable for Git Map to use.
+	 * @param onDidChangeGitExecutable The Event emitting the Git executable for GitNext to use.
 	 */
 	constructor(context: vscode.ExtensionContext, onDidChangeGitExecutable: Event<GitExecutable>) {
 		super();
@@ -160,7 +160,7 @@ export class ExtensionState extends Disposable {
 	/* Global View State */
 
 	/**
-	 * Get the global state of the Git Map View.
+	 * Get the global state of the GitNext View.
 	 * @returns The global state.
 	 */
 	public getGlobalViewState() {
@@ -169,7 +169,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Set the global state of the Git Map View.
+	 * Set the global state of the GitNext View.
 	 * @param state The global state.
 	 */
 	public setGlobalViewState(state: GitGraphViewGlobalState) {
@@ -180,7 +180,7 @@ export class ExtensionState extends Disposable {
 	/* Workspace View State */
 
 	/**
-	 * Get the workspace state of the Git Map View.
+	 * Get the workspace state of the GitNext View.
 	 * @returns The workspace state.
 	 */
 	public getWorkspaceViewState() {
@@ -189,7 +189,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Set the workspace state of the Git Map View.
+	 * Set the workspace state of the GitNext View.
 	 * @param state The workspace state.
 	 */
 	public setWorkspaceViewState(state: GitGraphViewWorkspaceState) {
@@ -238,7 +238,7 @@ export class ExtensionState extends Disposable {
 	/* Last Known Git Path */
 
 	/**
-	 * Get the last known path of the Git executable used by Git Map.
+	 * Get the last known path of the Git executable used by GitNext.
 	 * @returns The path of the Git executable.
 	 */
 	public getLastKnownGitPath() {
@@ -246,7 +246,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Set the last known path of the Git executable used by Git Map.
+	 * Set the last known path of the Git executable used by GitNext.
 	 * @param path The path of the Git executable.
 	 */
 	private setLastKnownGitPath(path: string) {
@@ -265,7 +265,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Gets the path that is used to store avatars globally in Git Map.
+	 * Gets the path that is used to store avatars globally in GitNext.
 	 * @returns The folder path.
 	 */
 	public getAvatarStoragePath() {
@@ -273,7 +273,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Gets the cache of avatars known to Git Map.
+	 * Gets the cache of avatars known to GitNext.
 	 * @returns The avatar cache.
 	 */
 	public getAvatarCache() {
@@ -281,7 +281,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Add a new avatar to the cache of avatars known to Git Map.
+	 * Add a new avatar to the cache of avatars known to GitNext.
 	 * @param email The email address that the avatar is for.
 	 * @param avatar The details of the avatar.
 	 */
@@ -292,7 +292,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Removes an avatar from the cache of avatars known to Git Map.
+	 * Removes an avatar from the cache of avatars known to GitNext.
 	 * @param email The email address of the avatar to remove.
 	 */
 	public removeAvatarFromCache(email: string) {
@@ -302,7 +302,7 @@ export class ExtensionState extends Disposable {
 	}
 
 	/**
-	 * Clear all avatars from the cache of avatars known to Git Map.
+	 * Clear all avatars from the cache of avatars known to GitNext.
 	 * @returns A Thenable resolving to the ErrorInfo that resulted from executing this method.
 	 */
 	public clearAvatarCache() {
@@ -442,7 +442,7 @@ export class ExtensionState extends Disposable {
 	/* Update State Memento's */
 
 	/**
-	 * Update the Git Map Global State with a new <key, value> pair.
+	 * Update the GitNext Global State with a new <key, value> pair.
 	 * @param key The key.
 	 * @param value The value.
 	 * @returns A Thenable resolving to the ErrorInfo that resulted from updating the Global State.
@@ -450,12 +450,12 @@ export class ExtensionState extends Disposable {
 	private updateGlobalState(key: string, value: any): Thenable<ErrorInfo> {
 		return this.globalState.update(key, value).then(
 			() => null,
-			() => t('Visual Studio Code was unable to save the Git Map Global State Memento.')
+			() => t('Visual Studio Code was unable to save the GitNext Global State Memento.')
 		);
 	}
 
 	/**
-	 * Update the Git Map Workspace State with a new <key, value> pair.
+	 * Update the GitNext Workspace State with a new <key, value> pair.
 	 * @param key The key.
 	 * @param value The value.
 	 * @returns A Thenable resolving to the ErrorInfo that resulted from updating the Workspace State.
@@ -463,7 +463,7 @@ export class ExtensionState extends Disposable {
 	private updateWorkspaceState(key: string, value: any): Thenable<ErrorInfo> {
 		return this.workspaceState.update(key, value).then(
 			() => null,
-			() => t('Visual Studio Code was unable to save the Git Map Workspace State Memento.')
+			() => t('Visual Studio Code was unable to save the GitNext Workspace State Memento.')
 		);
 	}
 }

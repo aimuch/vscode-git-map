@@ -295,7 +295,7 @@ export interface GitWorktree {
 	readonly head: string | null; // The commit checked out in the worktree
 	readonly branch: string | null; // The branch checked out in the worktree, or NULL if its HEAD is detached
 	readonly isMain: boolean; // Is it the main worktree (of the repository)
-	readonly isCurrent: boolean; // Is it the worktree shown in the Git Map View
+	readonly isCurrent: boolean; // Is it the worktree shown in the GitNext View
 	readonly locked: boolean;
 	readonly prunable: boolean; // Its directory no longer exists
 	readonly dirtyCount?: number; // Total uncommitted files in this worktree
@@ -525,13 +525,13 @@ export interface GitRepoState {
 }
 
 
-/* Git Map View Types */
+/* GitNext View Types */
 
 export type L10nBundle = { readonly [message: string]: string };
 
 export interface GitGraphViewInitialState {
 	readonly config: GitGraphViewConfig;
-	readonly l10n: L10nBundle | null; // The translations of the messages displayed by the Git Map View (NULL => English)
+	readonly l10n: L10nBundle | null; // The translations of the messages displayed by the GitNext View (NULL => English)
 	readonly lastActiveRepo: string | null;
 	readonly loadViewTo: LoadGitGraphViewTo;
 	readonly repos: GitRepoSet;
@@ -543,7 +543,7 @@ export interface AppearanceConfig {
 	readonly colourPreset: string;
 	readonly colourPresets: ReadonlyArray<{ readonly name: string, readonly colours: ReadonlyArray<string> }>;
 	readonly displayLanguage: string; // The display language of Visual Studio Code
-	readonly language: string; // The value of the git-map.language Extension Setting
+	readonly language: string; // The value of the gitnext.language Extension Setting
 	readonly statusBarItemDisplay: StatusBarItemDisplay;
 }
 
@@ -582,7 +582,7 @@ export interface AiCustomInstructionsConfig {
 export type CustomRemoteType = 'github' | 'gitlab' | 'bitbucket' | 'gitea' | 'azure' | 'custom';
 
 /**
- * A hosting service Git Map can connect to (by storing a token for its domain), to read pull requests & CI statuses.
+ * A hosting service GitNext can connect to (by storing a token for its domain), to read pull requests & CI statuses.
  */
 export interface HostingIntegrationStatus {
 	readonly provider: string;
@@ -595,12 +595,12 @@ export interface HostingIntegrationStatus {
 
 export interface RequestRunSettingsCommand extends BaseMessage {
 	readonly command: 'runSettingsCommand';
-	readonly settingsCommand: string; // A Git Map command (named in a tip of the Settings panel)
+	readonly settingsCommand: string; // A GitNext command (named in a tip of the Settings panel)
 }
 
 export interface RequestOpenSettingsSearch extends BaseMessage {
 	readonly command: 'openSettingsSearch';
-	readonly query: string; // The Git Map settings searched for in the Settings editor
+	readonly query: string; // The GitNext settings searched for in the Settings editor
 }
 
 export interface RequestLoadHostingIntegrations extends BaseMessage {
@@ -646,7 +646,7 @@ export type AnnotationToggleMode = 'file' | 'window';
 export type LaunchpadBucket = 'mergeable' | 'blocked' | 'needsReview' | 'followUp';
 export type EditorModeId = 'default' | 'zen' | 'review' | string;
 
-export interface GitMapModeConfig {
+export interface GitNextModeConfig {
 	readonly name: string;
 	readonly description?: string;
 	readonly annotations?: 'blame' | 'changes' | 'heatmap' | 'off';
@@ -659,7 +659,7 @@ export interface GitMapModeConfig {
 /**
  * What clicking the blame in the Status Bar does.
  */
-export type BlameStatusBarCommand = 'viewLineHistory' | 'inspect' | 'viewCommitInGitMap' | 'toggleFileBlame' | 'toggleFileHeatmap' | 'toggleFileChanges' | 'toggleCodeLens' | 'openLineChanges' | 'viewFileHistory';
+export type BlameStatusBarCommand = 'viewLineHistory' | 'inspect' | 'viewCommitInGitNext' | 'toggleFileBlame' | 'toggleFileHeatmap' | 'toggleFileChanges' | 'toggleCodeLens' | 'openLineChanges' | 'viewFileHistory';
 
 /**
  * What clicking a Git CodeLens does ('none' => nothing).
@@ -712,7 +712,7 @@ export interface EditorAnnotationsSnapshot {
 	readonly fileHeatmapHotColor: string;
 	readonly fileHeatmapColdColor: string;
 	readonly activeMode: EditorModeId;
-	readonly customModes: ReadonlyArray<GitMapModeConfig>;
+	readonly customModes: ReadonlyArray<GitNextModeConfig>;
 }
 
 export type CodingAgentId = 'copilot-chat' | 'claude-code' | 'codex' | 'copilot-cli' | 'opencode';
@@ -789,7 +789,7 @@ export interface GitGraphViewConfig {
 	readonly defaultColumnVisibility: DefaultColumnVisibility;
 	readonly dialogDefaults: DialogDefaults;
 	readonly editorAnnotations?: EditorAnnotationsSnapshot;
-	readonly settingValues?: { readonly [key: string]: unknown }; // The value of every Git Map Extension Setting (for the Settings panel)
+	readonly settingValues?: { readonly [key: string]: unknown }; // The value of every GitNext Extension Setting (for the Settings panel)
 	readonly iconColorStyle?: 'monochrome' | 'colorful';
 	readonly enhancedAccessibility: boolean;
 	readonly explainCommit: boolean;

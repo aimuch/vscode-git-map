@@ -30,7 +30,7 @@ export class RepoFileWatcher {
 
 	/**
 	 * Creates a RepoFileWatcher.
-	 * @param logger The Git Map Logger instance.
+	 * @param logger The GitNext Logger instance.
 	 * @param repoChangeCallback A callback to be invoked when a file event occurs in the repository, with the paths of the files that
 	 * changed (relative to the repository), or NULL if they're unknown (the Git directory changed, or too many files changed).
 	 */
@@ -94,7 +94,7 @@ export class RepoFileWatcher {
 	}
 
 	/**
-	 * Mute file events - Used to prevent many file events from being triggered when a Git action is executed by the Git Map View.
+	 * Mute file events - Used to prevent many file events from being triggered when a Git action is executed by the GitNext View.
 	 */
 	public mute() {
 		this.muteCount++;
@@ -102,7 +102,7 @@ export class RepoFileWatcher {
 	}
 
 	/**
-	 * Unmute file events - Used to resume normal watching after a Git action executed by the Git Map View has completed.
+	 * Unmute file events - Used to resume normal watching after a Git action executed by the GitNext View has completed.
 	 */
 	public unmute() {
 		if (this.muteCount > 0) this.muteCount--;

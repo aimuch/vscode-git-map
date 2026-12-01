@@ -15,7 +15,7 @@ import { Event } from './utils/event';
 const MAX_SYMBOL_DEPTH = 2;
 
 /**
- * Shows a CodeLens above functions, methods & classes (the `git-map.codeLens.enabled` Extension Setting, off by default): who changed them
+ * Shows a CodeLens above functions, methods & classes (the `gitnext.codeLens.enabled` Extension Setting, off by default): who changed them
  * most recently and when, and how many authors changed them. Clicking it shows the history of their lines.
  */
 export class GitCodeLens extends Disposable implements vscode.CodeLensProvider {
@@ -30,8 +30,8 @@ export class GitCodeLens extends Disposable implements vscode.CodeLensProvider {
 
 	/**
 	 * Creates the Git CodeLens.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
 	 * @param onDidChangeConfiguration The Event emitting when the configuration changes.
 	 */
 	constructor(dataSource: DataSource, repoManager: RepoManager, onDidChangeConfiguration: Event<vscode.ConfigurationChangeEvent>, onDidChangeGitState?: Event<void>) {
@@ -46,16 +46,16 @@ export class GitCodeLens extends Disposable implements vscode.CodeLensProvider {
 		};
 		this.registerDisposables(
 			this.onDidChangeCodeLensesEmitter,
-			vscode.commands.registerCommand('git-map.toggleCodeLens', () => {
+			vscode.commands.registerCommand('gitnext.toggleCodeLens', () => {
 				const currently = this.isEnabled();
 				this.windowOverride = !currently;
 				this.updateRegistration();
 			}),
 			onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration('git-map.codeLens')) {
+				if (event.affectsConfiguration('gitnext.codeLens')) {
 					this.updateRegistration();
 					refresh();
-				} else if (event.affectsConfiguration('git-map.blame.ignoreWhitespace') || event.affectsConfiguration('git-map.blame.ignoreRevsFile') || event.affectsConfiguration('git-map.language')) {
+				} else if (event.affectsConfiguration('gitnext.blame.ignoreWhitespace') || event.affectsConfiguration('gitnext.blame.ignoreRevsFile') || event.affectsConfiguration('gitnext.language')) {
 					refresh();
 				}
 			}),
@@ -130,21 +130,21 @@ export class GitCodeLens extends Disposable implements vscode.CodeLensProvider {
 		const makeAction = (cmdType: CodeLensCommand, start: number, end: number, commitHash: string | null): { command: string, arguments: unknown[] } => {
 			switch (cmdType) {
 				case 'none': return { command: '', arguments: [] };
-				case 'toggleFileBlame': return { command: 'git-map.toggleFileBlame', arguments: [] };
-				case 'toggleFileHeatmap': return { command: 'git-map.toggleFileHeatmap', arguments: [] };
-				case 'toggleFileChanges': return { command: 'git-map.toggleFileChanges', arguments: [] };
-				case 'viewFileHistory': return { command: 'git-map.viewFileHistory', arguments: [document.uri] };
+				case 'toggleFileBlame': return { command: 'gitnext.toggleFileBlame', arguments: [] };
+				case 'toggleFileHeatmap': return { command: 'gitnext.toggleFileHeatmap', arguments: [] };
+				case 'toggleFileChanges': return { command: 'gitnext.toggleFileChanges', arguments: [] };
+				case 'viewFileHistory': return { command: 'gitnext.viewFileHistory', arguments: [document.uri] };
 			}
 			if (commitHash !== null) {
-				if (cmdType === 'viewCommit') return { command: 'git-map.viewCommitInGitMap', arguments: [file.repo, commitHash] };
-				if (cmdType === 'inspect') return { command: 'git-map.inspect', arguments: [file.repo, commitHash] };
+				if (cmdType === 'viewCommit') return { command: 'gitnext.viewCommitInGitNext', arguments: [file.repo, commitHash] };
+				if (cmdType === 'inspect') return { command: 'gitnext.inspect', arguments: [file.repo, commitHash] };
 				if (cmdType === 'openLineChanges') {
 					const line = blame.lines[start];
 					const commit = typeof line !== 'undefined' && line.hash === commitHash ? blame.commits[line.hash] : blame.commits[commitHash];
-					return { command: 'git-map.openLineChanges', arguments: [file.repo, commitHash, commit.filePath, typeof line !== 'undefined' && line.hash === commitHash ? line.originalLine : 1] };
+					return { command: 'gitnext.openLineChanges', arguments: [file.repo, commitHash, commit.filePath, typeof line !== 'undefined' && line.hash === commitHash ? line.originalLine : 1] };
 				}
 			}
-			return { command: 'git-map.viewLineHistory', arguments: [{ uri: document.uri, start: start + 1, end: end + 1 }] };
+			return { command: 'gitnext.viewLineHistory', arguments: [{ uri: document.uri, start: start + 1, end: end + 1 }] };
 		};
 		const dates = getBlameDateOptions(file.repo, lensCfg.dateFormat);
 

@@ -158,13 +158,13 @@ describe('getLanguageModels', () => {
 		vscode.mockExtensionSettingReturnValue('ai.provider', 'OpenAI Compatible');
 		expect(await getLanguageModels()).toStrictEqual({
 			models: [],
-			error: 'Set the base URL of the API of OpenAI Compatible in the "git-map.ai.baseUrl" setting.',
+			error: 'Set the base URL of the API of OpenAI Compatible in the "gitnext.ai.baseUrl" setting.',
 			needsApiKey: false
 		});
 		vscode.mockExtensionSettingReturnValue('ai.baseUrl', 'ftp://example.com/v1');
 		expect(await getLanguageModels()).toStrictEqual({
 			models: [],
-			error: 'The base URL of the API must start with https:// or http:// (in the "git-map.ai.baseUrl" setting).',
+			error: 'The base URL of the API must start with https:// or http:// (in the "gitnext.ai.baseUrl" setting).',
 			needsApiKey: false
 		});
 
@@ -173,7 +173,7 @@ describe('getLanguageModels', () => {
 		vscode.mockExtensionSettingReturnValue('ai.baseUrl', '');
 		expect(await getLanguageModels()).toStrictEqual({
 			models: [],
-			error: 'Set the model of Kimi (Moonshot AI) to use in the "git-map.ai.model" setting.',
+			error: 'Set the model of Kimi (Moonshot AI) to use in the "gitnext.ai.model" setting.',
 			needsApiKey: false
 		});
 
@@ -191,13 +191,13 @@ describe('getLanguageModels', () => {
 		vscode.mockExtensionSettingReturnValue('ai.model', '');
 		expect(await getLanguageModels()).toStrictEqual({
 			models: [],
-			error: 'Set the API key of DeepSeek with the "Git Map: Set AI API Key..." command.',
+			error: 'Set the API key of DeepSeek with the "GitNext: Set AI API Key..." command.',
 			needsApiKey: true
 		});
 
 		vscode.window.showInputBox.mockResolvedValueOnce('  sk-deepseek-123  ');
 		expect(await setApiKey()).toBe(true);
-		expect(storage.values.get('git-map.ai.apiKey.DeepSeek')).toBe('sk-deepseek-123');
+		expect(storage.values.get('gitnext.ai.apiKey.DeepSeek')).toBe('sk-deepseek-123');
 		expect(await getLanguageModels()).toStrictEqual({
 			models: [{ id: 'deepseek-chat', name: 'deepseek-chat', vendor: 'DeepSeek', endpoint: 'api.deepseek.com' }],
 			error: null,
@@ -205,13 +205,13 @@ describe('getLanguageModels', () => {
 		});
 
 		await clearApiKey();
-		expect(storage.values.has('git-map.ai.apiKey.DeepSeek')).toBe(false);
+		expect(storage.values.has('gitnext.ai.apiKey.DeepSeek')).toBe(false);
 		expect((await getLanguageModels()).needsApiKey).toBe(true);
 	});
 
 	it('Should use the local gateway of Magpie & the local routing of CC Switch without an API key', async () => {
 		const fs = require('fs'), os = require('os'), path = require('path');
-		const configHome = fs.mkdtempSync(path.join(os.tmpdir(), 'git-map-magpie-'));
+		const configHome = fs.mkdtempSync(path.join(os.tmpdir(), 'gitnext-magpie-'));
 		const previousConfigHome = process.env.XDG_CONFIG_HOME;
 		process.env.XDG_CONFIG_HOME = configHome;
 		try {
@@ -246,7 +246,7 @@ describe('getLanguageModels', () => {
 			vscode.mockExtensionSettingReturnValue('ai.model', '');
 			expect(await getLanguageModels()).toStrictEqual({
 				models: [],
-				error: 'Set the model of CC Switch to use in the "git-map.ai.model" setting.',
+				error: 'Set the model of CC Switch to use in the "gitnext.ai.model" setting.',
 				needsApiKey: false
 			});
 
@@ -266,7 +266,7 @@ describe('getLanguageModels', () => {
 });
 
 describe('getExplainPrompt', () => {
-	it('Should ask for the explanation in the language of Git Map, with the commit as data', () => {
+	it('Should ask for the explanation in the language of GitNext, with the commit as data', () => {
 		// Run
 		const english = getExplainPrompt('Subject: Fix', 'en');
 		const chinese = getExplainPrompt('Subject: Fix', 'zh-cn');
@@ -357,7 +357,7 @@ describe('explainCommit', () => {
 				res.write('data: {"choices":[{"delta":{}}]}\n\n');
 				res.end('data: [DONE]\n\n');
 			});
-			mockSecretStorage({ 'git-map.ai.apiKey.DeepSeek': 'sk-test-secret' });
+			mockSecretStorage({ 'gitnext.ai.apiKey.DeepSeek': 'sk-test-secret' });
 			vscode.mockExtensionSettingReturnValue('ai.provider', 'DeepSeek');
 			vscode.mockExtensionSettingReturnValue('ai.baseUrl', server.baseUrl + '/');
 			const onProgress = jest.fn();
@@ -437,7 +437,7 @@ describe('explainCommit', () => {
 				res.write('data: {"choices":[{"delta":{"content":"First chunk. "}}]}\n\n');
 				// Keep the stream open until the client aborts it
 			});
-			mockSecretStorage({ 'git-map.ai.apiKey.DeepSeek': 'sk-test' });
+			mockSecretStorage({ 'gitnext.ai.apiKey.DeepSeek': 'sk-test' });
 			vscode.mockExtensionSettingReturnValue('ai.provider', 'DeepSeek');
 			vscode.mockExtensionSettingReturnValue('ai.baseUrl', server.baseUrl);
 
@@ -498,8 +498,8 @@ describe('explainCommit', () => {
 
 		it('Should clear stored keys even when ai.provider was switched back to VS Code', async () => {
 			const storage = mockSecretStorage({
-				'git-map.ai.apiKey.DeepSeek': 'sk-1',
-				'git-map.ai.apiKey.OpenAI': 'sk-2'
+				'gitnext.ai.apiKey.DeepSeek': 'sk-1',
+				'gitnext.ai.apiKey.OpenAI': 'sk-2'
 			});
 			vscode.mockExtensionSettingReturnValue('ai.provider', 'VS Code');
 
@@ -510,7 +510,7 @@ describe('explainCommit', () => {
 
 			// No stored keys -> honest info message
 			await clearApiKey();
-			expect(vscode.window.showInformationMessage).toHaveBeenLastCalledWith('No AI API keys are stored in Git Map.');
+			expect(vscode.window.showInformationMessage).toHaveBeenLastCalledWith('No AI API keys are stored in GitNext.');
 		});
 
 		it('Should auto-discover /v1/models for Magpie & fall back to default route for CC Switch when ai.model is blank', async () => {

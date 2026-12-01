@@ -192,7 +192,7 @@ describe('v2.6.0 Features & Architecture', () => {
 		let features: GitFeatures;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-v26-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-v26-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 			features = new GitFeatures({
 				spawnGitProcess: (args: string[], cwd: string, env?: NodeJS.ProcessEnv) =>

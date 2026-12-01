@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate resources/git-map-color-icons.woff with OpenType COLR v0 + CPAL v0 multi-color glyphs."""
+"""Generate resources/gitnext-color-icons.woff with OpenType COLR v0 + CPAL v0 multi-color glyphs."""
 
 import math
 import os
@@ -131,10 +131,10 @@ def hex_bgra(hex_rgb, alpha=255):
 def build_font():
 	# CPAL v0 color palette (0xFFFF is OpenType currentColor)
 	palette = [
-		hex_bgra('#C8CED6'),  # 0: Silver grey (Git Map top stem)
-		hex_bgra('#38E4FF'),  # 1: Luminous sky-cyan (Git Map left track + rocket porthole)
-		hex_bgra('#FF3DAE'),  # 2: Vivid magenta (Git Map center track)
-		hex_bgra('#3CFF6B'),  # 3: Vivid emerald-green (Git Map diagonal branch)
+		hex_bgra('#60A5FA'),  # 0: Sky blue (GitNext "N" diagonal)
+		hex_bgra('#38E4FF'),  # 1: Luminous sky-cyan (GitNext left stem & start commit ring + rocket porthole)
+		hex_bgra('#A78BFA'),  # 2: Soft violet (GitNext right stem)
+		hex_bgra('#8B5CF6'),  # 3: Vivid violet (GitNext "next" commit)
 		hex_bgra('#FF7A2F'),  # 4: Bright coral-orange (Rocket nose, fins, body)
 		hex_bgra('#FFF8EE'),  # 5: Warm cream-white (Rocket fuselage highlight)
 		hex_bgra('#FFD43B'),  # 6: Bright gold (Rocket flame & commit ring)
@@ -145,20 +145,20 @@ def build_font():
 	CURRENT_COLOR = 0xFFFF
 
 	# Define geometric contour shapes for each icon
-	# 1. Git Map multi-color logo (0xE001) - based on resources/webview-icon.svg
-	logo_grey = [rect_contour(2.75, 0.0, 5.25, 10.5)]
-	logo_magenta = [
-		rect_contour(10.75, 3.0, 13.25, 24.0),
-		circle_contour(12.0, 3.2, 3.1),
+	# 1. GitNext multi-color logo (0xE001) - an "N"-shaped commit path from a hollow start commit to a solid "next" commit,
+	#    matching resources/webview-icon.svg (2.4-wide stroke with round joins on the 24x24 grid)
+	logo_diag = [
+		poly_contour([(7.865, 5.968), (17.865, 16.368), (16.135, 18.032), (6.135, 7.632)]),
 	]
-	logo_green = [
-		poly_contour([(4.2, 13.0), (20.4, 19.6), (19.6, 22.0), (3.4, 15.4)]),
-		circle_contour(20.0, 20.8, 3.1),
+	logo_cyan = [
+		rect_contour(5.8, 6.8, 8.2, 15.0),
+		circle_contour(7.0, 6.8, 1.2),
+	] + ring_contours(7.0, 17.6, 3.25, 1.35)
+	logo_violet = [
+		rect_contour(15.8, 6.4, 18.2, 17.2),
+		circle_contour(17.0, 17.2, 1.2),
 	]
-	logo_blue = [
-		rect_contour(2.75, 12.0, 5.25, 24.0),
-		circle_contour(4.0, 12.0, 3.1),
-	]
+	logo_dot = [circle_contour(17.0, 6.4, 2.6)]
 
 	# 2. Rocket multi-color (0xE002) - 45 degree rocket
 	rocket_flame = [
@@ -220,11 +220,11 @@ def build_font():
 	glyphs = [[]]  # glyph 0 (.notdef)
 
 	base_specs = [
-		(0xE001, logo_grey + logo_magenta + logo_green + logo_blue, [
-			(logo_grey, 0),
-			(logo_magenta, 2),
-			(logo_green, 3),
-			(logo_blue, 1),
+		(0xE001, logo_diag + logo_cyan + logo_violet + logo_dot, [
+			(logo_diag, 0),
+			(logo_cyan, 1),
+			(logo_violet, 2),
+			(logo_dot, 3),
 		]),
 		(0xE002, rocket_flame + rocket_orange + rocket_porthole, [
 			(rocket_flame, 6),
@@ -411,10 +411,10 @@ def build_font():
 
 	# name table
 	names = [
-		(1, 'Git Map Color Icons'),
+		(1, 'GitNext Color Icons'),
 		(2, 'Regular'),
-		(4, 'Git Map Color Icons Regular'),
-		(6, 'GitMapColorIcons-Regular'),
+		(4, 'GitNext Color Icons Regular'),
+		(6, 'GitNextColorIcons-Regular'),
 	]
 	str_storage = bytearray()
 	name_records = []
@@ -513,7 +513,7 @@ def build_font():
 
 def main():
 	repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-	out_path = os.path.join(repo_root, 'resources', 'git-map-color-icons.woff')
+	out_path = os.path.join(repo_root, 'resources', 'gitnext-color-icons.woff')
 	woff_bytes = build_font()
 	with open(out_path, 'wb') as f:
 		f.write(woff_bytes)

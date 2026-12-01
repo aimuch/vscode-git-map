@@ -8,7 +8,7 @@ assignees: aimuch
 ---
 
 **Describe the feature that you'd like**
-A clear and concise description of what you'd like to be included in Git Map.
+A clear and concise description of what you'd like to be included in GitNext.
 
 **Additional context (optional)**
 Add any other context or screenshots about the feature request here.

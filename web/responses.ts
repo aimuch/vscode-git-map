@@ -1,6 +1,6 @@
 /**
- * Process the messages that the extension sends to the Git Map View (the responses to its requests, and the events it notifies the view of).
- * @param gitGraph The Git Map View.
+ * Process the messages that the extension sends to the GitNext View (the responses to its requests, and the events it notifies the view of).
+ * @param gitGraph The GitNext View.
  * @param imageResizer Resizes the avatars of authors (which are shown in the view).
  */
 function observeResponseMessages(gitGraph: GitGraphView, imageResizer: ImageResizer) {

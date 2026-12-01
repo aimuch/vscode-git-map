@@ -227,8 +227,8 @@ export class PreCommitAndSplitter extends Disposable {
 		this.gitFeatures = new GitFeatures(dataSource);
 		PreCommitAndSplitter.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.preCommitCheck', (arg?: unknown) => this.runPreCommitCheckCommand(arg)),
-			vscode.commands.registerCommand('git-map.aiSmartCommitSplit', (arg?: unknown) => this.runSmartSplitCommand(arg)),
+			vscode.commands.registerCommand('gitnext.preCommitCheck', (arg?: unknown) => this.runPreCommitCheckCommand(arg)),
+			vscode.commands.registerCommand('gitnext.aiSmartCommitSplit', (arg?: unknown) => this.runSmartSplitCommand(arg)),
 			{
 				dispose: () => {
 					this.splitSeq.cancel();
@@ -304,7 +304,7 @@ export class PreCommitAndSplitter extends Disposable {
 		const selected = await selectAiModelWithConsent(
 			this.extensionState,
 			repo,
-			t('Git Map: AI Smart Commit Splitter')
+			t('GitNext: AI Smart Commit Splitter')
 		);
 		if (selected === null) return;
 
@@ -312,7 +312,7 @@ export class PreCommitAndSplitter extends Disposable {
 		const title = t('AI Smart Commit Splitter: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.smartCommitSplit',
+				'gitnext.smartCommitSplit',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }

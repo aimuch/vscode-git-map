@@ -62,7 +62,7 @@ function createRepo(name: string) {
 }
 
 beforeAll(() => {
-	directory = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-features-'));
+	directory = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-features-'));
 	const runner: GitProcessRunner & { execGit: (args: string[], cwd: string) => Promise<string> } = {
 		spawnGitProcess: (args, cwd, env) => cp.spawn('git', args, { cwd: cwd, env: Object.assign({}, GIT_ENV, env) }),
 		getGitVersion: () => gitIn(directory, '--version').replace('git version ', ''),
@@ -259,7 +259,7 @@ describe('Merge targets', () => {
 
 		// Run & Assert: a merge target chosen for the branch
 		expect(await features.setMergeTarget(repo, 'feature', 'develop')).toBeNull();
-		expect(git('config', '--get', 'branch.feature.gitMapMergeTarget').trim()).toBe('develop');
+		expect(git('config', '--get', 'branch.feature.gitNextMergeTarget').trim()).toBe('develop');
 		status = (await features.getMergeTargetStatus(repo, 'feature')).status!;
 		expect({ target: status.target, chosen: status.chosen, ahead: status.ahead, behind: status.behind }).toStrictEqual({ target: 'develop', chosen: true, ahead: 2, behind: 0 });
 

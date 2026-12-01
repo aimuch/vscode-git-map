@@ -140,7 +140,7 @@ describe('StateMachine, AsyncRequestSequencer & Performance Refactors', () => {
 		let tmpRepo: string;
 
 		beforeEach(() => {
-			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'git-map-reflog-'));
+			tmpRepo = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'gitnext-reflog-'));
 			gitIn(tmpRepo, 'init', '-q', '-b', 'main');
 		});
 

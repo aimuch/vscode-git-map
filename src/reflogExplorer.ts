@@ -83,7 +83,7 @@ export class ReflogExplorer extends Disposable {
 		this.logger = logger;
 		ReflogExplorer.instance = this;
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.reflogExplorer', (arg?: unknown) => this.show(arg)),
+			vscode.commands.registerCommand('gitnext.reflogExplorer', (arg?: unknown) => this.show(arg)),
 			{
 				dispose: () => {
 					this.entriesSeq.cancel();
@@ -117,7 +117,7 @@ export class ReflogExplorer extends Disposable {
 		const title = t('Reflog Explorer: {0}', getRepoName(repo));
 		if (this.panel === null) {
 			this.panel = vscode.window.createWebviewPanel(
-				'git-map.reflogExplorer',
+				'gitnext.reflogExplorer',
 				title,
 				getConfig().openNewTabEditorGroup,
 				{ enableScripts: true, localResourceRoots: [], retainContextWhenHidden: true }
@@ -233,8 +233,8 @@ export class ReflogExplorer extends Disposable {
 				const entries = await this.loadReflogEntries(repo);
 				if (this.panel !== null) this.panel.webview.postMessage({ command: 'entries', entries: entries });
 			}
-		} else if (msg.command === 'viewInGitMap') {
-			await vscode.commands.executeCommand('git-map.viewCommitInGitMap', repo, hash);
+		} else if (msg.command === 'viewInGitNext') {
+			await vscode.commands.executeCommand('gitnext.viewCommitInGitNext', repo, hash);
 		}
 	}
 }
@@ -258,7 +258,7 @@ function getReflogExplorerHtml(repoName: string, entries: ReadonlyArray<ReflogEn
 		createBranch: t('Create Recovery Branch…'),
 		cherryPick: t('Cherry-Pick Here'),
 		resetHere: t('Reset Current Branch Here…'),
-		viewInGitMap: t('View in Git Map'),
+		viewInGitNext: t('View in GitNext'),
 		loading: t('Loading ...'),
 		empty: t('No matching reflog entries.'),
 		selectHint: t('Select a reflog entry on the left to inspect its changed files and recovery actions.')
@@ -361,7 +361,7 @@ const RL_SCRIPT = `
 				'<button type="button" class="rlBtn primary" data-act="createBranch">' + esc(STRINGS.createBranch) + '</button>' +
 				'<button type="button" class="rlBtn" data-act="cherryPick">' + esc(STRINGS.cherryPick) + '</button>' +
 				'<button type="button" class="rlBtn" data-act="resetHere">' + esc(STRINGS.resetHere) + '</button>' +
-				'<button type="button" class="rlBtn" data-act="viewInGitMap">' + esc(STRINGS.viewInGitMap) + '</button>' +
+				'<button type="button" class="rlBtn" data-act="viewInGitNext">' + esc(STRINGS.viewInGitNext) + '</button>' +
 			'</div>' + filesHtml;
 	}
 	function selectHash(h) {

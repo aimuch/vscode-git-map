@@ -946,7 +946,7 @@ describe('openExtensionSettings', () => {
 		const result = await openExtensionSettings();
 
 		// Assert
-		expect(vscode.commands.executeCommand).toHaveBeenCalledWith('workbench.action.openSettings', '@ext:aimdev.git-map');
+		expect(vscode.commands.executeCommand).toHaveBeenCalledWith('workbench.action.openSettings', '@ext:aimdev.gitnext');
 		expect(result).toBe(null);
 	});
 
@@ -958,7 +958,7 @@ describe('openExtensionSettings', () => {
 		const result = await openExtensionSettings();
 
 		// Assert
-		expect(result).toBe('Visual Studio Code was unable to open the Git Map Extension Settings.');
+		expect(result).toBe('Visual Studio Code was unable to open the GitNext Extension Settings.');
 	});
 });
 
@@ -1447,7 +1447,7 @@ describe('updateExtensionSetting (commitDetailsView.actions & diff.hideUnchanged
 			expect(mockUpdate).toHaveBeenCalledWith('commitDetailsView.actions', ['savePatch', 'checkout', 'rebase'], expect.anything());
 
 			const err = await updateExtensionSetting('commitDetailsView.actions', ['checkout', 'notAnAction']);
-			expect(err).toContain('git-map.commitDetailsView.actions');
+			expect(err).toContain('gitnext.commitDetailsView.actions');
 		} finally {
 			delete (vscode.mocks.workspaceConfiguration as any).update;
 		}
@@ -1466,7 +1466,7 @@ describe('updateExtensionSetting (commitDetailsView.actions & diff.hideUnchanged
 		}
 	});
 
-	it('Should gracefully fall back to Memento storage and still sync diffEditor.hideUnchangedRegions.enabled when git-map setting update rejects', async () => {
+	it('Should gracefully fall back to Memento storage and still sync diffEditor.hideUnchangedRegions.enabled when gitnext setting update rejects', async () => {
 		const store: { [k: string]: any } = {};
 		setSettingFallbackStorage({
 			get: (k: string, def?: any) => (k in store ? store[k] : def),
@@ -1689,7 +1689,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable:/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledTimes(0);
 		expect(terminal.show).toHaveBeenCalled();
@@ -1705,7 +1705,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable:/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
 		expect(terminal.show).toHaveBeenCalled();
@@ -1724,7 +1724,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
 		expect(terminal.show).toHaveBeenCalled();
@@ -1743,7 +1743,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable:/path/to/git'
 			},
-			name: 'Git Map: Name',
+			name: 'GitNext: Name',
 			shellPath: '/path/to/shell'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
@@ -1763,7 +1763,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable;/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
 		expect(terminal.show).toHaveBeenCalled();
@@ -1782,7 +1782,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable;/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
 		expect(terminal.show).toHaveBeenCalled();
@@ -1801,7 +1801,7 @@ describe('openGitTerminal', () => {
 			env: {
 				PATH: '/path/to/executable;/path/to/git'
 			},
-			name: 'Git Map: Name'
+			name: 'GitNext: Name'
 		});
 		expect(terminal.sendText).toHaveBeenCalledWith('git rebase');
 		expect(terminal.show).toHaveBeenCalled();
@@ -2587,5 +2587,5 @@ describe('constructIncompatibleGitVersionMessage', () => {
 function expectedValueGitGraphUri(filePath: string, commit: string, repo: string, exists: boolean) {
 	const extIndex = filePath.indexOf('.', filePath.lastIndexOf('/') + 1);
 	const extension = exists && extIndex > -1 ? filePath.substring(extIndex) : '';
-	return 'git-map://file' + extension + '?' + Buffer.from(JSON.stringify({ filePath: filePath, commit: commit, repo: repo, exists: exists })).toString('base64');
+	return 'gitnext://file' + extension + '?' + Buffer.from(JSON.stringify({ filePath: filePath, commit: commit, repo: repo, exists: exists })).toString('base64');
 }

@@ -45,7 +45,7 @@ type UndoRecord = {
 };
 
 /**
- * Remembers the last action run by Git Map in each repository that can be undone, and undoes it. An action can only be undone if the
+ * Remembers the last action run by GitNext in each repository that can be undone, and undoes it. An action can only be undone if the
  * repository hasn't been changed since (by something else), and undoing never discards uncommitted changes (`git reset --keep` is used
  * to move the current branch back, which is refused by Git if it would).
  */
@@ -56,7 +56,7 @@ export class UndoManager {
 
 	/**
 	 * Creates the Undo Manager.
-	 * @param dataSource The Git Map DataSource.
+	 * @param dataSource The GitNext DataSource.
 	 */
 	constructor(dataSource: DataSource) {
 		this.dataSource = dataSource;
@@ -378,7 +378,7 @@ export class UndoManager {
 
 /**
  * The Undo Manager of each DataSource (shared by everything that uses the DataSource, so that an action can still be undone after the
- * Git Map View is reopened).
+ * GitNext View is reopened).
  */
 const undoManagers = new WeakMap<DataSource, UndoManager>();
 

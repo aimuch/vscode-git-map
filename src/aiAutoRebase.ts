@@ -74,9 +74,9 @@ export class AiAutoRebase extends Disposable {
 		AiAutoRebase.instance = this;
 
 		this.registerDisposables(
-			vscode.commands.registerCommand('git-map.ai.autoRebase', (arg?: unknown) => this.startAutoRebase(arg)),
-			vscode.commands.registerCommand('git-map.ai.autoRebase.continue', (arg?: unknown) => this.continueAutoRebase(arg)),
-			vscode.commands.registerCommand('git-map.ai.autoRebase.undo', (arg?: unknown) => this.undoLastAutoRebase(arg)),
+			vscode.commands.registerCommand('gitnext.ai.autoRebase', (arg?: unknown) => this.startAutoRebase(arg)),
+			vscode.commands.registerCommand('gitnext.ai.autoRebase.continue', (arg?: unknown) => this.continueAutoRebase(arg)),
+			vscode.commands.registerCommand('gitnext.ai.autoRebase.undo', (arg?: unknown) => this.undoLastAutoRebase(arg)),
 			{
 				dispose: () => {
 					if (AiAutoRebase.instance === this) AiAutoRebase.instance = null;
@@ -120,7 +120,7 @@ export class AiAutoRebase extends Disposable {
 			return;
 		}
 
-		const model = await selectAiModelWithConsent(this.extensionState, repo, t('Git Map: AI Auto-Rebase'), undefined, 'resolveConflicts');
+		const model = await selectAiModelWithConsent(this.extensionState, repo, t('GitNext: AI Auto-Rebase'), undefined, 'resolveConflicts');
 		if (model === null) return;
 
 		const headHash = await this.gitFeatures.resolveCommit(repo, 'HEAD');
@@ -144,7 +144,7 @@ export class AiAutoRebase extends Disposable {
 	public async continueAutoRebase(arg?: any): Promise<void> {
 		const repo = resolveTargetRepo(this.repoManager, this.extensionState, arg);
 		if (repo === null) return;
-		const model = await selectAiModelWithConsent(this.extensionState, repo, t('Git Map: Continue Auto-Rebase'), undefined, 'resolveConflicts');
+		const model = await selectAiModelWithConsent(this.extensionState, repo, t('GitNext: Continue Auto-Rebase'), undefined, 'resolveConflicts');
 		if (model === null) return;
 		await this.resolvePausedRebaseLoop(repo, model.id);
 	}
@@ -190,7 +190,7 @@ export class AiAutoRebase extends Disposable {
 					const cont = await runGit(this.dataSource, repo, ['-c', 'core.editor=true', 'rebase', '--continue'], null, null, { GIT_EDITOR: 'true' });
 					if (cont.code === 0) continue;
 					showInformationMessage(t('Rebase paused in "{0}". Please inspect remaining changes.', getRepoName(repo)));
-					await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+					await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 					return;
 				}
 
@@ -198,18 +198,18 @@ export class AiAutoRebase extends Disposable {
 					const relPath = conflicted[i].path;
 					const abs = resolveSafeRepoSubpath(repo, relPath);
 					if (abs === null) {
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					const content = await fs.promises.readFile(abs, 'utf8').catch(() => null);
 					if (content === null) {
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					const blocks = parseConflictBlocks(content);
 					if (blocks.length === 0 || blocks.length > 12) {
 						showInformationMessage(t('Auto-Rebase paused on "{0}" for manual or panel-assisted conflict review.', relPath));
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					const repoContext = await gatherConflictRepoContext(this.dataSource, repo, relPath);
@@ -233,18 +233,18 @@ export class AiAutoRebase extends Disposable {
 					const res = await runCustomAiPrompt(prompt, modelId, () => { }, cts.token, 'resolveConflicts');
 					if (res.error !== null) {
 						showErrorMessage(t('AI Auto-Rebase paused due to AI error: {0}', res.error));
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					const parsed = parseWholeFileAiResolutionsWithConfidence(res.text, blocks.length);
 					if (parsed === null || !shouldAutoApplyResolutions(parsed, threshold)) {
 						showInformationMessage(t('Auto-Rebase paused: conflict in "{0}" is below confidence threshold ({1}). Review in Conflict Assistant.', relPath, String(threshold)));
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					const updated = applyWholeFileResolutions(content, parsed.map((p) => p.text));
 					if (updated === null) {
-						await vscode.commands.executeCommand('git-map.conflictAssistant', { repo: repo });
+						await vscode.commands.executeCommand('gitnext.conflictAssistant', { repo: repo });
 						return;
 					}
 					await fs.promises.writeFile(abs, updated, 'utf8');

@@ -31,7 +31,7 @@ export type LineHistoryDrawerContent =
  * on the left, and the selected change on the right (its commit, and how it changed the lines).
  */
 export class LineHistoryDrawer extends Disposable implements vscode.WebviewViewProvider {
-	public static readonly viewId = 'git-map.lineHistory';
+	public static readonly viewId = 'gitnext.lineHistory';
 
 	private view: vscode.WebviewView | null = null;
 	private content: LineHistoryDrawerContent = { kind: 'empty' };
@@ -141,7 +141,7 @@ function getContentKey(content: LineHistoryDrawerContent) {
  */
 function renderContent(content: LineHistoryDrawerContent) {
 	if (content.kind === 'empty') {
-		return '<div class="lhMessage"><p>' + escapeHtml(t('Right-click on lines in an editor, and select Git Map > View Line History to see how they changed.')) + '</p></div>';
+		return '<div class="lhMessage"><p>' + escapeHtml(t('Right-click on lines in an editor, and select GitNext > View Line History to see how they changed.')) + '</p></div>';
 	} else if (content.kind === 'loading') {
 		return '<div class="lhMessage"><p>' + escapeHtml(t('Loading the history of lines {0}–{1} of {2} ...', content.range.start, content.range.end, getFileName(content.filePath))) + '</p></div>';
 	}
@@ -192,7 +192,7 @@ function renderDetails(history: GitLineHistory, entry: GitLineHistoryEntry, inde
 		...(canSeeBefore ? [action('openBefore', ICONS.history, t('Show the Lines Before this Change'), uncommitted ? t('Open the file at HEAD, selecting the lines') : t('Open the file as it was before this commit, selecting the lines'))] : [])
 	];
 	const commitActions = uncommitted ? [] : [
-		action('viewCommit', ICONS.graph, t('View Commit in Git Map'), t('Show the commit in the Git Map View')),
+		action('viewCommit', ICONS.graph, t('View Commit in GitNext'), t('Show the commit in the GitNext View')),
 		action('copyRemoteLink', ICONS.link, t('Copy Remote Link'), t('Copy a permanent link to these lines at this commit, on the web page of the remote')),
 		action('openCommitOnRemote', ICONS.external, t('Open Commit on Remote'), t('Open the commit on the web page of the remote'))
 	];
@@ -268,7 +268,7 @@ export function formatRange(range: GitLineRange) {
 let cachedDateFormatter: { locale: string, formatter: Intl.DateTimeFormat } | null = null;
 
 /**
- * Format a date (a Unix timestamp) in the language Git Map is displayed in.
+ * Format a date (a Unix timestamp) in the language GitNext is displayed in.
  */
 export function formatDate(date: number) {
 	const locale = getLanguage() === 'zh-cn' ? 'zh-CN' : 'en';

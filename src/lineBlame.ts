@@ -32,8 +32,8 @@ const MAX_DIFF_CACHE_ENTRIES = 128;
 
 /**
  * Shows who last changed the line the cursor is on, and when & why (the author, date & subject of the commit), at the end of the line
- * in the editor (the `git-map.blame.currentLine` Extension Setting). Hovering over it shows the commit, with a link that opens it in the
- * Git Map View.
+ * in the editor (the `gitnext.blame.currentLine` Extension Setting). Hovering over it shows the commit, with a link that opens it in the
+ * GitNext View.
  */
 export class LineBlame extends Disposable {
 	private static instance: LineBlame | null = null;
@@ -47,8 +47,8 @@ export class LineBlame extends Disposable {
 	private readonly lineCache = new Map<string, { readonly blame: GitLineBlame | null, readonly time: number }>();
 	private readonly diffCache = new Map<string, ReadonlyArray<string> | null>();
 	private enabled: boolean; // Is the blame of the current line shown (at the end of the line, or in the Status Bar)
-	private inline: boolean; // Is it shown at the end of the line (git-map.blame.currentLine)
-	private statusBar: boolean; // Is it shown in the Status Bar (git-map.blame.statusBar)
+	private inline: boolean; // Is it shown at the end of the line (gitnext.blame.currentLine)
+	private statusBar: boolean; // Is it shown in the Status Bar (gitnext.blame.statusBar)
 	private modeOverride: { inline?: boolean, statusBar?: boolean, hovers?: boolean } | null = null;
 	private timeout: NodeJS.Timeout | null = null;
 	private hoverDiffTimeout: NodeJS.Timeout | null = null;
@@ -60,10 +60,10 @@ export class LineBlame extends Disposable {
 
 	/**
 	 * Creates the Line Blame.
-	 * @param dataSource The Git Map DataSource instance.
-	 * @param repoManager The Git Map RepoManager instance.
+	 * @param dataSource The GitNext DataSource instance.
+	 * @param repoManager The GitNext RepoManager instance.
 	 * @param onDidChangeConfiguration The Event emitting when the configuration changes.
-	 * @param logger The Git Map Logger instance.
+	 * @param logger The GitNext Logger instance.
 	 * @param onDidChangeGitState Optional Event emitting when HEAD, the index, or refs change in a repository.
 	 */
 	constructor(dataSource: DataSource, repoManager: RepoManager, onDidChangeConfiguration: Event<vscode.ConfigurationChangeEvent>, logger: Logger, onDidChangeGitState?: Event<void>) {
@@ -77,11 +77,11 @@ export class LineBlame extends Disposable {
 		this.enabled = this.inline || this.statusBar;
 		this.statusBarAlignment = config.blameStatusBarAlignment;
 		this.statusBarItem = vscode.window.createStatusBarItem(
-			'git-map.blame',
+			'gitnext.blame',
 			this.statusBarAlignment === 'right' ? vscode.StatusBarAlignment.Right : vscode.StatusBarAlignment.Left,
 			0
 		);
-		this.statusBarItem.name = t('Git Map: Blame of the Current Line');
+		this.statusBarItem.name = t('GitNext: Blame of the Current Line');
 		this.decorationType = vscode.window.createTextEditorDecorationType({
 			after: {
 				margin: '0 0 0 3em',
@@ -110,11 +110,11 @@ export class LineBlame extends Disposable {
 			}),
 			onDidChangeConfiguration((event) => {
 				if (
-					event.affectsConfiguration('git-map.blame') ||
-					event.affectsConfiguration('git-map.hovers') ||
-					event.affectsConfiguration('git-map.autolinks') ||
-					event.affectsConfiguration('git-map.ui.iconColorStyle') ||
-					event.affectsConfiguration('git-map.language')
+					event.affectsConfiguration('gitnext.blame') ||
+					event.affectsConfiguration('gitnext.hovers') ||
+					event.affectsConfiguration('gitnext.autolinks') ||
+					event.affectsConfiguration('gitnext.ui.iconColorStyle') ||
+					event.affectsConfiguration('gitnext.language')
 				) {
 					this.applyConfig();
 				}
@@ -163,11 +163,11 @@ export class LineBlame extends Disposable {
 			this.statusBarAlignment = config.blameStatusBarAlignment;
 			this.statusBarItem.dispose();
 			this.statusBarItem = vscode.window.createStatusBarItem(
-				'git-map.blame',
+				'gitnext.blame',
 				this.statusBarAlignment === 'right' ? vscode.StatusBarAlignment.Right : vscode.StatusBarAlignment.Left,
 				0
 			);
-			this.statusBarItem.name = t('Git Map: Blame of the Current Line');
+			this.statusBarItem.name = t('GitNext: Blame of the Current Line');
 		}
 		this.lineCache.clear();
 		this.clear();
@@ -245,7 +245,7 @@ export class LineBlame extends Disposable {
 	private showInStatusBar(repo: string, blame: GitLineBlame, uri: vscode.Uri, line: number) {
 		const cfg = getConfig(repo);
 		const prInfo = cfg.blamePullRequestsEnabled && cfg.blameStatusBarPullRequests ? resolvePrInfoForLineBlame(repo, blame) : null;
-		const commitIcon = getConfig().iconColorStyle === 'colorful' ? '$(git-map-commit-color) ' : '$(git-commit) ';
+		const commitIcon = getConfig().iconColorStyle === 'colorful' ? '$(gitnext-commit-color) ' : '$(git-commit) ';
 		if (cfg.blameStatusBarFormat !== '${author}, ${agoOrDate}${\' via \'pullRequest}' || cfg.blameDateStyle === 'absolute') {
 			this.statusBarItem.text = commitIcon + formatBlameTemplate(cfg.blameStatusBarFormat, blame, prInfo, getBlameDateOptions(repo, cfg.blameStatusBarDateFormat));
 		} else {
@@ -412,7 +412,7 @@ export function resolvePrInfoForLineBlame(repo: string, blame: GitLineBlame): Bl
 }
 
 /**
- * Get the command run when the blame in the Status Bar is clicked (`git-map.blame.statusBar.command`).
+ * Get the command run when the blame in the Status Bar is clicked (`gitnext.blame.statusBar.command`).
  * @param kind What clicking it does.
  * @param repo The repository of the file.
  * @param blame The blame of the line.
@@ -422,19 +422,19 @@ export function resolvePrInfoForLineBlame(repo: string, blame: GitLineBlame): Bl
 export function getStatusBarCommand(kind: BlameStatusBarCommand, repo: string, blame: GitLineBlame, uri: vscode.Uri, line: number): vscode.Command {
 	if (blame.committed) {
 		switch (kind) {
-			case 'inspect': return { title: t('Inspect Commit Details'), command: 'git-map.inspect', arguments: [repo, blame.hash] };
-			case 'viewCommitInGitMap': return { title: t('View Commit in Git Map'), command: 'git-map.viewCommitInGitMap', arguments: [repo, blame.hash] };
-			case 'openLineChanges': return { title: t('Open Changes'), command: 'git-map.openLineChanges', arguments: [repo, blame.hash, blame.originalFilePath, blame.originalLine] };
+			case 'inspect': return { title: t('Inspect Commit Details'), command: 'gitnext.inspect', arguments: [repo, blame.hash] };
+			case 'viewCommitInGitNext': return { title: t('View Commit in GitNext'), command: 'gitnext.viewCommitInGitNext', arguments: [repo, blame.hash] };
+			case 'openLineChanges': return { title: t('Open Changes'), command: 'gitnext.openLineChanges', arguments: [repo, blame.hash, blame.originalFilePath, blame.originalLine] };
 		}
 	}
 	switch (kind) {
-		case 'toggleFileBlame': return { title: t('Toggle File Blame'), command: 'git-map.toggleFileBlame', arguments: [uri] };
-		case 'toggleFileHeatmap': return { title: t('Toggle File Heatmap'), command: 'git-map.toggleFileHeatmap', arguments: [] };
-		case 'toggleFileChanges': return { title: t('Toggle File Changes'), command: 'git-map.toggleFileChanges', arguments: [] };
-		case 'toggleCodeLens': return { title: t('Toggle Git CodeLens'), command: 'git-map.toggleCodeLens', arguments: [] };
-		case 'viewFileHistory': return { title: t('View File History in Git Map'), command: 'git-map.viewFileHistory', arguments: [uri] };
+		case 'toggleFileBlame': return { title: t('Toggle File Blame'), command: 'gitnext.toggleFileBlame', arguments: [uri] };
+		case 'toggleFileHeatmap': return { title: t('Toggle File Heatmap'), command: 'gitnext.toggleFileHeatmap', arguments: [] };
+		case 'toggleFileChanges': return { title: t('Toggle File Changes'), command: 'gitnext.toggleFileChanges', arguments: [] };
+		case 'toggleCodeLens': return { title: t('Toggle Git CodeLens'), command: 'gitnext.toggleCodeLens', arguments: [] };
+		case 'viewFileHistory': return { title: t('View File History in GitNext'), command: 'gitnext.viewFileHistory', arguments: [uri] };
 	}
-	return { title: t('View Line History'), command: 'git-map.viewLineHistory', arguments: [{ uri: uri.toString(), start: line, end: line }] };
+	return { title: t('View Line History'), command: 'gitnext.viewLineHistory', arguments: [{ uri: uri.toString(), start: line, end: line }] };
 }
 
 /**
@@ -510,7 +510,7 @@ export function formatBlameTemplate(template: string, blame: GitLineBlame, prInf
 export interface BlameDateOptions {
 	readonly style: 'relative' | 'absolute';
 	readonly format: string;
-	readonly locale?: string; // `git-map.defaultDateLocale`
+	readonly locale?: string; // `gitnext.defaultDateLocale`
 }
 
 /**
@@ -566,7 +566,7 @@ export interface BlameHoverOptions {
 
 /**
  * Get the hover of the blame of a line: the commit, how it changed the line, and links to view the history of the line, open the changes,
- * view the commit in the Git Map View, and copy a link to the line on the remote.
+ * view the commit in the GitNext View, and copy a link to the line on the remote.
  * @param repo The repository containing the line.
  * @param blame The blame of the line.
  * @param uri The file.
@@ -578,8 +578,8 @@ export interface BlameHoverOptions {
 export function getBlameHover(repo: string, blame: GitLineBlame, uri: vscode.Uri, line: number, change: ReadonlyArray<string> | null, options?: BlameHoverOptions) {
 	const hover = new vscode.MarkdownString(undefined, true);
 	const args = (value: any[]) => encodeURIComponent(JSON.stringify(value)).replace(/[()]/g, (char) => char === '(' ? '%28' : '%29');
-	const lineHistoryLink = '[$(history) ' + t('View Line History') + '](command:git-map.viewLineHistory?' + args([{ uri: uri.toString(), start: line, end: line }]) + ')';
-	hover.isTrusted = { enabledCommands: ['git-map.viewCommitInGitMap', 'git-map.viewLineHistory', 'git-map.openLineChanges', 'git-map.copyRemoteLink'] };
+	const lineHistoryLink = '[$(history) ' + t('View Line History') + '](command:gitnext.viewLineHistory?' + args([{ uri: uri.toString(), start: line, end: line }]) + ')';
+	hover.isTrusted = { enabledCommands: ['gitnext.viewCommitInGitNext', 'gitnext.viewLineHistory', 'gitnext.openLineChanges', 'gitnext.copyRemoteLink'] };
 	if (!blame.committed) {
 		hover.appendText(t('This line has uncommitted changes.'));
 		hover.appendMarkdown('\n\n' + lineHistoryLink);
@@ -612,9 +612,9 @@ export function getBlameHover(repo: string, blame: GitLineBlame, uri: vscode.Uri
 	}
 	hover.appendMarkdown('\n\n' + [
 		lineHistoryLink,
-		'[$(diff) ' + t('Open Changes') + '](command:git-map.openLineChanges?' + args([repo, blame.hash, blame.originalFilePath, blame.originalLine]) + ')',
-		'[$(git-merge) ' + t('View Commit in Git Map') + '](command:git-map.viewCommitInGitMap?' + args([repo, blame.hash]) + ')',
-		'[$(link) ' + t('Copy Remote Link') + '](command:git-map.copyRemoteLink?' + args([repo, blame.hash, blame.originalFilePath, blame.originalLine, blame.originalLine]) + ')'
+		'[$(diff) ' + t('Open Changes') + '](command:gitnext.openLineChanges?' + args([repo, blame.hash, blame.originalFilePath, blame.originalLine]) + ')',
+		'[$(git-merge) ' + t('View Commit in GitNext') + '](command:gitnext.viewCommitInGitNext?' + args([repo, blame.hash]) + ')',
+		'[$(link) ' + t('Copy Remote Link') + '](command:gitnext.copyRemoteLink?' + args([repo, blame.hash, blame.originalFilePath, blame.originalLine, blame.originalLine]) + ')'
 	].join(' · '));
 	return hover;
 }

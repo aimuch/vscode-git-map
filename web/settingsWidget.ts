@@ -4,7 +4,7 @@ interface SettingsWidgetState {
 }
 
 /**
- * Implements the Git Map View's Settings Widget.
+ * Implements the GitNext View's Settings Widget.
  */
 class SettingsWidget {
 	private readonly view: GitGraphView;
@@ -60,7 +60,7 @@ class SettingsWidget {
 			editorTab: boolean;
 		};
 	} = SettingsWidget.buildInitialExtendedState();
-	private settingValues: { [key: string]: unknown } = Object.assign({}, initialState.config.settingValues || {}); // The value of every Git Map Extension Setting
+	private settingValues: { [key: string]: unknown } = Object.assign({}, initialState.config.settingValues || {}); // The value of every GitNext Extension Setting
 	private hostingIntegrations: ReadonlyArray<GG.HostingIntegrationStatus> | null = null; // The hosting services of Cloud Integrations (NULL => not loaded yet)
 
 	/**
@@ -149,7 +149,7 @@ class SettingsWidget {
 
 	/**
 	 * Construct a new SettingsWidget instance.
-	 * @param view The Git Map View that the SettingsWidget is for.
+	 * @param view The GitNext View that the SettingsWidget is for.
 	 * @returns The SettingsWidget instance.
 	 */
 	constructor(view: GitGraphView) {
@@ -185,13 +185,13 @@ class SettingsWidget {
 		if (typeof globalState.settingsWidgetWidth === 'number') {
 			this.setWidgetWidth(globalState.settingsWidgetWidth);
 		} else {
-			this.widgetElem.style.setProperty('--git-map-settingsWidth', SettingsWidget.DEFAULT_WIDTH + 'px');
+			this.widgetElem.style.setProperty('--gitnext-settingsWidth', SettingsWidget.DEFAULT_WIDTH + 'px');
 			this.updateMaximizeButtonState();
 		}
 		if (typeof globalState.settingsNavWidth === 'number') {
 			this.setNavWidth(globalState.settingsNavWidth);
 		} else {
-			this.widgetElem.style.setProperty('--git-map-settingsNavWidth', SettingsWidget.NAV_DEFAULT_WIDTH + 'px');
+			this.widgetElem.style.setProperty('--gitnext-settingsNavWidth', SettingsWidget.NAV_DEFAULT_WIDTH + 'px');
 		}
 		this.setupResizeHandles();
 
@@ -461,11 +461,11 @@ class SettingsWidget {
 				[['Auto', t('Follow Visual Studio Code (Current: {0})', escapeHtml(displayLanguage))], ['English', 'English'], ['Simplified Chinese', '简体中文']].map((option) => '<label class="settingsChoice' + (appearance.language === option[0] ? ' selected' : '') + '"><input type="radio" name="settingsLanguage" value="' + option[0] + '"' + (appearance.language === option[0] ? ' checked' : '') + ' tabindex="-1"><span class="customRadio"></span>' + option[1] + '</label>').join('') +
 				'</div>';
 
-			const showGitMapItem = this.getSettingValue('showStatusBarItem') !== false;
+			const showGitNextItem = this.getSettingValue('showStatusBarItem') !== false;
 			const statusBarLogo = this.isColorfulIcons() ? SVG_ICONS.logoColor : SVG_ICONS.logo;
 			const statusBarItemHtml = '<div class="settingsRow">' +
 				segmented('statusBarItemDisplay', [['Icon & Text', t('Icon & Text')], ['Icon', t('Icon Only')], ['Text', t('Text Only')]], statusBarDisplay) +
-				'<span class="settingsStatusBarPreview' + (showGitMapItem ? '' : ' off') + '" title="' + t('Preview') + '">' + (statusBarDisplay !== 'Text' ? statusBarLogo : '') + (statusBarDisplay !== 'Icon' ? '<span>Git Map</span>' : '') + '</span>' +
+				'<span class="settingsStatusBarPreview' + (showGitNextItem ? '' : ' off') + '" title="' + t('Preview') + '">' + (statusBarDisplay !== 'Text' ? statusBarLogo : '') + (statusBarDisplay !== 'Icon' ? '<span>GitNext</span>' : '') + '</span>' +
 				'</div>';
 
 
@@ -534,7 +534,7 @@ class SettingsWidget {
 			}).join('');
 			const aiPanelHtml =
 				'<div class="settingsCheckboxes two">' +
-				'<span>' + checkbox('settingsAiCommitMessage', t('Generate Commit Messages'), t('Adds an action to generate commit messages from uncommitted changes in the Source Control view and the Git Map View.')) + '</span>' +
+				'<span>' + checkbox('settingsAiCommitMessage', t('Generate Commit Messages'), t('Adds an action to generate commit messages from uncommitted changes in the Source Control view and the GitNext View.')) + '</span>' +
 				'<span>' + checkbox('settingsAiExplainCommit', t('Explain Commits'), t('Shows an "Explain" tab in the Commit Details View, where a language model explains the selected commit.')) + '</span>' +
 				'</div>' +
 				card(MENU_ICONS.sparkle + t('Language Model'), aiButtons, aiCardBody) +
@@ -555,7 +555,7 @@ class SettingsWidget {
 			];
 			const agentsList = this.codingAgents.length > 0 ? this.codingAgents : fallbackAgents;
 			const agentsHtml =
-				'<p class="settingsDescription">' + t('Choose a default coding agent and configure the local Git Map stdio MCP server and repository Git hooks.') + '</p>' +
+				'<p class="settingsDescription">' + t('Choose a default coding agent and configure the local GitNext stdio MCP server and repository Git hooks.') + '</p>' +
 				'<table class="settingsMatrixTable"><thead><tr><th>' + t('Agent') + '</th><th>' + t('Default') + '</th><th>MCP</th><th>' + t('Hooks') + '</th></tr></thead><tbody>' +
 				agentsList.map((ag) => {
 					const statusBadge = ag.detected
@@ -718,7 +718,7 @@ class SettingsWidget {
 			}, thisRepoSectionHtml);
 			if (this.hostingIntegrations === null) sendMessage({ command: 'loadHostingIntegrations' });
 			this.repoNameElem.textContent = this.repo.name || getRepoName(this.currentRepo);
-			this.footerElem.innerHTML = '<button type="button" id="exportRepositoryConfig" class="settingsBtn" tabindex="-1">' + SVG_ICONS.package + t('Export Repository Configuration') + '</button><span id="openExtensionSettings" class="settingsLink" tabindex="-1">' + t('Open Git Map Extension Settings') + '</span>';
+			this.footerElem.innerHTML = '<button type="button" id="exportRepositoryConfig" class="settingsBtn" tabindex="-1">' + SVG_ICONS.package + t('Export Repository Configuration') + '</button><span id="openExtensionSettings" class="settingsLink" tabindex="-1">' + t('Open GitNext Extension Settings') + '</span>';
 			this.renderNavRail();
 			this.syncActiveNavCategory();
 			this.applySearchFilter();
@@ -759,7 +759,7 @@ class SettingsWidget {
 				if (this.repo === null) return;
 				const showCheckedOutBranch = getOnRepoLoadShowCheckedOutBranch(this.repo.onRepoLoadShowCheckedOutBranch);
 				const showSpecificBranches = getOnRepoLoadShowSpecificBranches(this.repo.onRepoLoadShowSpecificBranches);
-				dialog.showForm('<b>' + t('Configure Initial Branches') + '</b><p style="margin:6px 0;">' + t('Configure the branches that are initially shown when this repository is loaded in the Git Map View.') + '</p><p style="font-size:12px; margin:6px 0 0 0;">' + t('Note: When "Checked Out Branch" is Disabled, and no "Specific Branches" are selected, all branches will be shown.') + '</p>', [
+				dialog.showForm('<b>' + t('Configure Initial Branches') + '</b><p style="margin:6px 0;">' + t('Configure the branches that are initially shown when this repository is loaded in the GitNext View.') + '</p><p style="font-size:12px; margin:6px 0 0 0;">' + t('Note: When "Checked Out Branch" is Disabled, and no "Specific Branches" are selected, all branches will be shown.') + '</p>', [
 					{ type: DialogInputType.Checkbox, name: t('Checked Out Branch'), value: showCheckedOutBranch },
 					{ type: DialogInputType.Select, name: t('Specific Branches'), options: this.view.getBranchOptions(), defaults: showSpecificBranches, multiple: true }
 				], t('Save Configuration'), (values) => {
@@ -774,7 +774,7 @@ class SettingsWidget {
 
 			if (initialBranchesLocallyConfigured) {
 				document.getElementById('clearInitialBranches')!.addEventListener('click', () => {
-					dialog.showConfirmation(t('Are you sure you want to clear the branches that are initially shown when this repository is loaded in the Git Map View?'), t('Yes, clear'), () => {
+					dialog.showConfirmation(t('Are you sure you want to clear the branches that are initially shown when this repository is loaded in the GitNext View?'), t('Yes, clear'), () => {
 						if (this.currentRepo === null) return;
 						this.view.saveRepoStateValue(this.currentRepo, 'onRepoLoadShowCheckedOutBranch', GG.BooleanOverride.Default);
 						this.view.saveRepoStateValue(this.currentRepo, 'onRepoLoadShowSpecificBranches', null);
@@ -951,7 +951,7 @@ class SettingsWidget {
 				document.getElementById('removeIssueLinking')!.addEventListener('click', () => {
 					if (this.repo === null) return;
 					const locallyConfigured = this.repo.issueLinkingConfig !== null;
-					dialog.showConfirmation(t('Are you sure you want to remove {0}?', (locallyConfigured ? (globalState.issueLinkingConfig !== null ? t('the <b>locally configured</b> ') : '') + t('Issue Linking from this repository') : t('the <b>globally configured</b> Issue Linking in Git Map'))), t('Yes, remove'), () => {
+					dialog.showConfirmation(t('Are you sure you want to remove {0}?', (locallyConfigured ? (globalState.issueLinkingConfig !== null ? t('the <b>locally configured</b> ') : '') + t('Issue Linking from this repository') : t('the <b>globally configured</b> Issue Linking in GitNext'))), t('Yes, remove'), () => {
 						this.setIssueLinkingConfig(null, !locallyConfigured);
 					}, null);
 				});
@@ -1029,7 +1029,7 @@ class SettingsWidget {
 			});
 
 			document.getElementById('exportRepositoryConfig')!.addEventListener('click', () => {
-				dialog.showConfirmation(t('Exporting the Git Map Repository Configuration will generate a file that can be committed in this repository. It allows others working in this repository to use the same configuration.'), t('Yes, export'), () => {
+				dialog.showConfirmation(t('Exporting the GitNext Repository Configuration will generate a file that can be committed in this repository. It allows others working in this repository to use the same configuration.'), t('Yes, export'), () => {
 					if (this.currentRepo === null) return;
 					runAction({ command: 'exportRepoConfig', repo: this.currentRepo }, t('Exporting Repository Configuration'));
 				}, null);
@@ -1564,7 +1564,7 @@ class SettingsWidget {
 	 * @param ed The state of the Editor Annotations settings.
 	 */
 	private renderEditorFeaturePreview(id: string, ed: GG.Writeable<GG.EditorAnnotationsSnapshot>) {
-		const CODE = ['export namespace GitMap {', '&nbsp;&nbsp;export function supercharge(code: string) {', '&nbsp;&nbsp;&nbsp;&nbsp;return optimize(parse(code));', '&nbsp;&nbsp;}', '}'];
+		const CODE = ['export namespace GitNext {', '&nbsp;&nbsp;export function supercharge(code: string) {', '&nbsp;&nbsp;&nbsp;&nbsp;return optimize(parse(code));', '&nbsp;&nbsp;}', '}'];
 		const tab = '<div class="settingsLivePreviewHeader"><span>' + SVG_ICONS.file + 'supercharge.ts</span></div>';
 		const lines = (decorate: (index: number) => { cls?: string, before?: string, after?: string, style?: string }, scrollbar: string = '') =>
 			tab + '<div class="settingsEditorPreviewCode settingsEditorPreviewGrid">' + CODE.map((code, i) => {
@@ -1592,7 +1592,7 @@ class SettingsWidget {
 				const showDetails = this.getSettingValue('terminalLinks.showDetailsView') !== false;
 				const followTerm = this.getSettingValue('graph.followTerminal.enabled') === true;
 				const linkCls = enabled ? 'settingsTerminalLink' : 'settingsTerminalOff';
-				const targetLabel = showIn === 'inspect' ? t('Inspect') : showIn === 'quickpick' ? t('Quick Pick') : t('Git Map') + (showDetails ? ' + ' + t('Details') : '');
+				const targetLabel = showIn === 'inspect' ? t('Inspect') : showIn === 'quickpick' ? t('Quick Pick') : t('GitNext') + (showDetails ? ' + ' + t('Details') : '');
 				return '<div class="settingsLivePreviewHeader"><span>' + MENU_ICONS.terminal + 'zsh · workspace</span><span>' + (followTerm ? '<span class="settingsPreviewPill">' + escapeHtml(t('Follow Terminal')) + '</span>' : '') + '</span></div>' +
 					'<div class="settingsTerminalPreviewBody">' +
 					'<div class="settingsTerminalCmd">$ git log -n 1 --stat</div>' +
@@ -1608,7 +1608,7 @@ class SettingsWidget {
 			}
 			case 'scmViews': {
 				const enabled = this.getSettingValue('views.scm.grouped.enabled') !== false;
-				if (!enabled) return '<div class="settingsFeatureEmpty">' + escapeHtml(t('Git Map SCM View') + ': ' + t('Disabled')) + '</div>';
+				if (!enabled) return '<div class="settingsFeatureEmpty">' + escapeHtml(t('GitNext SCM View') + ': ' + t('Disabled')) + '</div>';
 				const defs: ReadonlyArray<[string, string, string]> = [
 					['commits', t('Commits'), MENU_ICONS.commit],
 					['branches', t('Branches'), MENU_ICONS.branch],
@@ -1629,7 +1629,7 @@ class SettingsWidget {
 					return '<div class="settingsScmAccHead' + (expanded ? ' expanded' : '') + '"><span>' + (expanded ? '▾' : '▸') + '</span>' + s[2] + '<span>' + escapeHtml(s[1]) + '</span></div>' +
 						(expanded ? '<div class="settingsScmAccBody"><span>fe26af4 · feat: optimize parser</span><span>2f4c1a9 · docs: changelog</span></div>' : '');
 				}).join('');
-				return '<div class="settingsLivePreviewHeader"><span>' + MENU_ICONS.scm + escapeHtml(t('Git Map SCM')) + '</span><span>' + visibleSecs.length + '/' + defs.length + '</span></div>' +
+				return '<div class="settingsLivePreviewHeader"><span>' + MENU_ICONS.scm + escapeHtml(t('GitNext SCM')) + '</span><span>' + visibleSecs.length + '/' + defs.length + '</span></div>' +
 					'<div class="settingsScmAccGrid">' + accRows + (visibleSecs.length > 6 ? '<div class="settingsTreeDesc">+' + (visibleSecs.length - 6) + ' ' + escapeHtml(t('Sections')) + '</div>' : '') + '</div>';
 			}
 			case 'commitsView': {
@@ -1721,7 +1721,7 @@ class SettingsWidget {
 				return '<div class="settingsLivePreviewHeader"><span>' + MENU_ICONS.menus + escapeHtml(t('Menus & Toolbars')) + '</span><span>VS Code</span></div>' +
 					'<div class="settingsMenusBody">' +
 					'<div class="settingsMenusCol"><div class="settingsMenusColTitle">' + escapeHtml(t('Editor Menu')) + '</div><div class="settingsMenusPills">' +
-					(edOn ? '<span class="settingsPreviewPill">' + MENU_ICONS.history + escapeHtml(edPos === 'Hidden' ? t('Menu Hidden') : edPos === 'Context Menu' ? t('Inline Context Menu') : t('Git Map Menu (Submenu)')) + '</span>' : '<span class="settingsTreeDesc">' + escapeHtml(t('Disabled')) + '</span>') +
+					(edOn ? '<span class="settingsPreviewPill">' + MENU_ICONS.history + escapeHtml(edPos === 'Hidden' ? t('Menu Hidden') : edPos === 'Context Menu' ? t('Inline Context Menu') : t('GitNext Menu (Submenu)')) + '</span>' : '<span class="settingsTreeDesc">' + escapeHtml(t('Disabled')) + '</span>') +
 					'</div></div>' +
 					'<div class="settingsMenusCol"><div class="settingsMenusColTitle">' + escapeHtml(t('Editor Toolbar')) + '</div><div class="settingsMenusPills">' +
 					(grpOn ? '<span class="settingsPreviewPill">' + MENU_ICONS.blame + escapeHtml(annCmd) + '</span><span class="settingsPreviewPill">' + MENU_ICONS.compare + '</span>' : '<span class="settingsTreeDesc">' + escapeHtml(t('Disabled')) + '</span>') +
@@ -1817,10 +1817,10 @@ class SettingsWidget {
 	}
 
 	/**
-	 * Render a full VS Code Status Bar preview showing all Git Map items currently enabled in the Status Bar category.
+	 * Render a full VS Code Status Bar preview showing all GitNext items currently enabled in the Status Bar category.
 	 */
 	private renderStatusBarItemsPreview(ed: GG.Writeable<GG.EditorAnnotationsSnapshot>) {
-		const showGitMap = this.getSettingValue('showStatusBarItem') !== false;
+		const showGitNext = this.getSettingValue('showStatusBarItem') !== false;
 		const showBlame = this.getSettingValue('blame.statusBar') !== false;
 		const showLaunchpad = this.getSettingValue('launchpad.indicator.enabled') !== false;
 		const cloudEnabled = this.getSettingValue('integrations.pullRequestStatus.enabled') !== false;
@@ -1829,8 +1829,8 @@ class SettingsWidget {
 		const display = this.appearance.statusBarItemDisplay;
 		const logoSvg = this.isColorfulIcons() ? SVG_ICONS.logoColor : SVG_ICONS.logo;
 
-		const gitMapHtml = showGitMap
-			? '<span class="settingsSbItem" data-sb-item="gitMap">' + (display !== GG.StatusBarItemDisplay.Text ? logoSvg : '') + (display !== GG.StatusBarItemDisplay.Icon ? '<span>Git Map</span>' : '') + '</span>'
+		const gitNextHtml = showGitNext
+			? '<span class="settingsSbItem" data-sb-item="gitNext">' + (display !== GG.StatusBarItemDisplay.Text ? logoSvg : '') + (display !== GG.StatusBarItemDisplay.Icon ? '<span>GitNext</span>' : '') + '</span>'
 			: '';
 		const blameHtml = showBlame
 			? '<span class="settingsSbItem settingsStatusBarBlame" data-sb-item="blame">' + this.renderStatusBarBadgeContent('statusBarBlame') + '</span>'
@@ -1844,7 +1844,7 @@ class SettingsWidget {
 			? '<span class="settingsSbItem' + (modeHighlight ? ' sbPillWarning' : '') + '" data-sb-item="mode">' + this.renderStatusBarBadgeContent('statusBarMode') + '</span>'
 			: '';
 
-		const leftItems = gitMapHtml + (ed.statusBarAlignment !== 'right' ? blameHtml : '') + launchpadHtml + (modeAlign !== 'right' ? modeHtml : '');
+		const leftItems = gitNextHtml + (ed.statusBarAlignment !== 'right' ? blameHtml : '') + launchpadHtml + (modeAlign !== 'right' ? modeHtml : '');
 		const rightItems = (ed.statusBarAlignment === 'right' ? blameHtml : '') + (modeAlign === 'right' ? modeHtml : '');
 
 		return '<div class="settingsStatusBarPreviewEditor">' + t('Editor') + '</div>' +
@@ -1902,12 +1902,12 @@ class SettingsWidget {
 			const elem = document.getElementById('settingsPreview-' + id);
 			if (elem !== null) elem.innerHTML = this.renderEditorFeaturePreview(id, this.extState.editor);
 		});
-		const gitMapPill = this.contentsElem.querySelector<HTMLElement>('.settingsStatusBarPreview');
-		if (gitMapPill !== null) {
+		const gitNextPill = this.contentsElem.querySelector<HTMLElement>('.settingsStatusBarPreview');
+		if (gitNextPill !== null) {
 			const display = this.appearance.statusBarItemDisplay;
 			const logoSvg = this.isColorfulIcons() ? SVG_ICONS.logoColor : SVG_ICONS.logo;
-			gitMapPill.innerHTML = (display !== GG.StatusBarItemDisplay.Text ? logoSvg : '') + (display !== GG.StatusBarItemDisplay.Icon ? '<span>Git Map</span>' : '');
-			alterClass(gitMapPill, 'off', this.getSettingValue('showStatusBarItem') === false);
+			gitNextPill.innerHTML = (display !== GG.StatusBarItemDisplay.Text ? logoSvg : '') + (display !== GG.StatusBarItemDisplay.Icon ? '<span>GitNext</span>' : '');
+			alterClass(gitNextPill, 'off', this.getSettingValue('showStatusBarItem') === false);
 		}
 		const activeMode = String(this.getSettingValue('mode.active') || this.extState.editor.activeMode || 'default');
 		const modeHighlight = String(this.getSettingValue('ui.iconColorStyle') || 'monochrome') === 'colorful' && activeMode !== 'default' && activeMode !== 'zen';
@@ -2062,7 +2062,7 @@ class SettingsWidget {
 			{
 				type: DialogInputType.Select, name: t('Provider'),
 				options: providerOptions, default: defaultProvider,
-				info: t('In addition to the built-in publicly hosted Pull Request providers, custom providers can be configured using the Extension Setting "git-map.customPullRequestProviders" (e.g. for use with privately hosted Pull Request providers).')
+				info: t('In addition to the built-in publicly hosted Pull Request providers, custom providers can be configured using the Extension Setting "gitnext.customPullRequestProviders" (e.g. for use with privately hosted Pull Request providers).')
 			},
 			{
 				type: DialogInputType.Select, name: t('Source Remote'),
@@ -2239,7 +2239,7 @@ class SettingsWidget {
 		const resetWidgetWidth = () => {
 			this.preMaximizeWidth = null;
 			this.widgetWidth = SettingsWidget.DEFAULT_WIDTH;
-			this.widgetElem.style.setProperty('--git-map-settingsWidth', SettingsWidget.DEFAULT_WIDTH + 'px');
+			this.widgetElem.style.setProperty('--gitnext-settingsWidth', SettingsWidget.DEFAULT_WIDTH + 'px');
 			this.updateMaximizeButtonState();
 			updateGlobalViewState('settingsWidgetWidth', undefined);
 		};
@@ -2304,7 +2304,7 @@ class SettingsWidget {
 		let lastNavResizeClick = 0;
 		const resetNavWidth = () => {
 			this.navWidth = SettingsWidget.NAV_DEFAULT_WIDTH;
-			this.widgetElem.style.setProperty('--git-map-settingsNavWidth', SettingsWidget.NAV_DEFAULT_WIDTH + 'px');
+			this.widgetElem.style.setProperty('--gitnext-settingsNavWidth', SettingsWidget.NAV_DEFAULT_WIDTH + 'px');
 			updateGlobalViewState('settingsNavWidth', undefined);
 		};
 		navResizeHandle.addEventListener('dblclick', () => resetNavWidth());
@@ -2351,7 +2351,7 @@ class SettingsWidget {
 		const maxWidth = Math.max(SettingsWidget.MIN_WIDTH, window.innerWidth - 32);
 		const clamped = Math.round(Math.min(Math.max(width, SettingsWidget.MIN_WIDTH), maxWidth));
 		this.widgetWidth = clamped;
-		this.widgetElem.style.setProperty('--git-map-settingsWidth', clamped + 'px');
+		this.widgetElem.style.setProperty('--gitnext-settingsWidth', clamped + 'px');
 		this.updateMaximizeButtonState();
 		return clamped;
 	}
@@ -2361,7 +2361,7 @@ class SettingsWidget {
 		const maxNav = Math.min(SettingsWidget.NAV_MAX_WIDTH, Math.max(SettingsWidget.NAV_MIN_WIDTH, Math.floor(currentWidgetW * 0.45)));
 		const clamped = Math.round(Math.min(Math.max(width, SettingsWidget.NAV_MIN_WIDTH), maxNav));
 		this.navWidth = clamped;
-		this.widgetElem.style.setProperty('--git-map-settingsNavWidth', clamped + 'px');
+		this.widgetElem.style.setProperty('--gitnext-settingsNavWidth', clamped + 'px');
 		return clamped;
 	}
 
@@ -2509,12 +2509,12 @@ class SettingsWidget {
 	}
 
 	/**
-	 * Render the selects of the actions of the editor context menu (`git-map.editorContextMenu`: in the Git Map submenu, directly in the
+	 * Render the selects of the actions of the editor context menu (`gitnext.editorContextMenu`: in the GitNext submenu, directly in the
 	 * context menu, or hidden).
 	 */
 	private renderEditorContextMenuHtml() {
-		const placements: ReadonlyArray<[string, string]> = [['Submenu', t('in the Git Map submenu')], ['Context Menu', t('directly in the context menu')], ['Hidden', t('hidden')]];
-		return (<const>[['viewLineHistory', t('View Line History')], ['viewLineHistoryInGitMap', t('View Line History in Git Map')], ['viewFileHistory', t('View File History in Git Map')], ['visualFileHistory', t('Visual File History')], ['toggleFileBlame', t('Toggle File Blame')], ['toggleLineBlame', t('Toggle Current Line Blame')], ['openPreviousRevision', t('Show Previous Revision')], ['copyRemoteLinkToLines', t('Copy Remote Link to Lines')], ['openLinesOnRemote', t('Open Lines on Remote')]])
+		const placements: ReadonlyArray<[string, string]> = [['Submenu', t('in the GitNext submenu')], ['Context Menu', t('directly in the context menu')], ['Hidden', t('hidden')]];
+		return (<const>[['viewLineHistory', t('View Line History')], ['viewLineHistoryInGitNext', t('View Line History in GitNext')], ['viewFileHistory', t('View File History in GitNext')], ['visualFileHistory', t('Visual File History')], ['toggleFileBlame', t('Toggle File Blame')], ['toggleLineBlame', t('Toggle Current Line Blame')], ['openPreviousRevision', t('Show Previous Revision')], ['copyRemoteLinkToLines', t('Copy Remote Link to Lines')], ['openLinesOnRemote', t('Open Lines on Remote')]])
 			.map((action) => this.renderSettingsControl({ kind: 'select', key: 'editorContextMenu', path: action[0], label: action[1], options: placements, indent: 1, enabledWhen: 'menus.editor.enabled' }, {}, false)).join('');
 	}
 
@@ -2544,7 +2544,7 @@ class SettingsWidget {
 	}
 
 	/**
-	 * Render the hosting services Git Map can connect to, and whether each is connected.
+	 * Render the hosting services GitNext can connect to, and whether each is connected.
 	 */
 	private renderCloudIntegrationsHtml() {
 		if (this.hostingIntegrations === null) return '<div class="settingsDescription">' + SVG_ICONS.loading + t('Loading') + ELLIPSIS + '</div>';
@@ -2560,7 +2560,7 @@ class SettingsWidget {
 	}
 
 	/**
-	 * Process the hosting services Git Map can connect to, loaded by the extension.
+	 * Process the hosting services GitNext can connect to, loaded by the extension.
 	 */
 	public processLoadHostingIntegrations(msg: GG.ResponseLoadHostingIntegrations) {
 		this.hostingIntegrations = msg.integrations;

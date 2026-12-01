@@ -16,7 +16,7 @@ export interface ParsedHostingRemote {
 	readonly remoteName: string;
 }
 
-const HOSTING_TOKEN_PREFIX = 'git-map.hosting.token.';
+const HOSTING_TOKEN_PREFIX = 'gitnext.hosting.token.';
 const PR_CACHE_TTL_MS = 120000;
 const HTTP_TIMEOUT_MS = 4500;
 
@@ -96,7 +96,7 @@ async function getHostingToken(host: string): Promise<string | null> {
 export async function setHostingTokenCommand(givenHost?: unknown) {
 	if (hostingSecrets === null) return;
 	const host = typeof givenHost === 'string' && givenHost.trim() !== '' ? givenHost : await vscode.window.showInputBox({
-		title: t('Git Map: Set GitHub / GitLab Token'),
+		title: t('GitNext: Set GitHub / GitLab Token'),
 		value: 'github.com',
 		prompt: t('Enter the Git hosting domain (e.g. github.com or gitlab.com)'),
 		ignoreFocusOut: true
@@ -118,7 +118,7 @@ export async function setHostingTokenCommand(givenHost?: unknown) {
 export async function clearHostingTokenCommand(givenHost?: unknown) {
 	if (hostingSecrets === null) return;
 	const host = typeof givenHost === 'string' && givenHost.trim() !== '' ? givenHost : await vscode.window.showInputBox({
-		title: t('Git Map: Clear GitHub / GitLab Token'),
+		title: t('GitNext: Clear GitHub / GitLab Token'),
 		value: 'github.com',
 		prompt: t('Enter the Git hosting domain whose token should be deleted'),
 		ignoreFocusOut: true
@@ -131,7 +131,7 @@ export async function clearHostingTokenCommand(givenHost?: unknown) {
 }
 
 /**
- * The hosting services whose pull requests & CI statuses Git Map reads (with a token stored for their domain).
+ * The hosting services whose pull requests & CI statuses GitNext reads (with a token stored for their domain).
  */
 const HOSTING_SERVICES: ReadonlyArray<{ readonly provider: string, readonly name: string, readonly host: string, readonly supports: 'prs' | 'prs-issues' }> = [
 	{ provider: 'github', name: 'GitHub', host: 'github.com', supports: 'prs-issues' },
@@ -142,7 +142,7 @@ const HOSTING_SERVICES: ReadonlyArray<{ readonly provider: string, readonly name
 ];
 
 /**
- * Get the hosting services Git Map can connect to (the public services, and the self-hosted ones of the custom remotes), and whether a
+ * Get the hosting services GitNext can connect to (the public services, and the self-hosted ones of the custom remotes), and whether a
  * token is stored for each.
  */
 export async function getHostingIntegrationStatuses(): Promise<HostingIntegrationStatus[]> {
@@ -229,7 +229,7 @@ async function performFetchRepoPullRequestBadges(dataSource: DataSource, repo: s
 
 	if (remote.provider === 'github') {
 		const apiBase = remote.host === 'github.com' ? 'https://api.github.com' : ('https://' + remote.host + '/api/v3');
-		const headers: { [k: string]: string } = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'vscode-git-map' };
+		const headers: { [k: string]: string } = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'vscode-gitnext' };
 		if (token !== null) headers['Authorization'] = 'Bearer ' + token;
 		const pulls = await fetchJson(apiBase + '/repos/' + remote.ownerRepo + '/pulls?state=open&per_page=30', headers);
 		if (Array.isArray(pulls)) {
@@ -295,7 +295,7 @@ async function performFetchRepoPullRequestBadges(dataSource: DataSource, repo: s
 		}
 	} else if (remote.provider === 'gitea') {
 		const apiBase = 'https://' + remote.host + '/api/v1';
-		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-git-map' };
+		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-gitnext' };
 		if (token !== null) headers['Authorization'] = 'token ' + token;
 		const pulls = await fetchJson(apiBase + '/repos/' + remote.ownerRepo + '/pulls?state=open&limit=25', headers);
 		if (Array.isArray(pulls)) {
@@ -322,7 +322,7 @@ async function performFetchRepoPullRequestBadges(dataSource: DataSource, repo: s
 		}
 	} else if (remote.provider === 'bitbucket') {
 		const apiBase = remote.host === 'bitbucket.org' ? 'https://api.bitbucket.org/2.0' : ('https://' + remote.host + '/rest/api/1.0');
-		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-git-map' };
+		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-gitnext' };
 		if (token !== null) {
 			headers['Authorization'] = token.includes(':')
 				? ('Basic ' + Buffer.from(token, 'utf8').toString('base64'))
@@ -360,7 +360,7 @@ async function performFetchRepoPullRequestBadges(dataSource: DataSource, repo: s
 		const segs = remote.ownerRepo.split('/');
 		if (segs.length >= 3) {
 			const [org, proj, repoName] = segs;
-			const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-git-map' };
+			const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-gitnext' };
 			if (token !== null) {
 				headers['Authorization'] = 'Basic ' + Buffer.from(':' + token, 'utf8').toString('base64');
 			}
@@ -502,7 +502,7 @@ export async function fetchPullRequestDetails(
 
 	if (remote.provider === 'github') {
 		const apiBase = remote.host === 'github.com' ? 'https://api.github.com' : ('https://' + remote.host + '/api/v3');
-		const headers: { [k: string]: string } = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'vscode-git-map' };
+		const headers: { [k: string]: string } = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'vscode-gitnext' };
 		if (token !== null) headers['Authorization'] = 'Bearer ' + token;
 		const [pr, reviews] = await Promise.all([
 			fetchJson(apiBase + '/repos/' + remote.ownerRepo + '/pulls/' + prNumber, headers),
@@ -554,7 +554,7 @@ export async function fetchPullRequestDetails(
 		}
 	} else if (remote.provider === 'gitea') {
 		const apiBase = 'https://' + remote.host + '/api/v1';
-		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-git-map' };
+		const headers: { [k: string]: string } = { 'Accept': 'application/json', 'User-Agent': 'vscode-gitnext' };
 		if (token !== null) headers['Authorization'] = 'token ' + token;
 		const pr = await fetchJson(apiBase + '/repos/' + remote.ownerRepo + '/pulls/' + prNumber, headers);
 		if (pr) {
@@ -610,7 +610,7 @@ export async function checkoutPullRequestCommand(dataSource: DataSource, repoMan
 	const badges = await fetchRepoPullRequestBadges(dataSource, repo, true);
 	const entries = Object.entries(badges);
 	if (entries.length === 0) {
-		showInformationMessage(t('No open Pull Requests were found on {0} (if the repository is private, run "Git Map: Set GitHub / GitLab Token").', remote.ownerRepo));
+		showInformationMessage(t('No open Pull Requests were found on {0} (if the repository is private, run "GitNext: Set GitHub / GitLab Token").', remote.ownerRepo));
 		return;
 	}
 	if (typeof vscode.window.showQuickPick !== 'function') return;
